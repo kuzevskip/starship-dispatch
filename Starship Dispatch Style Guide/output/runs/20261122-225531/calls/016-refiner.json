@@ -1,0 +1,398 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 1 of 3: make the smallest edit that fixes every listed violation. Keep everything else word for word.",
+    "lines": [
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Acid storm: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+        "score": 76,
+        "reason": "The passed line implies finishing with cargo aboard, which clashes with a second hazard possibly following (A.8, 2.9). Remove the loading/cargo-aboard ending and keep it as getting past the acid storm.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "got the cargo aboard",
+            "severity": "major",
+            "problem": "A passed line can be followed by another hazard, so loading cargo aboard implies the mission is wrapping up, and cargo is only collected as hazard shares.",
+            "fix": "End on getting past the rain without implying loading or returning."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "kept their suits covered",
+            "severity": "minor",
+            "problem": "Suit cover detail is generic gear but adds an action not needed for outcome.",
+            "fix": "Keep it to crossing the storm."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Fuel vent eruption",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Fuel vent eruption: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+        "score": 76,
+        "reason": "Taking the cargo and the pressure-timing clause imply finishing and invent vent behavior (W8, A.8). Keep it to a plain past-tense pass of the hazard.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "took the cargo",
+            "severity": "major",
+            "problem": "Cargo is earned per hazard share, and the line implies the whole job done; a second hazard may follow.",
+            "fix": "Remove the cargo-taking ending and end at getting past the vents."
+          },
+          {
+            "rule": "A.8",
+            "quote": "before pressure built again",
+            "severity": "minor",
+            "problem": "Adds an unsupported cause and timing about pressure cycles for the vents.",
+            "fix": "Drop the pressure-cycle clause."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Rich deep vein: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+        "score": 75,
+        "reason": "The passed line says the crew returned to the shuttle, which breaks A.8 and 2.9 because a second hazard may follow on the same planet. Drop the return and keep it as a passed-hazard report (2.14 G1)..",
+        "violations": [
+          {
+            "rule": "2.14 G6",
+            "quote": "returned to the shuttle",
+            "severity": "major",
+            "problem": "Sends the crew back to the shuttle after a passed hazard, but another hazard may follow on the same planet (A.8).",
+            "fix": "End on the vein being worked and cargo loaded, without returning or leaving."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "glittering vein",
+            "severity": "minor",
+            "problem": "Decorative adjective adds sensory detail that is not tied to an existing hazard fact and weakens the neutral report tone.",
+            "fix": "Use plain wording such as 'the vein'."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+        "score": 82,
+        "reason": "'The haul was lost' contradicts 2.9 and A.3: only the hazard's share is lost. The rock-collapse cause is invented detail (2.14 W8) that blurs the Opportunity category with Structural.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "and the haul was lost",
+            "severity": "major",
+            "problem": "Says the whole haul was lost, but a failure loses only this hazard's share and the crew keep earlier cargo.",
+            "fix": "Say the share from the vein was lost, or only that the vein's share was lost."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "the rock gave way",
+            "severity": "minor",
+            "problem": "Invents a cave-in-style cause for an Opportunity hazard that has no stated failure mechanism.",
+            "fix": "Keep the failure generic, e.g. the push failed."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "setup",
+          "job": "Mission report line for the Derelict cargo pod: what the crew find (present tense)"
+        },
+        "text": "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded.",
+        "score": 77,
+        "reason": "Present tense setup works and avoids assigning a cause (C5), but the faded markings and open hatch add invented detail (W8). Trim the decorative specifics.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "its markings are scraped and faded",
+            "severity": "minor",
+            "problem": "Adds markings detail about a derelict whose origin is unknown, suggesting a history.",
+            "fix": "Describe only the visible state of the pod."
+          },
+          {
+            "rule": "2.14 G3",
+            "quote": "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded.",
+            "severity": "minor",
+            "problem": "Two sentences with extra details; borderline wordy for a setup line.",
+            "fix": "Trim to one or two concrete observations."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Derelict cargo pod: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+        "score": 91,
+        "reason": "Passed lines cannot send the crew to the shuttle because another hazard may follow (A.8). Loading cargo at the shuttle implies the trip ended.",
+        "violations": [
+          {
+            "rule": "2.14 G5",
+            "quote": "pried the pod open",
+            "severity": "minor",
+            "problem": "Conflicts with the setup where the hatch is already open; 'pried' implies a tool action not necessarily generic.",
+            "fix": "Use neutral wording like 'opened the pod'."
+          },
+          {
+            "rule": "A.8",
+            "quote": "carried them to the shuttle",
+            "severity": "major",
+            "problem": "Carrying cargo to the shuttle implies the mission is ending, but another hazard may follow after a passed hazard.",
+            "fix": "End on the contents being recovered without moving to the shuttle."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+        "score": 79,
+        "reason": "'The cargo was lost' contradicts 2.9 and A.3 because earlier cargo is kept. The falling-plating injury mechanism is invented (W8).",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "and the cargo was lost",
+            "severity": "major",
+            "problem": "Implies all cargo was lost; a failure loses only this hazard's share.",
+            "fix": "Say only this pod's share was lost."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "falling plating",
+            "severity": "minor",
+            "problem": "Invents a specific injury mechanism for an Opportunity hazard.",
+            "fix": "Keep the cause generic."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "setup",
+          "job": "Mission report line for the Storm-tracking beacon: what the crew find (present tense)"
+        },
+        "text": "A storm-tracking beacon stands on a ridge, its lamp blinking. Its antenna turns slowly, and a faint tone repeats from the casing.",
+        "score": 73,
+        "reason": "Present tense setup works, but extra invented beacon behavior (lamp, antenna, tone) goes beyond the GDD (W8) and hints at function (W2).",
+        "violations": [
+          {
+            "rule": "2.14 W2",
+            "quote": "a faint tone repeats from the casing",
+            "severity": "minor",
+            "problem": "The tone is invented beacon behavior and suggests signaling, which may imply storm awareness.",
+            "fix": "Describe only a human-built beacon, no tone."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "its lamp blinking. Its antenna turns slowly",
+            "severity": "minor",
+            "problem": "Multiple invented mechanical details (lamp, antenna, ridge).",
+            "fix": "Limit to one generic observation."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Storm-tracking beacon: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back.",
+        "score": 69,
+        "reason": "The passed line sends the crew back, breaking A.8 and 2.9. The dish/antenna mismatch is also an invented-detail inconsistency (W8).",
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "They loaded the cargo and walked back.",
+            "severity": "major",
+            "problem": "Walking back implies the mission is ending though another hazard may follow a passed hazard.",
+            "fix": "End on the crew working at the beacon, no return."
+          },
+          {
+            "rule": "2.14 G6",
+            "quote": "The beacon's dish kept turning",
+            "severity": "minor",
+            "problem": "Says dish while setup said antenna; also neither confirms the storm delay effect; inconsistent invented part.",
+            "fix": "Use the same part or drop it."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "aborted",
+          "job": "Mission report line for the Storm-tracking beacon: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew left the blinking beacon on its ridge and walked back to the shuttle.",
+        "score": 82,
+        "reason": "The line fails its slot (A.8/2.9): an abort ends the mission with the shuttle turning back and the collected cargo kept, and the line shows neither clearly. It also adds invented scenery (G1/W8)..",
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "walked back to the shuttle",
+            "severity": "major",
+            "problem": "The line implies they were on foot and returning to the shuttle, not the shuttle turning back; it also never states that they keep what they collected.",
+            "fix": "Say the shuttle turned back and the crew kept what was already collected, without describing walking."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "blinking beacon on its ridge",
+            "severity": "minor",
+            "problem": "The blinking and the ridge are invented scenery that the GDD does not support.",
+            "fix": "Drop the blinking and the ridge; name the beacon plainly."
+          }
+        ],
+        "previousAttempts": []
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "text": "The crew crossed between the heaviest bands of rain and got past the acid storm.",
+        "changed": "Removed the suits and cargo-aboard ending so the line only reports getting past the storm (2.9, A.8, 2.14 G5)."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.passed",
+        "text": "The crew waited out the first jets, crossed while the vents quieted and got past the eruption.",
+        "changed": "Replaced the cargo-taking and pressure-cycle clauses with getting past the eruption (2.9, A.8)."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.passed",
+        "text": "The crew cut into the vein and got past it with the share it held.",
+        "changed": "Dropped 'glittering' and the return to the shuttle; ends on getting past the vein (A.8, 2.14 G5)."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "text": "The crew went deeper along the seam and the push failed. {crewmate} was hurt, and the vein's share was lost.",
+        "changed": "Replaced 'the rock gave way' with 'the push failed' and limited the loss to the vein's share (W8, 2.9)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.setup",
+        "text": "A battered cargo pod lies half sunk in the ground, its hatch hanging open.",
+        "changed": "Trimmed to one sentence and removed the markings detail (W8, G3)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "text": "The crew opened the pod and recovered its contents.",
+        "changed": "Used 'opened' instead of 'pried' and removed carrying cargo to the shuttle (G5, A.8)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "text": "The crew dug deeper into the pod and the attempt failed. {crewmate} was hurt, and the pod's share of the cargo was lost.",
+        "changed": "Removed the falling-plating mechanism and limited the loss to the pod's share (W8, 2.9)."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.setup",
+        "text": "A human-built storm-tracking beacon stands on the ground ahead of the crew.",
+        "changed": "Removed the lamp, antenna, tone and ridge details, leaving one plain observation (W2, W8)."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.passed",
+        "text": "The crew worked at the base of the beacon and got past it.",
+        "changed": "Removed the dish and the walking back, ending on getting past the beacon (A.8, G6)."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.aborted",
+        "text": "The crew turned the shuttle back at the storm-tracking beacon and kept what they had already collected.",
+        "changed": "Says the shuttle turned back and the collected cargo was kept, and dropped the blinking and the ridge (A.8, G1)."
+      }
+    ]
+  }
+}

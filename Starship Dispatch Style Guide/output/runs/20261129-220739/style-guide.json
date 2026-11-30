@@ -1,0 +1,535 @@
+{
+  "game": "Starship Dispatch",
+  "what": "The style guide the Evaluator scores every line against. Rule text is copied from the GDD by code.",
+  "gddVersion": "1.5",
+  "source": "GDD Section 2.14 World and Tone, plus the sections that define each content kind",
+  "passMark": {
+    "score": 85,
+    "outOf": 100,
+    "noMajorViolations": true,
+    "codeViolationPenalty": 20
+  },
+  "dimensions": {
+    "world": {
+      "max": 25,
+      "covers": "World and lore: only GDD facts; no invented people, causes, places, aliens or tech (2.14 W1–W10, C3–C5)."
+    },
+    "voice": {
+      "max": 25,
+      "covers": "Voice and tone: tense not frantic, humane not sentimental, bleak not hopeless; plain injuries; dry humor about gear only; crew pronouns and the Captain (2.14 T1–T4, C1–C2)."
+    },
+    "form": {
+      "max": 25,
+      "covers": "Game-text form: narration point of view and tense, limits, GDD labels and vocabulary, no weapons in hazard text, no numbers in event results (2.14 G1–G6)."
+    },
+    "fit": {
+      "max": 25,
+      "covers": "Fit to its slot: the line does the job of its slot (memory type, hazard outcome, event choice), so a player reading it knows what happened (A.7, 2.13, 4.9, 2.7, 2.11)."
+    }
+  },
+  "rules": [
+    {
+      "id": "2.14 W1",
+      "dimension": "world",
+      "text": "The Captain and a human working crew flee the advancing void storm aboard a utility ship, gathering supplies to reach Haven. The roster is four starting crew plus two possible recruits. After rescue, do not mention the other miners again; no passenger system is added.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 W2",
+      "dimension": "world",
+      "text": "The crew understand the void storm as an energy-seeking phenomenon (2.10). Its origin and awareness are unknown; “hunts” does not establish intent. Ships it catches go silent and are presumed destroyed. No survivors return.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 W3",
+      "dimension": "world",
+      "text": "Haven is a human refuge in Sector 5, sheltered by natural interference that disperses the storm. Arrival wins the run; no hidden threat or further objective undermines its safety.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 W4",
+      "dimension": "world",
+      "text": "Other humans include miners, medical crews and freighter crews. Wrecks, refineries and beacons are human-built. Nonhuman life is nonsapient planet fauna. No speaking aliens, named factions or hostile ships.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 W5",
+      "dimension": "world",
+      "text": "Sectors 1–4 use numbers; Sector 5 is Haven. Planets have no proper names; identify them by resource and danger rating.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 W6",
+      "dimension": "world",
+      "text": "Use Wayfarer or “the ship”; never “the Wayfarer” or a registration prefix. Shuttles use “Shuttle 1”, “Shuttle 2”, “Shuttle 3”.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "Never 'the Wayfarer'."
+    },
+    {
+      "id": "2.14 W7",
+      "dimension": "world",
+      "text": "Technology is worn, industrial and repairable: patched hulls, mechanical tools, noisy drives. No magic, sentient ship computer or technology that bypasses resource, time or death rules.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 W8",
+      "dimension": "world",
+      "text": "Use only these facts, GDD content included in this build and supplied run data. Unspecified histories, politics and backgrounds stay unspecified. Sensory detail may illustrate existing hazards, events, the ship and shuttles. It never adds rooms aboard beyond those the GDD names, and never invents people, memories, encounters, causes, outcomes or mechanics. In hazard text, sensory detail means what the hazard itself looks, sounds and moves like (dust, rock, jets, the swarm), never objects, terrain features, mechanisms, causes or tactics the GDD doesn't name. A failed Opportunity hazard line names no cause: the hazard went wrong, the crew member was hurt, and the crew came home with what they had. Appendix E remains outside this build.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "No counts or numbers the GDD doesn't give for the line."
+    },
+    {
+      "id": "2.14 W9",
+      "dimension": "world",
+      "text": "Only planet hazards injure or kill individual crew during play, except E4's listed refinery injury. Storm capture ends the entire run; never remove one crewmate “to the void”.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "Never 'the void' on its own: crew aren't lost to the void."
+    },
+    {
+      "id": "2.14 W10",
+      "dimension": "world",
+      "text": "Upgrades (Shuttle Bay, Fuel Refinery, Medbay) exist only once bought (2.12). Fixed text never assumes an upgrade, or any particular crew member, is aboard.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "No upgrade named as if it's aboard (Shuttle Bay, Fuel Refinery, Medbay)."
+    },
+    {
+      "id": "2.14 C1",
+      "dimension": "voice",
+      "text": "Pronouns: Reyes she/her; Okafor he/him; Lin she/her; Vasquez he/him; Kade they/them; Mira she/her. Names establish no accents, ethnicity or biography.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "No he/she/him/her next to a placeholder: the name could be anyone's."
+    },
+    {
+      "id": "2.14 C2",
+      "dimension": "voice",
+      "text": "Crew address the player as Captain. Assign the Captain no personal name, gender or backstory.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 C3",
+      "dimension": "world",
+      "text": "Tomas was Okafor's previous Pilot, killed at a cave-in after Okafor pushed deeper (2.2, 2.6). Nothing else is established; use Tomas's name, without inventing pronouns or history.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 C4",
+      "dimension": "world",
+      "text": "Kade is the stranded miners' pilot. Mira is a medic from the wrecked medical frigate. The wreck's cause is unknown; never assign one, including the storm.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 C5",
+      "dimension": "world",
+      "text": "The causes of all wrecks and derelicts are unknown; never assign one, including the storm. In E1 and E2, the fate of anyone not rescued stays unstated.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 T1",
+      "dimension": "voice",
+      "text": "Tense, not frantic. Humane, not sentimental. Bleak, not hopeless.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 T2",
+      "dimension": "voice",
+      "text": "State injuries and deaths plainly; no gore, torture, lingering suffering, profanity or slurs. Humor is brief, dry and about equipment or logistics; never mock injury, death or grief.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "No profanity."
+    },
+    {
+      "id": "2.14 T3",
+      "dimension": "voice",
+      "text": "The five line tones are blunt (direct choice), wry (dry understatement), anxious (immediate risk), warm (practical care), and haunted (remembered loss or guilt). Haunted is reserved for memory quotes: crew dialogue explicitly recalling a supplied memory. Tone never changes allowed actions or adds facts.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 T4",
+      "dimension": "voice",
+      "text": "Voice references:",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.14 G1",
+      "dimension": "form",
+      "text": "Hazard, event and report narration is a neutral operational report, assembled from templates. Record observations and supplied state, never invented thoughts. Attribute crew dialogue and Crew screen memory lines.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "One line, no line breaks."
+    },
+    {
+      "id": "2.14 G2",
+      "dimension": "form",
+      "text": "Neutral narration uses third person: present tense for setups and live status, past tense for resolved outcomes. Dialogue, first-person memories, buttons and fixed notices such as “Okafor will remember this” keep their required forms.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "Memory lines in first person, Crew Log lines in third person; no quotation marks (the game adds its own)."
+    },
+    {
+      "id": "2.14 G3",
+      "dimension": "form",
+      "text": "Character limits, including spaces and punctuation, counted in Unicode code points (an emoji counts as one): all crew quotes, including memory quotes: 80; Crew screen memory lines: 120; end-of-run Crew Log lines (2.13), not counting the name and colon the game adds: 120; each hazard setup or outcome summary: 160; event introduction: 240; choice label: 60; post-choice event result line: 160; onboarding page title: 45; onboarding page text: 160. Keep effects, tags and required outcome fields separate; never omit them to meet prose limits.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "Character limit, counted with the longest name and hazard filled in."
+    },
+    {
+      "id": "2.14 G4",
+      "dimension": "form",
+      "text": "Use US spelling and the GDD's labels and hazard names. Say shuttle, fuel, ore, jump and void storm; never “dropship”, “credits”, “mana” or “loot”.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "None of the words the GDD rules out (dropship, credits, mana, loot)."
+    },
+    {
+      "id": "2.14 G5",
+      "dimension": "form",
+      "text": "Hazard text is shown whoever is aboard. It may mention generic work gear (suits, lamps, tools, drills, the shuttle), but no weapons and nothing only one class would do.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "No weapons in hazard text."
+    },
+    {
+      "id": "2.14 G6",
+      "dimension": "form",
+      "text": "Event result lines say what happened in words, without numbers; the game shows the effects beside them. Describe storm timing as the storm's arrival moving sooner or later, never as the storm arriving.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "Event results: no numbers; the storm's arrival moves sooner or later, the storm never arrives."
+    },
+    {
+      "id": "4.9",
+      "dimension": "fit",
+      "text": "Memory lines are fixed text too, in memory-lines.json, written by the style-guide loop. Each memory type (A.7) has two templates, with placeholders such as {crewmate}, {hazard} and {leader}: - a first-person Crew screen line, up to 120 characters; - a third-person end-of-run Crew Log line (2.13), which the game shows after the crew member's name and a colon. It's up to 120 characters, without the name (2.14 G3). The game fills the placeholders from the memory's structured data (3.3). If a type has no line, the game shows a plain line for it. The content files' formats (as the content pipeline writes them and the style-guide loop audits them; the game bundles the audited copies from content/). Every file has the same header: game (\"Starship Dispatch\"), contentType, schemaVersion (1), gddVersion, generatedAt, generator, and placeholders (each placeholder the file uses, with what fills it). Each text also carries provenance, loreVerified and sources, which the game doesn't use. | File | contentType | Items | Each item | |---|---|---|---| | crew-lines.json | crewLines | lines | id, speakerId (lowercase name), kind: action (with action), memory (with memoryType), backstory (Okafor's, with both) or refusal (Dispatch, 2.3); tone; text, up to 80 characters filled (4.6 stage 7) | | hazard-text.json | hazardText | hazards (all 12) | id, name, category, counteredBy, and setup, passed, failed, aborted, each {text}, up to 160 characters (G3) | | sector-events.json | sectorEvents | events (E1–E6) | id, title, drawnWhen, intro {text} (up to 240), and choices: key, label (up to 60), effects, effectText, and result {text}, the line shown after the choice (up to 160) | Placeholders: {crewmate} (crew quotes: the crewmate the memory is about; hazard outcomes: the crew member hurt; refusals: the crewmate refused); {crewmateA} and {crewmateB} in sector events only. When a crew quote is missing (the rules version, 3.5): a memory-driven vote uses the crew member's line for that memory type (Okafor's backstory abort uses his backstory line); without one, their line for the action; without that, the action's name as a sentence: \"Push deeper.\", \"Proceed.\" or \"Abort.\"",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "Template placeholders: only the allowed ones, each required one exactly once; no literal crew names."
+    },
+    {
+      "id": "2.13",
+      "dimension": "fit",
+      "text": "- Win: ship time taken, crew alive, crew lost, and a Crew Log showing each crew member's strongest memory, such as \"Lin: hurt at the acid storm because Okafor pushed deeper.\"\n- Loss: the cause (storm or crew lost), the Crew Log, and a New Run button.\n- Crew lost means no living crew member is left. If the storm reaches the ship at the same time, the cause shown is the storm.\n- Crew alive and crew lost list names (counts can be shown too).\n- The Crew Log lists the living crew; those who died appear under \"crew lost\". A crew member's strongest memory is the most recent one that formed strong, even if it has since faded, otherwise the most recent memory. Someone with no memories gets an entry without a line.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "2.9",
+      "dimension": "fit",
+      "text": "If a hazard goes badly, its share is lost, one crew member is injured (out for 2 hours of ship time), and the shuttle comes home with what it already had. The mission ends after an Abort, a failed check, or the last hazard. (A.8)",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "Hazard 'passed' lines don't send the crew or cargo back to the shuttle (another hazard may follow, A.8)."
+    },
+    {
+      "id": "A.7",
+      "dimension": "fit",
+      "text": "Each memory type is recorded for the situation in its row of the A.7 table (the table is in the Evaluator's context). A line must describe that situation.",
+      "checkedBy": [
+        "evaluator"
+      ]
+    },
+    {
+      "id": "1.4",
+      "dimension": "fit",
+      "text": "The rules set the limits of what a crew member can do. The AI decides what they actually do in a specific situation, and explains it in their own voice.",
+      "checkedBy": [
+        "code",
+        "evaluator"
+      ],
+      "codeCheck": "Crew quotes: no 4 words in a row shared with another crew member's quote for the same vote or memory."
+    }
+  ],
+  "voiceReferences": [
+    {
+      "verdict": "Right",
+      "line": "Deeper. We need this.",
+      "reason": "Blunt; a concrete decision."
+    },
+    {
+      "verdict": "Right",
+      "line": "Not again. Not like Tomas.",
+      "reason": "Haunted; recalls Okafor's supplied memory."
+    },
+    {
+      "verdict": "Right",
+      "line": "Reyes was killed at the swarm nest.",
+      "reason": "Neutral narration; plain, past tense."
+    },
+    {
+      "verdict": "Right",
+      "line": "The cargo pod stayed out of reach. Reyes was hurt in the attempt, and the shuttle left with what it already carried.",
+      "reason": "A failed Opportunity hazard (W8): the outcome, not a mechanism; the hurt is stated plainly."
+    },
+    {
+      "verdict": "Wrong",
+      "line": "LOL, epic loot, Captain!",
+      "reason": "Internet slang and exaggerated excitement."
+    },
+    {
+      "verdict": "Wrong",
+      "line": "The storm demands a sacrifice.",
+      "reason": "Invents intent and supernatural lore."
+    },
+    {
+      "verdict": "Wrong",
+      "line": "The pod's hatch jammed and crushed Reyes's hand.",
+      "reason": "Invents a mechanism and an injury detail the GDD doesn't name (W8)."
+    }
+  ],
+  "contentKinds": {
+    "memory_line": {
+      "id": "memory_line",
+      "label": "Crew screen memory line",
+      "maxChars": 120,
+      "limitSource": "2.14 G3",
+      "person": "first",
+      "sources": [
+        "4.9",
+        "A.7",
+        "2.14 G2"
+      ],
+      "meaning": "Shown on the Crew screen for one memory. One first-person template per memory type, used for every crew member who holds that memory."
+    },
+    "crew_log_line": {
+      "id": "crew_log_line",
+      "label": "End-of-run Crew Log line",
+      "maxChars": 120,
+      "limitSource": "2.14 G3 (not counting the name and colon the game adds)",
+      "person": "third",
+      "sources": [
+        "2.13",
+        "4.9",
+        "A.7"
+      ],
+      "meaning": "Shown on the end-of-run screen for each crew member's strongest memory, as '<Name>: <line>'. The game adds the name and colon. GDD example: “Lin: hurt at the acid storm because Okafor pushed deeper.”",
+      "note": "The line starts lowercase, as in the example. The owner can be any crew member, so the line uses no pronoun for them (2.14 C1)."
+    },
+    "crew_quote": {
+      "id": "crew_quote",
+      "label": "Crew quote",
+      "maxChars": 80,
+      "limitSource": "2.14 G3",
+      "person": "first",
+      "sources": [
+        "2.6",
+        "3.2",
+        "A.5"
+      ],
+      "meaning": "What one crew member says when they vote, when a strong memory changes their vote, or when they refuse to fly with someone."
+    },
+    "hazard_text": {
+      "id": "hazard_text",
+      "label": "Hazard setup or outcome",
+      "maxChars": 160,
+      "limitSource": "2.14 G3",
+      "person": "third",
+      "sources": [
+        "2.7",
+        "2.9",
+        "2.14 G1",
+        "2.14 G5"
+      ],
+      "meaning": "Neutral operational report: present tense for the setup, past tense for an outcome."
+    },
+    "event_intro": {
+      "id": "event_intro",
+      "label": "Sector event introduction",
+      "maxChars": 240,
+      "limitSource": "2.14 G3",
+      "person": "third",
+      "sources": [
+        "2.11",
+        "A.10"
+      ],
+      "meaning": "Shown on arrival in a sector, above the choices."
+    },
+    "event_result": {
+      "id": "event_result",
+      "label": "Sector event result",
+      "maxChars": 160,
+      "limitSource": "2.14 G3",
+      "person": "third",
+      "sources": [
+        "2.11",
+        "A.10",
+        "2.14 G6"
+      ],
+      "meaning": "Shown after the player's choice; the game shows the effects beside it."
+    }
+  },
+  "gameFacts": {
+    "crew": [
+      {
+        "name": "Reyes",
+        "class": "Pilot",
+        "trait": "Loyal",
+        "pronouns": "she/her",
+        "joins": "start"
+      },
+      {
+        "name": "Okafor",
+        "class": "Soldier",
+        "trait": "Reckless",
+        "pronouns": "he/him",
+        "joins": "start"
+      },
+      {
+        "name": "Lin",
+        "class": "Medic",
+        "trait": "Cautious",
+        "pronouns": "she/her",
+        "joins": "start"
+      },
+      {
+        "name": "Vasquez",
+        "class": "Engineer",
+        "trait": "Greedy",
+        "pronouns": "he/him",
+        "joins": "start"
+      },
+      {
+        "name": "Kade",
+        "class": "Pilot",
+        "trait": "Reckless",
+        "pronouns": "they/them",
+        "joins": "sector event"
+      },
+      {
+        "name": "Mira",
+        "class": "Medic",
+        "trait": "Loyal",
+        "pronouns": "she/her",
+        "joins": "sector event"
+      }
+    ],
+    "hazards": [
+      {
+        "name": "Cave-in",
+        "category": "Structural"
+      },
+      {
+        "name": "Collapsing shaft",
+        "category": "Structural"
+      },
+      {
+        "name": "Drill failure",
+        "category": "Structural"
+      },
+      {
+        "name": "Burrowing predators",
+        "category": "Fauna"
+      },
+      {
+        "name": "Swarm nest",
+        "category": "Fauna"
+      },
+      {
+        "name": "Territorial beast",
+        "category": "Fauna"
+      },
+      {
+        "name": "Radiation spike",
+        "category": "Environmental"
+      },
+      {
+        "name": "Acid storm",
+        "category": "Environmental"
+      },
+      {
+        "name": "Fuel vent eruption",
+        "category": "Environmental"
+      },
+      {
+        "name": "Rich deep vein",
+        "category": "Opportunity"
+      },
+      {
+        "name": "Derelict cargo pod",
+        "category": "Opportunity"
+      },
+      {
+        "name": "Storm-tracking beacon",
+        "category": "Opportunity"
+      }
+    ],
+    "upgrades": [
+      "Shuttle Bay",
+      "Fuel Refinery",
+      "Medbay"
+    ],
+    "bannedPhrases": [
+      "credits",
+      "dropship",
+      "loot",
+      "mana",
+      "the Wayfarer",
+      "to the void"
+    ]
+  },
+  "openQuestions": [
+    {
+      "question": "May a crew quote name the Captain's order in force (\"You said bring it home\")? The order varies per mission, so a quote that names one only fits some missions.",
+      "status": "Open since assignment 4. Not scored either way until the developer decides."
+    }
+  ]
+}

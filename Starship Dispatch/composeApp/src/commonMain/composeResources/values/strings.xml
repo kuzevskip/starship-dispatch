@@ -1,0 +1,9 @@
+<resources>
+    <!-- The splash (GDD v1.5 2.2) -->
+    <string name="app_title">STARSHIP DISPATCH</string>
+
+    <!-- The bottom bar (GDD 2.3) -->
+    <string name="nav_bridge">Bridge</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_crew">Crew</string>
+</resources>

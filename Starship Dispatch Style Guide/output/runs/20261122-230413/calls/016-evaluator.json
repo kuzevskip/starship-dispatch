@@ -1,0 +1,64 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the derelict refinery and brought the ore aboard the ship."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E4.B.result",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "brought the ore aboard the ship",
+            "severity": "minor",
+            "problem": "The line is generic: it only restates the choice and gives no sense of what stripping the refinery looked or sounded like, though the slot allows sensory detail about the named refinery.",
+            "fix": "Add allowed sensory detail about the refinery or the stripping work, such as worn plating, noisy tools or the hauling, without adding causes, people or mechanisms."
+          }
+        ],
+        "reason": "The line is true to the GDD and has no numbers, no invented facts and the right past tense, so world and form are clean. It is stripped to the bare outcome (4.9), so fit loses points: it names the choice and the result and nothing specific to this derelict refinery. Add allowed sensory detail about the refinery or the salvage work without assigning a cause.\n"
+      }
+    ],
+    "openQuestions": []
+  }
+}

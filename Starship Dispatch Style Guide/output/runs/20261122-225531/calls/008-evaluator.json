@@ -1,0 +1,379 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:swarm_nest.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Swarm nest",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "passed",
+          "job": "Mission report line for the Swarm nest: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected."
+      },
+      {
+        "lineId": "hazard:swarm_nest.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Swarm nest",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Swarm nest: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle."
+      },
+      {
+        "lineId": "hazard:swarm_nest.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Swarm nest",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "aborted",
+          "job": "Mission report line for the Swarm nest: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew eased back from the humming mound, left the nest untouched and returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:territorial_beast.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "setup",
+          "job": "Mission report line for the Territorial beast: what the crew find (present tense)"
+        },
+        "text": "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing."
+      },
+      {
+        "lineId": "hazard:territorial_beast.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "passed",
+          "job": "Mission report line for the Territorial beast: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo."
+      },
+      {
+        "lineId": "hazard:territorial_beast.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Territorial beast: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle."
+      },
+      {
+        "lineId": "hazard:territorial_beast.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "aborted",
+          "job": "Mission report line for the Territorial beast: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew backed away from the growling animal, gave up its ground and returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:radiation_spike.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "setup",
+          "job": "Mission report line for the Radiation spike: what the crew find (present tense)"
+        },
+        "text": "The hand counters crackle and climb. A pale shimmer hangs over the ground, and the suit alarms begin to chirp."
+      },
+      {
+        "lineId": "hazard:radiation_spike.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Radiation spike: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again."
+      },
+      {
+        "lineId": "hazard:radiation_spike.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "failed",
+          "job": "Mission report line for the Radiation spike: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:swarm_nest.passed",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 22,
+          "fit": 10
+        },
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "and the cargo was collected",
+            "severity": "major",
+            "problem": "A passed line is shown at every hazard; on a 2-hazard planet only this hazard's share is collected, so saying 'the cargo was collected' implies the whole haul and an ending to the mission.",
+            "fix": "Say only that they got past the nest, or that this hazard's share was gathered, without implying the mission is over."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "slowly and kept their distance",
+            "severity": "minor",
+            "problem": "Invents a specific manner of passing (slow, distant) that the supplied state does not record.",
+            "fix": "Describe only the outcome (they got past the nest) rather than how it was done."
+          }
+        ],
+        "reason": "Fails its slot: 'the cargo was collected' reads as the whole mission's haul and closure, violating the A.8 passed-line constraint. The invented method of passing is a minor G1 issue.  Rest of the line is clean."
+      },
+      {
+        "lineId": "hazard:swarm_nest.failed",
+        "scores": {
+          "world": 25,
+          "voice": 22,
+          "form": 24,
+          "fit": 8
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "the crew ran for the shuttle",
+            "severity": "major",
+            "problem": "'ran' conveys frantic flight; the outcome only needs to say the shuttle comes home, and the failed line must not suggest more than that this hazard's share is lost.",
+            "fix": "State neutrally that the crew returned to the shuttle."
+          },
+          {
+            "rule": "2.14 T1",
+            "quote": "The nest burst into a roaring cloud.",
+            "severity": "minor",
+            "problem": "Dramatic phrasing leans frantic rather than neutral operational report.",
+            "fix": "Use plain past-tense report wording about the nest reacting."
+          },
+          {
+            "rule": "2.14 T2",
+            "quote": "swarmed and stung",
+            "severity": "minor",
+            "problem": "Describes injury with extra detail beyond plain statement.",
+            "fix": "State plainly that {crewmate} was hurt."
+          }
+        ],
+        "reason": "Mostly fits the failed slot with {crewmate} hurt, but 'ran for the shuttle' and 'roaring cloud' push the tone toward frantic (T1) against a neutral report (G1). Keep injuries plain per T2."
+      },
+      {
+        "lineId": "hazard:swarm_nest.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "humming mound",
+            "severity": "minor",
+            "problem": "Adds a sensory detail (humming) not established for the swarm nest, borderline invention.",
+            "fix": "Use a neutral descriptor such as 'the nest'."
+          }
+        ],
+        "reason": "Clear abort outcome in past tense, calm tone, no invented facts beyond a minor sensory detail (G1). Passes."
+      },
+      {
+        "lineId": "hazard:territorial_beast.setup",
+        "scores": {
+          "world": 24,
+          "voice": 22,
+          "form": 20,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 G2",
+            "quote": "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing.",
+            "severity": "minor",
+            "problem": "Names a 'clearing' and animal behavior not in the GDD; sensory illustration slightly overreaches.",
+            "fix": "Trim the invented location detail and keep to a plain present-tense observation."
+          }
+        ],
+        "reason": "Present-tense setup that tells the player a territorial animal blocks the path; fits slot. Minor invented terrain ('clearing') under W8 spirit."
+      },
+      {
+        "lineId": "hazard:territorial_beast.passed",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 22,
+          "fit": 10
+        },
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "and reached the cargo",
+            "severity": "major",
+            "problem": "Implies the crew reached the planet's cargo/end of mission, but another hazard may follow after a passed hazard.",
+            "fix": "End on getting past the beast without implying the cargo or the mission end."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "tracked the crew but never charged",
+            "severity": "minor",
+            "problem": "Attributes intent-like behavior to the beast beyond the supplied state.",
+            "fix": "Describe only that the crew got past."
+          }
+        ],
+        "reason": "A passed line cannot imply the crew reached the cargo or finished (A.8); this fails the slot. Minor invented behavior detail (G1)."
+      },
+      {
+        "lineId": "hazard:territorial_beast.failed",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 25,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "Plain past-tense failure naming {crewmate} hurt and shuttle retreat, with no claim about lost cargo beyond the hazard. Tone is tense but not frantic. Passes."
+      },
+      {
+        "lineId": "hazard:territorial_beast.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Neutral past-tense abort that shows the crew turned back and returned to the shuttle. No invented facts, tone is appropriate."
+      },
+      {
+        "lineId": "hazard:radiation_spike.setup",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 23,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 G5",
+            "quote": "hand counters",
+            "severity": "minor",
+            "problem": "Generic gear is allowed but 'hand counters' is a specific tool not in the GDD list of work gear, a small invention.",
+            "fix": "Refer to suits or lamps/tools generically."
+          }
+        ],
+        "reason": "Present-tense setup clearly signals radiation. Gear detail is slightly specific but harmless sensory illustration; minor only."
+      },
+      {
+        "lineId": "hazard:radiation_spike.passed",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 22,
+          "fit": 10
+        },
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "gathered the cargo before the counters climbed again",
+            "severity": "major",
+            "problem": "Implies the cargo is gathered and the work finished though another hazard may follow; passed line should not close the mission.",
+            "fix": "Say only that they got past the spike without implying cargo gathering or the end."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "timed their moves between surges, kept their suits sealed",
+            "severity": "minor",
+            "problem": "Invents a specific method of getting past, which is not supplied state and fits a particular approach.",
+            "fix": "State the outcome without describing the method."
+          }
+        ],
+        "reason": "The passed line implies the cargo is gathered, breaking the A.8 constraint that another hazard may follow. The invented method is minor (G1/G5)."
+      },
+      {
+        "lineId": "hazard:radiation_spike.failed",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "A second surge hit hard.",
+            "severity": "minor",
+            "problem": "'Second surge' invents a prior surge/sequence not in the supplied state, and 'hit hard' is slightly dramatic.",
+            "fix": "Say a surge hit the crew without numbering it."
+          }
+        ],
+        "reason": "Fits the failed slot: {crewmate} hurt, crew returned to shuttle, no claim that all cargo is lost. Minor invented sequence detail (G1)."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "May hazard outcome lines mention that this hazard's cargo share was collected or lost?",
+        "whyItMatters": "The GDD says shares are earned per hazard but the line must not imply the whole haul or mission end; a rule would let reviewers judge such wording consistently."
+      },
+      {
+        "question": "How much invented sensory detail (e.g., 'humming', 'clearing', 'hand counters') counts as acceptable illustration under W8?",
+        "whyItMatters": "Reviewers need a boundary between allowed sensory illustration and invented terrain or gear."
+      }
+    ]
+  }
+}

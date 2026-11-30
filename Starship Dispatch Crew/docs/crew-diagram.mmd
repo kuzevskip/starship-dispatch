@@ -1,0 +1,41 @@
+flowchart TD
+    DATA[/"game-data/crew.json<br/>crew, traits, memories, world facts"/]
+    ORCH["Orchestrator (run_crew.py)<br/>works out the 32 required lines"]
+    STATE[("output/run-state/<br/>shared record of checked JSON")]
+
+    subgraph CREW["The crew, in order"]
+        VD["Voice Designer<br/>owns how each person talks"]
+        LW["Line Writer<br/>owns the text of every line"]
+        LR["Line Reviewer<br/>owns the verdict on every line"]
+    end
+
+    B1{{"Bridge check<br/>6 sheets, tone rules, no assumed gender"}}
+    B2{{"Bridge check<br/>length, placeholder, names, duplicates"}}
+    D{"All lines<br/>passed?"}
+    DEF["Flagged default line"]
+    FIX[/"Okafor's Tomas line<br/>fixed in the GDD"/]
+    FINAL{{"Final check<br/>schema + all 33 lines present"}}
+
+    OUT[/"output/crew-quotes.json<br/>33 lines with tone and provenance"/]
+    REP[/"output/run-report.md<br/>decisions, open questions, cost"/]
+    GAME["Starship Dispatch<br/>rules version loads the lines"]
+
+    DATA --> ORCH
+    ORCH -.->|"saves each stage"| STATE
+    ORCH -->|"crew, traits, world facts"| VD
+    VD -->|"voice-sheets JSON"| B1
+    B1 -->|"errors, max 3 attempts"| VD
+    B1 -->|"valid: Writer kicks off"| LW
+    ORCH -->|"32 line slots"| LW
+    LW -->|"candidate-lines JSON"| B2
+    B2 -->|"rejected lines + error"| LW
+    B2 -->|"valid lines"| LR
+    LR -->|"review JSON: verdict per line"| D
+    D -->|"failed lines only, max 3 rounds"| LW
+    D -->|"yes"| FINAL
+    D -->|"rounds used up"| DEF
+    DEF --> FINAL
+    FIX --> FINAL
+    FINAL --> OUT
+    FINAL --> REP
+    OUT -.-> GAME

@@ -1,0 +1,562 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the beacon unanswered. Wayfarer held its course, and the signal faded from the board."
+      },
+      {
+        "lineId": "event:E2.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "The wreck of a medical frigate drifts across the scanner, silent and unpowered. Its corridors show black through the torn hull. The crew can search it, salvage supplies, or move on."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Search the wreck",
+          "effects": "Mira joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Search the wreck' (past tense, no numbers)."
+        },
+        "text": "The search ran deep into the wreck. Mira, a medic from the frigate, came back with the crew and took a place aboard Wayfarer. The storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E2.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Take its supplies",
+          "effects": "All injured crew recover now",
+          "job": "The result line after the player chose 'Take its supplies' (past tense, no numbers)."
+        },
+        "text": "The crew carried the frigate's medical supplies aboard and put them to use at once. Every injured crew member recovered."
+      },
+      {
+        "lineId": "event:E2.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the frigate where it lay. Wayfarer turned away, and the wreck dwindled on the scanner."
+      },
+      {
+        "lineId": "event:E3.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "An ion current crosses Wayfarer's path, crackling against the hull and sending static across the instruments. The crew can ride it, or hold the present heading."
+      },
+      {
+        "lineId": "event:E3.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Ride the current",
+          "effects": "−40 fuel · The storm arrives 2h later",
+          "job": "The result line after the player chose 'Ride the current' (past tense, no numbers)."
+        },
+        "text": "Static crawled across the instruments as Wayfarer took the current. It cost fuel, and the storm's arrival moved later."
+      },
+      {
+        "lineId": "event:E3.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Stay on course",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Stay on course' (past tense, no numbers)."
+        },
+        "text": "The helm held course and the ion current passed by. Wayfarer's drive stayed even."
+      },
+      {
+        "lineId": "event:E4.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A derelict refinery drifts ahead, silent, with rust along its gantries and its control hatch ajar. The crew decide whether to bring it back to life, tear it down, or pass."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Restart it",
+          "effects": "+60 fuel · A random crew member is injured",
+          "job": "The result line after the player chose 'Restart it' (past tense, no numbers)."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Pumps shuddered and caught, and the refinery ran. {crewmate} was hurt in the restart, and the crew carried fuel back to Wayfarer."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E1.C.result",
+        "scores": {
+          "world": 16,
+          "voice": 22,
+          "form": 19,
+          "fit": 20
+        },
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "Wayfarer held its course",
+            "severity": "minor",
+            "problem": "Wayfarer is used as a bare name, which is allowed, but 'its' treats it as a ship while the sentence has no article; this is acceptable, so no issue here beyond the rest.",
+            "fix": "Keep as is or write 'the ship held its course'."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "the signal faded from the board",
+            "severity": "minor",
+            "problem": "Adds a 'board' object and a signal fading, which the GDD does not name; a beacon exists but a board does not.",
+            "fix": "Describe the beacon signal without naming a board, e.g. fading behind the ship."
+          },
+          {
+            "rule": "2.14 C5",
+            "quote": "left the beacon unanswered",
+            "severity": "major",
+            "problem": "E1 states the fate of anyone not rescued stays unstated; 'faded' implies the signal ended, hinting at their fate, and no miners are mentioned.",
+            "fix": "State only that the crew ignored the beacon and moved on, without implying what became of the signal source."
+          }
+        ],
+        "reason": "The line implies an outcome for the stranded miners with the signal fading (C5), and adds a 'board' not in the GDD (W8). Reword to state only that the crew ignored the beacon and held course.  The result is otherwise plain and number-free."
+      },
+      {
+        "lineId": "event:E2.intro",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 22,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Its corridors show black through the torn hull.",
+            "severity": "minor",
+            "problem": "'Torn hull' and visible corridors imply damage that suggests a cause and adds detail on the wreck's state beyond the GDD.",
+            "fix": "Describe the wreck's look without implying how it was damaged, such as just dark and drifting."
+          },
+          {
+            "rule": "2.14 G6",
+            "quote": "The crew can search it, salvage supplies, or move on.",
+            "severity": "minor",
+            "problem": "Previews choices in prose, duplicating the buttons; it is fine for fit but 'salvage supplies' is not the label 'Take its supplies'.",
+            "fix": "Drop the choice recap or align it with the labels."
+          }
+        ],
+        "reason": "The intro is atmospheric and keeps no cause for the wreck, but 'torn hull' edges toward implying damage (W8/C5). The choice recap duplicates the buttons and could be trimmed."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "scores": {
+          "world": 14,
+          "voice": 21,
+          "form": 21,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The search ran deep into the wreck.",
+            "severity": "minor",
+            "problem": "Invents the search's progress and the wreck's interior depth.",
+            "fix": "Say the crew searched the wreck without describing depth."
+          },
+          {
+            "rule": "2.14 C4",
+            "quote": "Mira, a medic from the frigate, came back with the crew",
+            "severity": "major",
+            "problem": "Implies Mira was found aboard and 'came back with the crew' invents an encounter; the GDD only says she is a medic from the wrecked frigate and joins.",
+            "fix": "State that Mira joined the crew without describing how she was found."
+          }
+        ],
+        "reason": "The line invents the encounter, that Mira was found in the search and came back with the crew (W8, C4). Keep it to Mira joining and the storm's arrival moving sooner; the G6 storm phrasing is correct."
+      },
+      {
+        "lineId": "event:E2.B.result",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 22,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "put them to use at once",
+            "severity": "minor",
+            "problem": "Describes the crew using supplies, a small mechanism not named, though it explains why injuries heal now.",
+            "fix": "Say only that injured crew recovered after the supplies came aboard."
+          }
+        ],
+        "reason": "The line is clear and number-free and matches the effect. The 'put them to use' action is slightly invented (W8) but harmless."
+      },
+      {
+        "lineId": "event:E2.C.result",
+        "scores": {
+          "world": 20,
+          "voice": 22,
+          "form": 22,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "the wreck dwindled on the scanner",
+            "severity": "minor",
+            "problem": "Adds a scanner display detail; scanning exists in the GDD but not this display behavior.",
+            "fix": "Say the ship moved on and the wreck fell behind."
+          }
+        ],
+        "reason": "A plain ignore result that assigns no cause and no fate. The scanner detail is a small embellishment (W8)."
+      },
+      {
+        "lineId": "event:E3.intro",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "crackling against the hull and sending static across the instruments",
+            "severity": "minor",
+            "problem": "Describes effects of the current on the ship that the GDD does not name.",
+            "fix": "Describe the current itself, not its effects on the hull and instruments."
+          }
+        ],
+        "reason": "Present tense and well-formed, with sensory detail that fits an ion current. The effects on the hull and instruments go slightly past the GDD (W8)."
+      },
+      {
+        "lineId": "event:E3.A.result",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Static crawled across the instruments",
+            "severity": "minor",
+            "problem": "Repeats invented instrument static, not a named fact.",
+            "fix": "Describe the ride without added effects on equipment."
+          }
+        ],
+        "reason": "Correct G6 phrasing for storm timing and a no-number fuel cost. The static detail is a minor embellishment (W8)."
+      },
+      {
+        "lineId": "event:E3.B.result",
+        "scores": {
+          "world": 19,
+          "voice": 21,
+          "form": 22,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Wayfarer's drive stayed even.",
+            "severity": "minor",
+            "problem": "Adds drive behavior that the GDD does not establish.",
+            "fix": "Drop the drive detail."
+          }
+        ],
+        "reason": "The line shows the choice outcome clearly. The drive remark is an unneeded addition (W8)."
+      },
+      {
+        "lineId": "event:E4.intro",
+        "scores": {
+          "world": 17,
+          "voice": 22,
+          "form": 19,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "with rust along its gantries and its control hatch ajar",
+            "severity": "minor",
+            "problem": "Adds gantries and a control hatch, specific structures the GDD does not name, though a refinery may be described.",
+            "fix": "Describe the refinery generally as worn and silent."
+          },
+          {
+            "rule": "2.14 G2",
+            "quote": "The crew decide whether to bring it back to life, tear it down, or pass.",
+            "severity": "minor",
+            "problem": "Recaps the choices in prose instead of letting the buttons carry them.",
+            "fix": "Drop or shorten the recap."
+          }
+        ],
+        "reason": "Atmosphere is good and present tense is right, but gantries and a control hatch are added structures (W8). The choice recap duplicates the buttons."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "scores": {
+          "world": 18,
+          "voice": 21,
+          "form": 22,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Pumps shuddered and caught, and the refinery ran.",
+            "severity": "minor",
+            "problem": "Adds pumps as a mechanism the GDD does not name.",
+            "fix": "Say the refinery restarted without naming parts."
+          },
+          {
+            "rule": "2.14 W9",
+            "quote": "{crewmate} was hurt in the restart",
+            "severity": "minor",
+            "problem": "E4's refinery injury is allowed, but 'hurt' does not state the injury plainly or that it lasts.",
+            "fix": "State plainly that a crew member was injured."
+          }
+        ],
+        "reason": "The restart result covers fuel and the injury and uses the placeholder correctly. Pumps are an invented mechanism (W8) and the injury wording could be plainer (T2)."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "May event text describe the ship's instruments, scanner or board, which the GDD never names?",
+        "whyItMatters": "Several lines lean on such details and W8 does not say whether they count as invented objects."
+      },
+      {
+        "question": "Is a bare 'Wayfarer' acceptable as a subject, or should lines say 'the ship'?",
+        "whyItMatters": "W6 allows both, and the writer's choice affects consistency across all event lines."
+      }
+    ]
+  }
+}

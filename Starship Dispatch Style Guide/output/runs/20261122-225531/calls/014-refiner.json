@@ -1,0 +1,439 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 1 of 3: make the smallest edit that fixes every listed violation. Keep everything else word for word.",
+    "lines": [
+      {
+        "lineId": "crew:reyes.action.push_deeper",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "push_deeper",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to push deeper. The tone label is the one the line ships with."
+        },
+        "text": "You said bring it home, Captain. Taking us further in.",
+        "score": 80,
+        "reason": "Under 2.14 W10 and A.5, Reyes can push under 'Your call' as well, so the order reference may be false. The quote is also vague about the action itself, and a Blind Reader may not identify it.",
+        "violations": [
+          {
+            "rule": "2.14 W10",
+            "quote": "You said bring it home, Captain.",
+            "severity": "major",
+            "problem": "Fixed text assumes the order is 'Bring it home', but a push vote can come under any order, including 'Your call'.",
+            "fix": "Remove the reference to the order and state the push decision directly."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "Taking us further in.",
+            "severity": "minor",
+            "problem": "It is a weak, vague statement of 'push deeper', and the vocabulary is not the GDD's action label.",
+            "fix": "Use clearer language, such as pushing deeper."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "Holding course, Captain. Carrying on as ordered.",
+        "score": 83,
+        "reason": "'As ordered' presumes an order that may not exist (W10). The line is also generic, so it may not read as a proceed vote at a hazard.",
+        "violations": [
+          {
+            "rule": "2.14 W10",
+            "quote": "Carrying on as ordered.",
+            "severity": "major",
+            "problem": "It assumes a specific order was given, but Proceed may be voted under any order, including 'Your call'.",
+            "fix": "Drop 'as ordered' and say proceeding plainly."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "Holding course, Captain.",
+            "severity": "minor",
+            "problem": "'Holding course' sounds like a ship-navigation or no-change line, not clearly a proceed vote at a hazard.",
+            "fix": "State proceeding at the hazard."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "crew:reyes.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Reyes recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "I won't push us into another loss. Not after {crewmate}.",
+        "score": 79,
+        "reason": "The quote needs to name what is remembered (3.2). It is not blunt enough about the death, and the abort the memory adds is only implied. It is acceptable as haunted, but the fit is weak.",
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "I won't push us into another loss.",
+            "severity": "major",
+            "problem": "The line does not state that the crewmate died or that Reyes pushed; 'another loss' implies an earlier loss without naming it, so the memory is not clear.",
+            "fix": "Name the crewmate and the death, as in the voice reference 'Not again. Not like Tomas.'"
+          },
+          {
+            "rule": "2.14 G3",
+            "quote": "Not after {crewmate}.",
+            "severity": "minor",
+            "problem": "This is a template, so the placeholder fills in a name. Check that the filled length stays within 80 characters.",
+            "fix": "Keep the line short enough for long names."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "crew:okafor.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Okafor",
+          "class": "Soldier",
+          "trait": "Reckless",
+          "pronouns": "he/him",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "wry",
+          "job": "Okafor votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "On target. Continue. Try not to make it interesting.",
+        "score": 84,
+        "reason": "The Proceed vote is understandable, but the humor targets the situation instead of gear (2.14 T2). 'On target' adds an unestablished element and the line is only weakly distinct from a Push vote (A.2)..",
+        "violations": [
+          {
+            "rule": "2.14 T3",
+            "quote": "Try not to make it interesting.",
+            "severity": "minor",
+            "problem": "The wry joke is about the crew or the situation, not gear or logistics, so it drifts from the dry-humor-about-gear rule (T2).",
+            "fix": "Aim the dry understatement at the equipment, route or logistics."
+          },
+          {
+            "rule": "A.2",
+            "quote": "On target. Continue.",
+            "severity": "minor",
+            "problem": "'On target' implies a target or navigation check that isn't in the game, and 'Continue' is a bit generic for a Proceed vote that carries no hint of normal risk or share.",
+            "fix": "Describe going on at normal pace and risk without implying a target."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "crew:okafor.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Okafor",
+          "class": "Soldier",
+          "trait": "Reckless",
+          "pronouns": "he/him",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+          "toneLabel": "haunted",
+          "job": "Okafor recalls a strong memory (MY_DISOBEDIENCE_HURT_CREWMATE) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Captain's order stands. {crewmate} got hurt on my call.",
+        "score": 77,
+        "reason": "The line does not make plain that the memory is about disobeying an order, so the player can't tell which strong memory changed the vote (A.7, 3.2). Tighten it to name the disobedience.",
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "Captain's order stands.",
+            "severity": "major",
+            "problem": "The memory is about Okafor disobeying an order and a crewmate being hurt; 'order stands' reads as a statement of authority and doesn't say he now follows the order because of that memory.",
+            "fix": "Make clear he is following the order this time because his earlier disobedience got someone hurt."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "got hurt on my call",
+            "severity": "minor",
+            "problem": "Recalls it as a 'call' rather than disobeying the order, which blurs which memory is recalled and implies a decision not tied to disobedience.",
+            "fix": "Reference having gone against the order."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "crew:vasquez.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Vasquez",
+          "class": "Engineer",
+          "trait": "Greedy",
+          "pronouns": "he/him",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Vasquez recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "{crewmate} died on a push I voted for. The math changed.",
+        "score": 83,
+        "reason": "The line recalls the right memory (death after a push Vasquez voted for), uses {crewmate}, and stays within limits. Under 2.14 T3 and A.7, 'The math changed' is vague and does not show the haunted guilt or the Abort/protect shift the memory allows.",
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "The math changed.",
+            "severity": "minor",
+            "problem": "The line says the vote changed but not what Vasquez now does; as a vote-changing quote it does not signal Abort or protecting others, which is what the memory adds.",
+            "fix": "Name the action the memory justifies, such as turning back or protecting someone, instead of the vague 'math'."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "The math changed.",
+            "severity": "minor",
+            "problem": "The clipped, cold phrasing reads as wry or blunt rather than haunted guilt, which is the tone label the line ships with.",
+            "fix": "Let the remembered loss carry the weight, with fewer calculating words."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "crew:vasquez.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Vasquez",
+          "class": "Engineer",
+          "trait": "Greedy",
+          "pronouns": "he/him",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+          "toneLabel": "haunted",
+          "job": "Vasquez recalls a strong memory (MY_DISOBEDIENCE_HURT_CREWMATE) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Cheaper to follow orders than repeat what happened to {crewmate}.",
+        "score": 79,
+        "reason": "Under A.7, the line must describe disobeying an order and a crewmate being hurt, but 'what happened to {crewmate}' leaves both unstated. The cost-ledger framing also adds motive beyond the supplied memory (2.14 W8) and sits oddly with the haunted tone (T3).",
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "Cheaper to follow orders than repeat what happened to {crewmate}.",
+            "severity": "major",
+            "problem": "The line never says Vasquez disobeyed or that the crewmate was hurt; 'what happened to {crewmate}' is vague, so the memory type is not identifiable.",
+            "fix": "State that ignoring the order got {crewmate} hurt."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "Cheaper to follow orders",
+            "severity": "minor",
+            "problem": "'Cheaper' implies a cost-based motive that the GDD does not give for this memory.",
+            "fix": "Drop the cost framing and state the remembered consequence."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Kade recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Not taking that angle again. {crewmate} didn't make it.",
+        "score": 84,
+        "reason": "The line is haunted in tone and uses {crewmate}, but 'that angle' adds an invented specific (2.14 W8). Under A.7 the link between Kade's decision and the death is also missing.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Not taking that angle again.",
+            "severity": "minor",
+            "problem": "'That angle' invents a piloting maneuver and event detail not in the memory data.",
+            "fix": "Refer only to the decision and the death, without an invented maneuver."
+          },
+          {
+            "rule": "A.7",
+            "quote": "didn't make it",
+            "severity": "minor",
+            "problem": "Does not tie the death to Kade's own pushing decision, so the guilt of the memory type is weak.",
+            "fix": "State that Kade's push led to {crewmate}'s death."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:cave_in.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Cave-in",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Cave-in: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+        "score": 75,
+        "reason": "The passed line fails its slot because it implies the mission is wrapping up with cargo secured, though more hazards may follow (A.8, 2.9). It also adds embellishing timing detail (2.14 G1, W8).",
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "left the dust cloud behind with the cargo secured",
+            "severity": "major",
+            "problem": "Implies the trip is ending with the cargo secured, but another hazard may follow after a passed outcome and cargo is only returned at the end.",
+            "fix": "End on getting past the rubble and do not mention leaving, cargo secured or returning."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "before the ceiling settled",
+            "severity": "minor",
+            "problem": "Adds an invented cause/timing for the ceiling that the setup does not establish.",
+            "fix": "State only that the crew crossed the rubble."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Collapsing shaft: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+        "score": 75,
+        "reason": "The passed line closes the trip and delivers cargo, which fails its slot because another hazard may follow (A.8, 2.9). Keep it to the shaft being crossed.",
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "and back up again",
+            "severity": "major",
+            "problem": "Says the crew went back up, ending the trip, while another hazard may follow and cargo is only returned at the end.",
+            "fix": "Say only that the crew got past the shaft and keep the mission open."
+          },
+          {
+            "rule": "2.9",
+            "quote": "brought the cargo with them",
+            "severity": "major",
+            "problem": "Implies the cargo is already brought back, though the shuttle may continue to another hazard.",
+            "fix": "Remove the cargo-returned claim."
+          }
+        ],
+        "previousAttempts": []
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "crew:reyes.action.push_deeper",
+        "text": "Push deeper. We came for this, Captain.",
+        "changed": "Removed the 'bring it home' order reference (W10) and replaced 'Taking us further in' with the GDD action 'push deeper' (T3)."
+      },
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "text": "Proceeding past the hazard, Captain. Normal risk.",
+        "changed": "Dropped 'as ordered' (W10) and replaced 'Holding course' with a plain statement of proceeding at the hazard (T3)."
+      },
+      {
+        "lineId": "crew:reyes.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "text": "Not again. Not like {crewmate}. I pushed, and they died.",
+        "changed": "Named the death and Reyes's push, in the style of the voice reference, so the memory is clear (A.7); kept short for 80 characters."
+      },
+      {
+        "lineId": "crew:okafor.action.proceed",
+        "text": "Proceed. The drill's held this long. Let's not test it.",
+        "changed": "Aimed the dry humor at the gear and dropped 'On target' (T2, A.2), keeping a clear proceed at normal pace."
+      },
+      {
+        "lineId": "crew:okafor.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "text": "I went against the order and {crewmate} got hurt. Not again.",
+        "changed": "Named the disobedience and the injury so the memory type is identifiable (A.7, W8), and removed the 'call' wording."
+      },
+      {
+        "lineId": "crew:vasquez.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "text": "{crewmate} died on a push I voted for. We turn back this time.",
+        "changed": "Replaced 'The math changed' with the abort the memory adds, and removed the cold calculating phrasing (A.7, T3)."
+      },
+      {
+        "lineId": "crew:vasquez.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "text": "I ignored the order and {crewmate} got hurt. I follow it now.",
+        "changed": "Stated the disobedience and injury and dropped the 'cheaper' cost framing (A.7, W8)."
+      },
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "text": "I pushed, and {crewmate} didn't make it. Not again.",
+        "changed": "Removed the invented 'that angle' (W8) and tied the death to Kade's own push (A.7)."
+      },
+      {
+        "lineId": "hazard:cave_in.passed",
+        "text": "The crew crossed the rubble and got past the cave-in.",
+        "changed": "Removed 'before the ceiling settled' (G1) and the 'left behind with cargo secured' closing implication (A.8), keeping the mission open."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "text": "The crew went down the groaning shaft and got past the collapsing shaft.",
+        "changed": "Removed 'back up again' and the cargo-returned claim (A.8, 2.9) so the mission stays open for the next hazard."
+      }
+    ]
+  }
+}

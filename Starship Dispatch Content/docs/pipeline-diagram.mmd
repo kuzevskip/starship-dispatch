@@ -1,0 +1,34 @@
+flowchart TD
+    GDD[("GDD v1.2<br/>the only source")]
+    GDD --> RET["<b>Retrieval</b> (code)<br/>each job's sections<br/>+ 1.1–1.4 premise + 2.14 World and Tone"]
+    GDD --> FACTS["<b>Facts</b> (code)<br/>crew, hazards, events, limits,<br/>banned phrases, fixed lines"]
+    FACTS --> ITEMS["<b>Items</b> (code)<br/>28 crew lines · 48 hazard lines · 22 event lines"]
+    RET --> VD["<b>Voice Designer</b><br/>one voice sheet per crew member"]
+    VD --> VC{{"Code checks"}}
+    VC -- "rejected: errors back<br/>(max 3 tries)" --> VD
+
+    subgraph LOOP["Consistency loop, per job"]
+        W["<b>Writer</b><br/>Line Writer (crew) · Report Writer (hazards, events)<br/>3 candidates per item · max 3 rounds"]
+        CC{{"<b>Code checks</b><br/>length · names · placeholders · numbers<br/>banned words · storm direction"}}
+        BR["<b>Blind Reader</b><br/>reads each line without its label<br/>and guesses what it means"]
+        CR["<b>Critic</b><br/>checks each line against the GDD<br/>cites sections · scores quality"]
+        KEEP{"Keep the best line<br/>that passed all three"}
+        W --> CC
+        CC -- "every candidate rejected:<br/>errors back (max 3 tries)" --> W
+        CC --> BR
+        CC --> CR
+        BR --> KEEP
+        CR --> KEEP
+        KEEP -- "none passed: every reason<br/>goes back to the writer" --> W
+    end
+
+    VC -- "voice sheets" --> W
+    ITEMS --> W
+    RET --> W
+    KEEP -- "still none after 3 rounds" --> DEF["Plain default<br/>flagged for a human"]
+    KEEP --> ASM["<b>Assemble</b> 3 game files<br/>titles, labels, effects copied from A.10"]
+    DEF --> ASM
+    ASM --> LOAD{{"<b>Game content loader</b><br/>JSON Schemas · every line present<br/>effects match the rules"}}
+    LOAD -- "accepted" --> OUT[("output/<br/>crew-lines.json<br/>hazard-text.json<br/>sector-events.json<br/>run-report.md")]
+    LOAD -- "rejected" --> KEEPOLD["output/ unchanged<br/>report in output/runs/"]
+    OUT --> STUB["<b>play_stub.py</b><br/>Dispatch · Mission Report · Sector Event"]

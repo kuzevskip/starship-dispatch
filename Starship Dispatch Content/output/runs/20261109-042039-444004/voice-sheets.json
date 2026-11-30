@@ -1,0 +1,62 @@
+[
+  {
+    "speakerId": "reyes",
+    "defaultTone": "warm",
+    "speechStyle": "Steady, practical, mid-length sentences. Acknowledges the Captain's order first, then names a crewmate's needs. Speaks in terms of the shuttle and flight, calm under pressure.",
+    "neverSays": [
+      "I don't care what the Captain ordered",
+      "Every one of you fends for yourself",
+      "Not my problem"
+    ]
+  },
+  {
+    "speakerId": "okafor",
+    "defaultTone": "blunt",
+    "speechStyle": "Short, clipped commands. Few words, no hedging. Names the objective and the next step. Confident, impatient with delay, speaks like a veteran who expects to be obeyed.",
+    "neverSays": [
+      "Maybe we should turn back",
+      "Let's be careful",
+      "I'm not sure about this"
+    ]
+  },
+  {
+    "speakerId": "lin",
+    "defaultTone": "anxious",
+    "speechStyle": "Quick, clipped, worried. Notices the nearest danger and injuries first. Raises concerns as questions or warnings, uses medical shorthand, and rarely finishes a long thought.",
+    "neverSays": [
+      "Deeper, no problem",
+      "Injuries are acceptable",
+      "Let's push our luck"
+    ]
+  },
+  {
+    "speakerId": "vasquez",
+    "defaultTone": "wry",
+    "speechStyle": "Dry, calculating, with deadpan asides about equipment, yield and logistics. Weighs the prize aloud, mid-length sentences, understated about risk, and quick to note what a load is worth.",
+    "neverSays": [
+      "Leave the cargo, it isn't worth it",
+      "Money means nothing to me",
+      "LOL, epic loot"
+    ]
+  },
+  {
+    "speakerId": "kade",
+    "defaultTone": "blunt",
+    "speechStyle": "Fast, loose, impulsive. Short bursts, casual phrasing, reads the flight path and terrain first. More eager and less authoritative than a veteran, favors action over plans.",
+    "neverSays": [
+      "Let's wait and plan this out",
+      "Better safe than sorry",
+      "I defer to the veterans"
+    ]
+  },
+  {
+    "speakerId": "mira",
+    "defaultTone": "warm",
+    "speechStyle": "Gentle, measured, plain. Checks on people before cargo, and phrases decisions as shared care. Offers calm clinical reassurance in full short sentences, never flowery or dramatic.",
+    "neverSays": [
+      "Leave them behind",
+      "Their injuries aren't my concern",
+      "We don't need anyone else"
+    ]
+  }
+]

@@ -1,0 +1,347 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Acid storm: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew crossed between the heaviest bands of rain and got past the acid storm."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Fuel vent eruption",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Fuel vent eruption: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew waited out the first jets, crossed while the vents quieted and got past the eruption."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Rich deep vein: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew cut into the vein and got past it with the share it held."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew went deeper along the seam and the push failed. {crewmate} was hurt, and the vein's share was lost."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "setup",
+          "job": "Mission report line for the Derelict cargo pod: what the crew find (present tense)"
+        },
+        "text": "A battered cargo pod lies half sunk in the ground, its hatch hanging open."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Derelict cargo pod: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew opened the pod and recovered its contents."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew dug deeper into the pod and the attempt failed. {crewmate} was hurt, and the pod's share of the cargo was lost."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "setup",
+          "job": "Mission report line for the Storm-tracking beacon: what the crew find (present tense)"
+        },
+        "text": "A human-built storm-tracking beacon stands on the ground ahead of the crew."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Storm-tracking beacon: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew worked at the base of the beacon and got past it."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "aborted",
+          "job": "Mission report line for the Storm-tracking beacon: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew turned the shuttle back at the storm-tracking beacon and kept what they had already collected."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "scores": {
+          "world": 22,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "crossed between the heaviest bands of rain",
+            "severity": "minor",
+            "problem": "Adds a specific detail about how the crew got past (bands of rain) that the GDD does not establish.",
+            "fix": "Keep the sensory detail generic, such as rain and wind, without describing a route."
+          }
+        ],
+        "reason": "The line is a neutral past-tense report and does not send the crew home. Under 2.14 W8, the \"heaviest bands of rain\" crossing is a small invented maneuver; keep the detail to the hazard itself. Otherwise it clearly reads as a passed acid storm."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.passed",
+        "scores": {
+          "world": 21,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "waited out the first jets, crossed while the vents quieted",
+            "severity": "minor",
+            "problem": "Invents a tactic (waiting, crossing during a lull) and an event sequence not in the GDD.",
+            "fix": "Describe only the eruption and that the crew got past it, without an invented sequence of actions."
+          }
+        ],
+        "reason": "The line is a neutral past-tense report and does not send the crew home. Under 2.14 W8, the waiting and crossing sequence is invented procedure, and \"first jets\" implies a timeline of the eruption. Trim it to the hazard and the result."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.passed",
+        "scores": {
+          "world": 22,
+          "voice": 24,
+          "form": 23,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "with the share it held",
+            "severity": "minor",
+            "problem": "Vague wording; the share is only collected by getting past, and the phrasing is unclear and implies the vein held a share to be taken.",
+            "fix": "State plainly that the crew got past the vein and collected its share."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "cut into the vein",
+            "severity": "minor",
+            "problem": "Implies a cutting action that suggests specific tools or class work, and the hazard text is shown regardless of whether a Push or Proceed was chosen.",
+            "fix": "Use neutral wording such as worked the vein."
+          }
+        ],
+        "reason": "Past tense and a neutral report, with no crew sent home. The phrase \"with the share it held\" is awkward and unclear to the player (2.9), and \"cut into the vein\" implies a specific action that may not match a Proceed. Make the cargo statement plain and the action generic (G5)."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "scores": {
+          "world": 20,
+          "voice": 23,
+          "form": 23,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "A.2",
+            "quote": "went deeper along the seam and the push failed",
+            "severity": "major",
+            "problem": "Says the crew pushed deeper; at an Opportunity hazard failure can occur after Push or Proceed? Per 2.7, Proceed passes without a check, so a failure does imply a push, but the line is shown whoever acts, and the hazard text must not assume the action.",
+            "fix": "Drop the push wording and state only that the crew failed to get past the vein."
+          }
+        ],
+        "reason": "The line states the injury and loss of this hazard's share only, which fits 2.9. Per 2.7, proceeding at an Opportunity hazard passes with no check, so failure only follows a push and the line is not wrong, but it adds the invented \"seam\" (W8). Because it pins the action, the player gets a redundant cause; keep to the outcome."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.setup",
+        "scores": {
+          "world": 20,
+          "voice": 23,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "half sunk in the ground, its hatch hanging open",
+            "severity": "minor",
+            "problem": "Adds physical detail about the pod; the GDD gives no description, though sensory detail may illustrate existing hazards.",
+            "fix": "Keep the description to a simple, generic worn-pod detail."
+          },
+          {
+            "rule": "2.14 C5",
+            "quote": "A battered cargo pod",
+            "severity": "minor",
+            "problem": "Hints at damage whose cause is unknown, which edges toward implying a wreck history.",
+            "fix": "Use a neutral description without implying damage."
+          }
+        ],
+        "reason": "The present-tense setup is a clear report of what the crew find and fits the slot. The \"battered\" and \"half sunk\" details lean toward implied history (C5, W8) but stay within sensory illustration. Soften if the developer wants strictness."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "Neutral past-tense report that does not send the crew home or back to the shuttle. It clearly marks the pod as passed. No rule is broken."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "scores": {
+          "world": 23,
+          "voice": 23,
+          "form": 23,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "A.2",
+            "quote": "dug deeper into the pod and the attempt failed",
+            "severity": "major",
+            "problem": "Describes a push (\"deeper\") that a failure at an Opportunity hazard follows, and invents digging into a pod, an action not in the GDD.",
+            "fix": "Say only that the crew failed to get past the pod without describing the action."
+          }
+        ],
+        "reason": "The injury and loss of only the pod's share is right (2.9, A.3). The \"dug deeper\" wording invents an action and bakes in a push (W8); say simply that the crew failed at the pod."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.setup",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "The present-tense setup states what the crew find and agrees with W4 (human-built beacons). It shows no weapons, no invented causes and no action only one class would do. The line is clear and fits its slot."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.passed",
+        "scores": {
+          "world": 22,
+          "voice": 24,
+          "form": 24,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "worked at the base of the beacon",
+            "severity": "minor",
+            "problem": "Invents a specific action and location detail not in the GDD.",
+            "fix": "Say only that the crew got past the beacon."
+          }
+        ],
+        "reason": "Past tense and neutral, and it does not send the crew home. The \"base of the beacon\" work is invented procedure (W8), and the line does not hint at the storm delay that the GDD ties to passing it."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.aborted",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Clear past-tense report of an Abort with cargo kept, matching 2.9 and A.2. It uses the term shuttle and states only supplied state. No violations."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "For Opportunity hazards, may failed-outcome text say the crew pushed deeper, since proceeding passes with no check?",
+        "whyItMatters": "2.7 implies a failure at an Opportunity hazard can only follow a push, but G5 and the shared-text rule say hazard text should not assume the action; the Refiner needs a ruling."
+      },
+      {
+        "question": "How much invented physical description (pod condition, route taken, work done at the beacon) is allowed as sensory detail under W8?",
+        "whyItMatters": "Several lines add small tactics or object details, and the guide does not say where illustration ends and invention begins."
+      }
+    ]
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "CREWMATE_DIED_AFTER_MY_DECISION.crewScreen",
+        "kind": "memory_line",
+        "maxChars": 120,
+        "person": "first",
+        "spec": {
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "strength": "Strong",
+          "recordedFor": "The leader and everyone who voted Push deeper, when the crew pushed and a crewmate died. Also Okafor's backstory (Tomas, Structural)",
+          "appliesWhen": "A hazard of the same category, with a crewmate aboard",
+          "placeholders": {
+            "{crewmate}": "The name of the other crew member the memory or line is about.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7: a crewmate died after a push this crew member led or voted for. {crewmate} is the crewmate who died; {hazard} is where. Okafor's backstory is this type (Tomas, the cave-in).",
+          "view": "Crew screen",
+          "person": "first",
+          "job": "The first-person line the Crew screen shows for this memory, for whichever crew member holds it. GDD 3.3's example of this view: “Reyes died at the swarm nest. I pushed us deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{crewmate}",
+          "{hazard}"
+        ],
+        "text": "{crewmate} died at the {hazard}. I pushed us deeper."
+      },
+      {
+        "lineId": "CREWMATE_DIED_AFTER_MY_DECISION.crewLog",
+        "kind": "crew_log_line",
+        "maxChars": 120,
+        "person": "third",
+        "spec": {
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "strength": "Strong",
+          "recordedFor": "The leader and everyone who voted Push deeper, when the crew pushed and a crewmate died. Also Okafor's backstory (Tomas, Structural)",
+          "appliesWhen": "A hazard of the same category, with a crewmate aboard",
+          "placeholders": {
+            "{crewmate}": "The name of the other crew member the memory or line is about.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7: a crewmate died after a push this crew member led or voted for. {crewmate} is the crewmate who died; {hazard} is where. Okafor's backstory is this type (Tomas, the cave-in).",
+          "view": "Crew Log",
+          "person": "third",
+          "job": "The end-of-run Crew Log line for this memory. The game shows it as '<Name>: <line>' (2.13), so the line itself starts lowercase, after the colon. GDD 2.13's example: “Lin: hurt at the acid storm because Okafor pushed deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{crewmate}",
+          "{hazard}"
+        ],
+        "text": "carried the loss of {crewmate} after pushing deeper at the {hazard}."
+      },
+      {
+        "lineId": "MY_DISOBEDIENCE_HURT_CREWMATE.crewScreen",
+        "kind": "memory_line",
+        "maxChars": 120,
+        "person": "first",
+        "spec": {
+          "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+          "strength": "Strong",
+          "recordedFor": "The leader, when they were marked Disobeyed and a crewmate was injured",
+          "appliesWhen": "The order is \"Bring it home\" or \"Nobody gets hurt\"",
+          "placeholders": {
+            "{crewmate}": "The name of the other crew member the memory or line is about.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7: this crew member led the shuttle, was marked Disobeyed (they went against the Captain's order), and a crewmate was injured. {crewmate} is the injured crewmate; {hazard} is where.",
+          "view": "Crew screen",
+          "person": "first",
+          "job": "The first-person line the Crew screen shows for this memory, for whichever crew member holds it. GDD 3.3's example of this view: “Reyes died at the swarm nest. I pushed us deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{crewmate}",
+          "{hazard}"
+        ],
+        "text": "I went against the Captain's order at the {hazard}, and {crewmate} was hurt."
+      },
+      {
+        "lineId": "MY_DISOBEDIENCE_HURT_CREWMATE.crewLog",
+        "kind": "crew_log_line",
+        "maxChars": 120,
+        "person": "third",
+        "spec": {
+          "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+          "strength": "Strong",
+          "recordedFor": "The leader, when they were marked Disobeyed and a crewmate was injured",
+          "appliesWhen": "The order is \"Bring it home\" or \"Nobody gets hurt\"",
+          "placeholders": {
+            "{crewmate}": "The name of the other crew member the memory or line is about.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7: this crew member led the shuttle, was marked Disobeyed (they went against the Captain's order), and a crewmate was injured. {crewmate} is the injured crewmate; {hazard} is where.",
+          "view": "Crew Log",
+          "person": "third",
+          "job": "The end-of-run Crew Log line for this memory. The game shows it as '<Name>: <line>' (2.13), so the line itself starts lowercase, after the colon. GDD 2.13's example: “Lin: hurt at the acid storm because Okafor pushed deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{crewmate}",
+          "{hazard}"
+        ],
+        "text": "went against the Captain's order at the {hazard}, and {crewmate} was hurt."
+      },
+      {
+        "lineId": "HURT_BY_CREWMATE_PUSH.crewScreen",
+        "kind": "memory_line",
+        "maxChars": 120,
+        "person": "first",
+        "spec": {
+          "memoryType": "HURT_BY_CREWMATE_PUSH",
+          "strength": "Normal",
+          "recordedFor": "A crew member injured after the crew pushed when they voted otherwise",
+          "appliesWhen": "—",
+          "placeholders": {
+            "{leader}": "The name of the shuttle's leader who made the call.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7, 3.3 \"Hurt by [leader]'s push\": this crew member voted against pushing deeper, was overruled, and was injured. {leader} is the leader who made the call; {hazard} is where.",
+          "view": "Crew screen",
+          "person": "first",
+          "job": "The first-person line the Crew screen shows for this memory, for whichever crew member holds it. GDD 3.3's example of this view: “Reyes died at the swarm nest. I pushed us deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{leader}",
+          "{hazard}"
+        ],
+        "text": "{leader} pushed deeper at the {hazard} and I was hurt."
+      },
+      {
+        "lineId": "HURT_BY_CREWMATE_PUSH.crewLog",
+        "kind": "crew_log_line",
+        "maxChars": 120,
+        "person": "third",
+        "spec": {
+          "memoryType": "HURT_BY_CREWMATE_PUSH",
+          "strength": "Normal",
+          "recordedFor": "A crew member injured after the crew pushed when they voted otherwise",
+          "appliesWhen": "—",
+          "placeholders": {
+            "{leader}": "The name of the shuttle's leader who made the call.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7, 3.3 \"Hurt by [leader]'s push\": this crew member voted against pushing deeper, was overruled, and was injured. {leader} is the leader who made the call; {hazard} is where.",
+          "view": "Crew Log",
+          "person": "third",
+          "job": "The end-of-run Crew Log line for this memory. The game shows it as '<Name>: <line>' (2.13), so the line itself starts lowercase, after the colon. GDD 2.13's example: “Lin: hurt at the acid storm because Okafor pushed deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{leader}",
+          "{hazard}"
+        ],
+        "text": "hurt at the {hazard} because {leader} pushed deeper."
+      },
+      {
+        "lineId": "OVERRULED_BY.crewScreen",
+        "kind": "memory_line",
+        "maxChars": 120,
+        "person": "first",
+        "spec": {
+          "memoryType": "OVERRULED_BY",
+          "strength": "Normal",
+          "recordedFor": "Every voter whose vote differed from the decision",
+          "appliesWhen": "—",
+          "placeholders": {
+            "{leader}": "The name of the shuttle's leader who made the call.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7, 3.3 \"Overruled by [leader]\": this crew member's vote differed from the decision the leader made. {leader} is that leader; {hazard} is where.",
+          "view": "Crew screen",
+          "person": "first",
+          "job": "The first-person line the Crew screen shows for this memory, for whichever crew member holds it. GDD 3.3's example of this view: “Reyes died at the swarm nest. I pushed us deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{leader}",
+          "{hazard}"
+        ],
+        "text": "{leader} overruled me at the {hazard}."
+      },
+      {
+        "lineId": "OVERRULED_BY.crewLog",
+        "kind": "crew_log_line",
+        "maxChars": 120,
+        "person": "third",
+        "spec": {
+          "memoryType": "OVERRULED_BY",
+          "strength": "Normal",
+          "recordedFor": "Every voter whose vote differed from the decision",
+          "appliesWhen": "—",
+          "placeholders": {
+            "{leader}": "The name of the shuttle's leader who made the call.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7, 3.3 \"Overruled by [leader]\": this crew member's vote differed from the decision the leader made. {leader} is that leader; {hazard} is where.",
+          "view": "Crew Log",
+          "person": "third",
+          "job": "The end-of-run Crew Log line for this memory. The game shows it as '<Name>: <line>' (2.13), so the line itself starts lowercase, after the colon. GDD 2.13's example: “Lin: hurt at the acid storm because Okafor pushed deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{leader}",
+          "{hazard}"
+        ],
+        "text": "overruled by {leader} at the {hazard}."
+      },
+      {
+        "lineId": "INJURED_AT_HAZARD.crewScreen",
+        "kind": "memory_line",
+        "maxChars": 120,
+        "person": "first",
+        "spec": {
+          "memoryType": "INJURED_AT_HAZARD",
+          "strength": "Normal",
+          "recordedFor": "A crew member injured in any other case",
+          "appliesWhen": "—",
+          "placeholders": {
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7: this crew member was injured at a hazard, in any case other than another crew member's push.",
+          "view": "Crew screen",
+          "person": "first",
+          "job": "The first-person line the Crew screen shows for this memory, for whichever crew member holds it. GDD 3.3's example of this view: “Reyes died at the swarm nest. I pushed us deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{hazard}"
+        ],
+        "text": "I was hurt at the {hazard}."
+      },
+      {
+        "lineId": "INJURED_AT_HAZARD.crewLog",
+        "kind": "crew_log_line",
+        "maxChars": 120,
+        "person": "third",
+        "spec": {
+          "memoryType": "INJURED_AT_HAZARD",
+          "strength": "Normal",
+          "recordedFor": "A crew member injured in any other case",
+          "appliesWhen": "—",
+          "placeholders": {
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7: this crew member was injured at a hazard, in any case other than another crew member's push.",
+          "view": "Crew Log",
+          "person": "third",
+          "job": "The end-of-run Crew Log line for this memory. The game shows it as '<Name>: <line>' (2.13), so the line itself starts lowercase, after the colon. GDD 2.13's example: “Lin: hurt at the acid storm because Okafor pushed deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{hazard}"
+        ],
+        "text": "hurt at the {hazard}."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "CREWMATE_DIED_AFTER_MY_DECISION.crewScreen",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 24,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Matches the GDD 3.3 example almost exactly. First person, plain, covers the death after a push situation with both placeholders, no trait or pronoun leakage."
+      },
+      {
+        "lineId": "CREWMATE_DIED_AFTER_MY_DECISION.crewLog",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 T1",
+            "quote": "carried the loss of",
+            "severity": "minor",
+            "problem": "\"carried the loss\" is a mildly sentimental, figurative phrase that states a feeling rather than plain fact and does not say the crewmate died.",
+            "fix": "State plainly that the crewmate died after the push, e.g. use \"died\" with the same placeholders."
+          }
+        ],
+        "reason": "Starts lowercase, third person, no pronoun, and names the push and hazard, so it fits the slot. \"carried the loss of\" is slightly sentimental and vaguer than the plain-injury style of 2.14 T1/T2 and the 2.13 example; stating the death directly would be stronger."
+      },
+      {
+        "lineId": "MY_DISOBEDIENCE_HURT_CREWMATE.crewScreen",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "First person, plain, states the disobeyed order and the injured crewmate with both placeholders. It refers to the Captain without giving a name, gender or backstory (C2). It is slightly vague on which order, but A.7 allows either."
+      },
+      {
+        "lineId": "MY_DISOBEDIENCE_HURT_CREWMATE.crewLog",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Lowercase start, third person, no pronoun, plain wording, and both placeholders used. It describes the disobedience and the injury as A.7 requires."
+      },
+      {
+        "lineId": "HURT_BY_CREWMATE_PUSH.crewScreen",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "{leader} pushed deeper at the {hazard} and I was hurt.",
+            "severity": "minor",
+            "problem": "It does not say the holder voted otherwise or was overruled, which distinguishes this type from INJURED_AT_HAZARD.",
+            "fix": "Add that the holder wanted otherwise or that the push was against their vote, while staying plain."
+          }
+        ],
+        "reason": "Accurate and plain, with both placeholders and no leakage. Fit is weakened slightly because the line reads almost like generic injury, not the 'injured after a push I voted against' situation in A.7."
+      },
+      {
+        "lineId": "HURT_BY_CREWMATE_PUSH.crewLog",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Closely mirrors the GDD 2.13 example (hurt at X because Y pushed deeper). It starts lowercase, uses no pronoun, is third person, and uses both placeholders."
+      },
+      {
+        "lineId": "OVERRULED_BY.crewScreen",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Short first-person line that states exactly the overruled situation of A.7 and 3.3 with both placeholders. No trait, class or pronoun leakage."
+      },
+      {
+        "lineId": "OVERRULED_BY.crewLog",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Lowercase, third person, no pronoun, and plainly records being overruled by the leader at the hazard. Fits the slot and the A.7 situation."
+      },
+      {
+        "lineId": "INJURED_AT_HAZARD.crewScreen",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Plain first-person statement of injury at a hazard, with the only placeholder. It leaks no trait or pronoun and matches the A.7 catch-all injury situation."
+      },
+      {
+        "lineId": "INJURED_AT_HAZARD.crewLog",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Lowercase start, third person, no pronoun, plain injury statement. Matches the GDD 2.13 example form and the A.7 situation."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Should the Crew Log and memory lines for injury types use 'hurt' or 'injured'? The GDD uses both ('injured', 'hurt at the acid storm').",
+        "whyItMatters": "Consistent vocabulary across fixed text and the Blind Reader's ability to tell similar memory types apart."
+      }
+    ]
+  }
+}

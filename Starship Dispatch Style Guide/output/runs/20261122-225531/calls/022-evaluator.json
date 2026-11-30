@@ -1,0 +1,505 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E1.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A distress beacon signal comes in from stranded miners. A wrecked rig lies near the signal. The crew can rescue them, salvage the wrecked rig, or ignore it."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Rescue them",
+          "effects": "Kade joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Rescue them' (past tense, no numbers)."
+        },
+        "text": "Kade, a pilot, joined the crew. The storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E1.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Salvage their wrecked rig",
+          "effects": "+80 ore · The storm arrives 1h sooner",
+          "job": "The result line after the player chose 'Salvage their wrecked rig' (past tense, no numbers)."
+        },
+        "text": "The crew salvaged the wrecked rig with tools and drills, and ore came back aboard. The storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the beacon unanswered. The ship held its course."
+      },
+      {
+        "lineId": "event:E2.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "The wreck of a medical frigate lies ahead. The crew can search the wreck, take its supplies, or ignore it."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Search the wreck",
+          "effects": "Mira joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Search the wreck' (past tense, no numbers)."
+        },
+        "text": "The crew searched the wreck. Mira, a medic from the frigate, joined the crew. The storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E3.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "An ion current crosses the ship's path. The crew can ride the current or stay on course."
+      },
+      {
+        "lineId": "event:E3.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Ride the current",
+          "effects": "−40 fuel · The storm arrives 2h later",
+          "job": "The result line after the player chose 'Ride the current' (past tense, no numbers)."
+        },
+        "text": "The ship rode the current. It cost fuel, and the storm's arrival moved later."
+      },
+      {
+        "lineId": "event:E4.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A derelict refinery lies ahead, dark and idle. The crew can restart it, strip it, or ignore it. A restart risks injury to a crew member."
+      },
+      {
+        "lineId": "event:E6.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E6",
+          "title": "Old grudge",
+          "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Hold a hearing",
+              "effects": "Both crew members' scores +1 · The storm arrives 1h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Let it go",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "requiredPlaceholders": [
+          "{crewmateA}",
+          "{crewmateB}"
+        ],
+        "text": "{crewmateA} and {crewmateB} have a strained standing toward each other."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E1.intro",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 22,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "A wrecked rig lies near the signal.",
+            "severity": "minor",
+            "problem": "States a location relationship between the rig and the signal that the GDD does not establish.",
+            "fix": "Say only that the miners' wrecked rig is part of the event, without asserting where it lies."
+          }
+        ],
+        "reason": "The intro is mostly a neutral report that lists the choices. Under 2.14 W8, the rig's position near the signal is invented detail. Remove it.\n"
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "scores": {
+          "world": 17,
+          "voice": 22,
+          "form": 22,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "a pilot",
+            "severity": "minor",
+            "problem": "The recruit's class is a GDD fact, but it was added to the result line even though the line only needs to say what happened.",
+            "fix": "Drop the class description or keep it minimal."
+          },
+          {
+            "rule": "2.14 W1",
+            "quote": "Kade, a pilot, joined the crew.",
+            "severity": "minor",
+            "problem": "The line does not mention the other miners, so their fate stays unstated, which is acceptable under C5. No violation beyond the extra class detail.",
+            "fix": "No change needed beyond trimming."
+          }
+        ],
+        "reason": "The line states what happened without numbers and uses the correct storm-timing phrasing (G6). The added class detail is unnecessary but not false.\n"
+      },
+      {
+        "lineId": "event:E1.B.result",
+        "scores": {
+          "world": 17,
+          "voice": 22,
+          "form": 22,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "with tools and drills",
+            "severity": "minor",
+            "problem": "Invents the method used to salvage the rig; the GDD only gives the outcome.",
+            "fix": "Remove the method and say only that the crew salvaged the rig."
+          }
+        ],
+        "reason": "The outcome and the timing phrase are correct (G6, G4). The salvage method with tools and drills adds detail beyond the supplied facts under W8.\n"
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "scores": {
+          "world": 18,
+          "voice": 22,
+          "form": 22,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The ship held its course.",
+            "severity": "minor",
+            "problem": "Adds an outcome claim (the ship held course) that the GDD does not state; the choice only has no effect.",
+            "fix": "Say only that the crew ignored the beacon and nothing changed."
+          }
+        ],
+        "reason": "The result correctly conveys no effect. \"Held its course\" is a small invented outcome under W8. Keep it to the ignored beacon.\n"
+      },
+      {
+        "lineId": "event:E2.intro",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [],
+        "reason": "The line is a neutral report that lists the choices without adding causes or outcomes. It stays within the GDD facts (C4, C5)."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "The line states plainly what happened, names Mira as a medic from the frigate (C4), and uses the correct storm-timing phrasing (G6). It has no numbers."
+      },
+      {
+        "lineId": "event:E3.intro",
+        "scores": {
+          "world": 21,
+          "voice": 23,
+          "form": 23,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.11",
+            "quote": "An ion current crosses the ship's path.",
+            "severity": "minor",
+            "problem": "Does not signal that the storm is close, the reason this event is drawn, so the player lacks the context for the choice.",
+            "fix": "Mention only supplied state, such as the storm being near, without inventing causes."
+          }
+        ],
+        "reason": "The intro lists both choices in neutral present tense. It omits the supplied storm-proximity state that explains the event, which weakens fit (2.11)."
+      },
+      {
+        "lineId": "event:E3.A.result",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "The line says plainly that the ship rode the current, that fuel was spent and that the storm's arrival moved later, with no numbers (G6)."
+      },
+      {
+        "lineId": "event:E4.intro",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 23,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "dark and idle",
+            "severity": "minor",
+            "problem": "Sensory detail about the refinery's state is not supplied; it implies a condition the GDD does not establish.",
+            "fix": "Describe the refinery only as derelict, or limit sensory detail to existing hazards and gear."
+          }
+        ],
+        "reason": "The intro names the choices and the injury risk (E4's listed refinery injury, W9). \"Dark and idle\" is an unsupported description under W8."
+      },
+      {
+        "lineId": "event:E6.intro",
+        "scores": {
+          "world": 20,
+          "voice": 20,
+          "form": 20,
+          "fit": 15
+        },
+        "violations": [
+          {
+            "rule": "2.13",
+            "quote": "have a strained standing toward each other",
+            "severity": "major",
+            "problem": "Does not present the choice to hold a hearing or let it go, and it does not say that the grudge is an old one, so the slot's job is not done.",
+            "fix": "State the conflict and the choice to hold a hearing or let it go."
+          },
+          {
+            "rule": "2.14 W10",
+            "quote": "strained standing",
+            "severity": "minor",
+            "problem": "The event triggers at a score of −1 or lower, which is not necessarily the Strained state in the GDD, and \"standing\" is vague.",
+            "fix": "Use a plain phrase such as \"a grudge\" or \"ill will\"."
+          }
+        ],
+        "reason": "The line gives the player no hint of the choices and uses vague wording (2.11). Say that the two crew have a grudge and that the crew can hold a hearing or let it go."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Does the Old grudge event's trigger (a score of −1 or lower) correspond to Strained or Distrust, and may fixed text name either state?",
+        "whyItMatters": "The E6 intro needs an accurate label for the relationship without inventing a state."
+      },
+      {
+        "question": "May event text mention a recruit's class (Kade is a pilot, Mira a medic) in result lines?",
+        "whyItMatters": "Class details are GDD facts, but extra detail in a short result line is optional, and reviewers need a consistent standard."
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The title mark (GDD v1.5, 2.2), the same drawing as the Android launcher and splash icon (androidApp's
+     ic_title_mark), on the same 108-unit grid so the Compose splash lines up with the system one. Not tinted. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#E4E7EA"
+        android:pathData="M54,32 L76,74 L54,63 L32,74 Z" />
+    <path
+        android:fillColor="#E2A33A"
+        android:pathData="M54,66 L60,69 L54,78 L48,69 Z" />
+</vector>

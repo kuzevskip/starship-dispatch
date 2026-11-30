@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Starship Dispatch — GDD v1.4 — Appendix E — Wishlist (Not in This Build)</title><style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-left { content: "Starship Dispatch · Game Design Document v1.4"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --accent: #2f5d9f; --ink: #1f2430; --muted: #5b6577; --line: #d5dbe5; --soft: #f5f7fb; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); background: #fff; margin: 0; }
+h1, h2, h3, h4 { color: #16233b; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+h2 { font-size: 19pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4pt; margin: 0 0 12pt; break-before: page; page-break-before: always; }
+h3 { font-size: 12.5pt; margin: 18pt 0 6pt; }
+p { margin: 0 0 7pt; }
+p:has(+ table), p:has(+ ul), p:has(+ ol), p:has(+ pre), p:has(+ blockquote), p:has(+ .figure) { break-after: avoid; page-break-after: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 2pt 0; }
+ul, ol { break-inside: avoid; page-break-inside: avoid; }
+li > ul, li > ol { margin: 2pt 0; }
+strong { color: #111a2e; }
+hr { display: none; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 11pt; font-size: 8.4pt; line-height: 1.36; }
+th, td { border: 1px solid var(--line); padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eaf0f8; color: #16233b; font-weight: 700; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+table.long { break-inside: auto; page-break-inside: auto; }
+thead { display: table-header-group; }
+table:not(:has(thead)) th, table:not(:has(thead)) td { padding: 3pt 6pt; }
+table:not(:has(thead)) td:first-child { width: 22%; }
+blockquote { margin: 8pt 0 10pt; padding: 7pt 11pt; background: var(--soft); border-left: 3px solid var(--accent); color: #27324a; break-inside: avoid; }
+blockquote p:last-child { margin-bottom: 0; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; background: #f1f3f7; padding: 0 1.5pt; border-radius: 3px; }
+pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 6px; padding: 7pt 10pt; font-size: 7.6pt; line-height: 1.32; white-space: pre-wrap; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 10pt; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.figure { margin: 8pt 0 10pt; break-inside: avoid; }
+.figure svg { width: 100%; height: auto; display: block; }
+
+.cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; page-break-after: always; }
+.cover .eyebrow { font-size: 10pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-top: 30mm; }
+.cover h1 { font-size: 40pt; margin: 6pt 0 4pt; color: #101a2f; border: none; }
+.cover .subtitle { font-size: 16pt; color: var(--muted); margin-bottom: 14pt; }
+.cover .meta { font-size: 10.5pt; color: var(--ink); border-top: 2px solid var(--accent); padding-top: 9pt; display: inline-block; }
+.cover .note { font-size: 10pt; color: var(--muted); margin-top: 8pt; }
+.cover .contents h4 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 6pt; }
+.cover .contents ol, .cover .contents ul { font-size: 10.5pt; margin-bottom: 10pt; }
+.cover .contents .small { font-size: 9pt; color: var(--muted); }
+
+.appx-head { border-bottom: 2px solid var(--accent); padding-bottom: 8pt; margin-bottom: 14pt; }
+.appx-head .eyebrow { font-size: 9pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.appx-head h1 { font-size: 22pt; margin: 4pt 0 0; }
+.appx-head .meta { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+</style></head><body>
+<header class="appx-head">
+  <div class="eyebrow">Starship Dispatch · Game Design Document v1.4</div>
+  <h1>Appendix E — Wishlist (Not in This Build)</h1>
+  <div class="meta">Appendix to the Starship Dispatch Game Design Document · November 2026</div>
+</header><p>Ideas cut from the design or never brought into it. They are recorded here so they aren't lost; none of them is part of the capstone build or its schedule.</p>
+<table class="long">
+<thead>
+<tr>
+<th>Idea</th>
+<th>What it would add</th>
+<th>Why it's not in this build</th>
+<th>Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rift Expansion</strong></td>
+<td>An alternate route from Sector 3 that the storm can't follow: 4 deadly fuel planets, temporary alien conditions that visibly change crew behavior (Void Insomnia, Spore Euphoria, Xeno-Dread), and temporal hazards. The pressure shifts from time to resources</td>
+<td>A second win path to build and balance; too large for 6 weeks</td>
+<td>v0.1 stretch goal</td>
+</tr>
+<tr>
+<td><strong>Narrator agent</strong></td>
+<td>Rewrites each mission report as a short story around the crew's quotes</td>
+<td>A second in-game agent type; templates plus the crew's quotes already deliver the key moment</td>
+<td>v0.1 planned extension</td>
+</tr>
+<tr>
+<td><strong>Void Crystals</strong></td>
+<td>A rare resource earned only by pushing deeper on 3★+ planets, spent on one-time prototype modules (Storm Anchor, Stasis Pod, Med Drone, Long-Range Scanner)</td>
+<td>A new economy to balance</td>
+<td>Author's idea</td>
+</tr>
+<tr>
+<td><strong>Level 2 upgrades</strong></td>
+<td>A second, stronger level for each module</td>
+<td>The stress test found it unaffordable until the last sector</td>
+<td>v0.1</td>
+</tr>
+<tr>
+<td><strong>Real-time storm mode</strong></td>
+<td>A harder mode where the storm moves on the real clock</td>
+<td>The main game promises casual players never lose while away</td>
+<td>Design discussion</td>
+</tr>
+<tr>
+<td><strong>Carry-over between runs</strong></td>
+<td>An archive of past Crew Logs, or a small starting bonus after a lost run</td>
+<td>Meta-progression beyond a 6-week solo build</td>
+<td>Stress test (Casual Player)</td>
+</tr>
+<tr>
+<td><strong>Alien conditions on the main route</strong></td>
+<td>Visible, temporary behavior changes from dangerous Fauna hazards</td>
+<td>Depends on the Rift systems</td>
+<td>Author's idea</td>
+</tr>
+<tr>
+<td><strong>Crew vote on taking the Rift</strong></td>
+<td>Route choice becomes a crew decision</td>
+<td>Needs the Rift</td>
+<td>Author's idea</td>
+</tr>
+<tr>
+<td><strong>Keepsakes</strong></td>
+<td>Personal items the player can give a crew member to ease a strong memory</td>
+<td>Would let players cancel the key moment on purpose</td>
+<td>Author's idea</td>
+</tr>
+<tr>
+<td><strong>Déjà vu, false memories, time loops</strong></td>
+<td>Sci-fi twists on the memory system</td>
+<td>Would weaken the reliable memories the Crew Agent depends on</td>
+<td>Author's idea</td>
+</tr>
+<tr>
+<td><strong>AI-written sector events</strong></td>
+<td>Events written during play, tailored to the crew's history</td>
+<td>6 fixed events are enough, and it would add an in-game agent. The content tools write the fixed events' text during development (4.9)</td>
+<td>Early drafts</td>
+</tr>
+<tr>
+<td><strong>Content and platform growth</strong></td>
+<td>iOS release, Survivor planets, Social hazards, rank progression, Legacy bonuses, player accounts</td>
+<td>Content volume, not core design</td>
+<td>Early drafts</td>
+</tr>
+</tbody>
+</table>
+</body></html>

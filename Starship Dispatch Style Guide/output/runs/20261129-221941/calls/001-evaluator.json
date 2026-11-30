@@ -1,0 +1,546 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The cargo pod went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "The beacon went wrong. {crewmate} was hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The cargo pod went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "The beacon went wrong. {crewmate} was hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The beacon went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "The cargo pod went wrong. {crewmate} was hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "event:E1.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A distress beacon pulses on the long-range board. Stranded miners wait beside their wrecked rig. The ship can answer the call, salvage the rig, or hold its course."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Rescue them",
+          "effects": "Kade joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Rescue them' (past tense, no numbers)."
+        },
+        "text": "The miners were taken aboard. Kade joined the crew, and the storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew ignored the beacon and moved on. The ship held its course."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Search the wreck",
+          "effects": "Mira joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Search the wreck' (past tense, no numbers)."
+        },
+        "text": "The crew searched the wreck. Mira joined the crew, and the storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E2.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the frigate where it lay. The ship turned away, and the wreck fell behind."
+      },
+      {
+        "lineId": "event:E3.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Stay on course",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Stay on course' (past tense, no numbers)."
+        },
+        "text": "The ship held course and the ion current passed by."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Restart it",
+          "effects": "+60 fuel · A random crew member is injured",
+          "job": "The result line after the player chose 'Restart it' (past tense, no numbers)."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The refinery restarted. {crewmate} was injured in the restart, and the crew carried fuel back to the ship."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 22,
+          "fit": 18
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The deep vein went wrong.",
+            "severity": "minor",
+            "problem": "The line is almost entirely generic and gives no sensory detail of the vein itself, so the player has nothing to picture.",
+            "fix": "Add allowed sensory detail about the vein (rock, glint, dust) before the hurt, without naming a cause."
+          },
+          {
+            "rule": "4.9",
+            "quote": "The deep vein went wrong. {crewmate} was hurt",
+            "severity": "minor",
+            "problem": "The frame is identical to the cargo pod and beacon lines, so the three Opportunity lines are not distinct.",
+            "fix": "Vary the wording per hazard using that hazard's own appearance."
+          }
+        ],
+        "reason": "True to W8: no cause is named, the hurt is stated plainly, and it does not say the whole haul was lost. But it is a bare template shared with the pod and beacon lines, so fit loses points under 4.9 and W8 for missing allowed sensory detail."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 22,
+          "fit": 18
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The cargo pod went wrong.",
+            "severity": "minor",
+            "problem": "No sensory detail of the pod is given, so the line is a stripped template with nothing to picture.",
+            "fix": "Add allowed detail about how the pod looks or sits, without naming a mechanism or cause."
+          },
+          {
+            "rule": "4.9",
+            "quote": "The cargo pod went wrong. {crewmate} was hurt",
+            "severity": "minor",
+            "problem": "The frame is identical to the vein and beacon lines, so the slot is not distinct.",
+            "fix": "Give the pod its own wording while keeping the cause unnamed."
+          }
+        ],
+        "reason": "The outcome is correct and invents no cause (W8), and the shuttle leaving with what it already had matches 2.9. But the line is generic and duplicates the frame of its sibling Opportunity lines, which weakens fit."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 22,
+          "fit": 18
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The beacon went wrong.",
+            "severity": "minor",
+            "problem": "The line gives nothing specific to the beacon for the player to picture.",
+            "fix": "Add allowed detail about the beacon (its pulse, its signal) without assigning a cause."
+          },
+          {
+            "rule": "4.9",
+            "quote": "The beacon went wrong. {crewmate} was hurt",
+            "severity": "minor",
+            "problem": "The frame is identical to the vein and pod lines, so the slot is not distinct.",
+            "fix": "Vary the wording using the beacon's own look or sound."
+          }
+        ],
+        "reason": "There is no invented cause and the outcome is stated plainly, which meets W8. It is still a bare shared template, so fit loses points under 4.9 and W8 for missing allowed detail."
+      },
+      {
+        "lineId": "event:E1.intro",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 23,
+          "fit": 20
+        },
+        "violations": [
+          {
+            "rule": "2.14 W1",
+            "quote": "Stranded miners wait beside their wrecked rig.",
+            "severity": "minor",
+            "problem": "The line adds a scene detail, miners waiting beside the rig, that goes beyond what the GDD establishes.",
+            "fix": "Say only that miners are stranded and their rig is wrecked."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "The ship can answer the call, salvage the rig, or hold its course.",
+            "severity": "minor",
+            "problem": "The line previews the choices in prose, repeating the buttons the interface already shows.",
+            "fix": "Replace the choice recap with a sensory detail of the beacon or wreck."
+          }
+        ],
+        "reason": "The intro is mostly lore-safe, but the miners waiting beside the rig slightly invents a scene (W1/W8). The choice recap duplicates the UI, so fit is weaker than it could be."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G6",
+            "quote": "the storm's arrival moved sooner",
+            "severity": "minor",
+            "problem": "This is correct, but it leaves the miners' fate unaddressed beyond 'taken aboard', which is borderline for the C5 rule on the fate of those not rescued.",
+            "fix": "Keep as is, or refer only to the rescue."
+          }
+        ],
+        "reason": "The line states what happened in words, with no numbers, and describes storm timing correctly per G6. It is clear and fits the slot; the minor deduction is only for being a plain template."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 24,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 C5",
+            "quote": "The crew ignored the beacon and moved on.",
+            "severity": "minor",
+            "problem": "Moving on leaves the miners' fate unstated, which is allowed, but the line is generic and has little to picture.",
+            "fix": "Add a short sensory detail of the fading beacon without implying the miners' fate."
+          }
+        ],
+        "reason": "The line is true to the choice and invents nothing. 'The ship held its course' is slightly redundant, so fit loses a little under C5/G1."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [],
+        "reason": "The line states plainly what happened, uses no numbers, and treats the storm timing correctly under G6. The repeated 'joined the crew' phrasing and the minimal detail keep fit just short of full marks."
+      },
+      {
+        "lineId": "event:E2.C.result",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "The line is lore-safe, assigns no cause to the wreck, and tells the player the crew ignored it. The detail about the wreck falling behind is allowed sensory detail."
+      },
+      {
+        "lineId": "event:E3.B.result",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "the ion current passed by",
+            "severity": "minor",
+            "problem": "The current is said to pass by, which adds a small mechanic-ish event beyond 'no effect' but is harmless sensory detail.",
+            "fix": "Optionally add what the current looks or sounds like."
+          }
+        ],
+        "reason": "The line correctly conveys the no-effect choice with no numbers. It is brief and could carry slightly more sensory detail about the ion current."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "scores": {
+          "world": 17,
+          "voice": 22,
+          "form": 22,
+          "fit": 18
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "was injured in the restart",
+            "severity": "major",
+            "problem": "This names a cause for the injury, the restart; the GDD only says a random crew member is injured.",
+            "fix": "State that {crewmate} was injured without tying it to a mechanism."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "the crew carried fuel back to the ship",
+            "severity": "minor",
+            "problem": "This adds a carrying action and tactic the GDD does not name.",
+            "fix": "Say only that the refinery gave fuel."
+          }
+        ],
+        "reason": "The injury is attributed to a mechanism (W8), which is invented beyond the GDD's plain 'a random crew member is injured' (E4). The carrying detail adds an unsupported action; the line should state the injury and fuel gain plainly."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "May an event result line name the miners' or a wreck's fate, such as 'left behind', when the crew ignores a beacon?",
+        "whyItMatters": "C5 says the fate of the unrescued stays unstated in E1 and E2, but how far 'left behind' phrasing may go is unclear."
+      },
+      {
+        "question": "For E4 A, may the injury be tied to the refinery restart in prose?",
+        "whyItMatters": "W9 allows E4's refinery injury, but W8 forbids naming causes; it is unclear whether 'in the restart' counts as a cause."
+      }
+    ]
+  }
+}

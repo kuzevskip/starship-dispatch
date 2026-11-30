@@ -1,0 +1,69 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 1 of 3: make the smallest edit that fixes every listed violation. Keep everything else word for word.",
+    "lines": [
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Kade recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "{crewmate} died on a push I voted for. Abort, Captain. Turn us back.",
+        "otherLinesInThisSlot": [
+          "I won't push us into another loss. Not after {crewmate}.",
+          "Turn us around. I won't lose anyone else the way I lost {crewmate}.",
+          "{crewmate} died on a push I voted for. The math changed.",
+          "We pushed, and {crewmate} died. Captain, please, let's turn back."
+        ],
+        "score": 71,
+        "reason": "The line is accurate to the GDD. It recalls a death after Kade's own push vote (A.7), uses the Captain correctly, and stays within 80 characters. It loses fit points because its first sentence copies a sibling line's frame, and the blunt command at the end dilutes the haunted tone (2.14 T3). Rework the opening so it is distinct, and keep the guilt as the main note..",
+        "violations": [
+          {
+            "rule": "1.4",
+            "quote": "{crewmate} died on a",
+            "severity": "major",
+            "problem": "Shares '{crewmate} died on a' with Vasquez's line for the same slot (“{crewmate} died on a push I voted for. The math changed.”). Give Kade their own words."
+          },
+          {
+            "rule": "1.4",
+            "quote": "{crewmate} died on a push I voted for.",
+            "severity": "minor",
+            "problem": "This opening repeats the frame and wording of another line in the slot ('{crewmate} died on a push I voted for. The math changed.'), so the two lines are not distinct.",
+            "fix": "Open with a different frame, such as a direct reaction, so it doesn't repeat the sibling line's first sentence."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "Abort, Captain. Turn us back.",
+            "severity": "minor",
+            "problem": "The line is tagged haunted, but the second half is a blunt command. The remembered guilt is stated flatly, and the quote leans toward the blunt tone.",
+            "fix": "Let the remembered loss carry the line, and cut or soften the command so the haunted tone comes through."
+          }
+        ],
+        "previousAttempts": []
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "text": "I voted to push, and {crewmate} paid for it. I'm not doing that twice.",
+        "changed": "Replaced the shared '{crewmate} died on a push I voted for' opening with Kade's own wording and dropped the blunt 'Abort, Captain. Turn us back.' command so guilt carries the haunted tone (1.4, 2.14 T3)."
+      }
+    ]
+  }
+}

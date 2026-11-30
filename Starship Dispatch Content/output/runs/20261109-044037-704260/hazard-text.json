@@ -1,0 +1,505 @@
+{
+  "game": "Starship Dispatch",
+  "contentType": "hazardText",
+  "schemaVersion": 1,
+  "gddVersion": "1.1",
+  "generatedAt": "2026-11-09T04:43:03+00:00",
+  "generator": "Starship Dispatch content pipeline",
+  "placeholders": {
+    "{crewmate}": "The game fills in the name of the crewmate the line is about."
+  },
+  "hazards": [
+    {
+      "id": "cave_in",
+      "name": "Cave-in",
+      "category": "Structural",
+      "counteredBy": "Engineer",
+      "setup": {
+        "text": "Dust sifts from the tunnel ceiling, and loose rock ticks down ahead of the crew.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 G1"
+        ]
+      },
+      "passed": {
+        "text": "The crew crossed under the unstable roof and cleared the rubble without further falls.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.14 G2"
+        ]
+      },
+      "failed": {
+        "text": "The roof gave way over the crew, and {crewmate} was struck by falling rock and injured. The shuttle turned for home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew backed out of the tunnel while the roof was still, and the shuttle turned homeward.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.14 G2"
+        ]
+      }
+    },
+    {
+      "id": "collapsing_shaft",
+      "name": "Collapsing shaft",
+      "category": "Structural",
+      "counteredBy": "Engineer",
+      "setup": {
+        "text": "Timber and steel props groan in a vertical shaft, and the platform hangs over a drop.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W7"
+        ]
+      },
+      "passed": {
+        "text": "The crew descended along the failing supports and came back up with the haul.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.14 G2"
+        ]
+      },
+      "failed": {
+        "text": "A support frame snapped, and {crewmate} was thrown against the shaft wall and injured.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew stayed at the shaft mouth and went back to the shuttle.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "drill_failure",
+      "name": "Drill failure",
+      "category": "Structural",
+      "counteredBy": "Engineer",
+      "setup": {
+        "text": "The drill rig grinds, throws sparks and stalls in the rock face.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W7"
+        ]
+      },
+      "passed": {
+        "text": "The crew freed the seized bit, restarted the rig and cut the seam.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.14 W7"
+        ]
+      },
+      "failed": {
+        "text": "The drill kicked back as it restarted, and {crewmate} was injured by the recoil.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the stalled drill in the rock face and returned to the shuttle.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "burrowing_predators",
+      "name": "Burrowing predators",
+      "category": "Fauna",
+      "counteredBy": "Soldier",
+      "setup": {
+        "text": "The ground ripples under the crew's boots, and loose soil sinks into fresh tunnels.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W4"
+        ]
+      },
+      "passed": {
+        "text": "The crew kept to solid rock, drove the burrowers back and worked the site.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "Something surged up through the soil and bit {crewmate}, who was injured.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew backed onto bare rock and returned to the shuttle as the soil kept moving.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "swarm_nest",
+      "name": "Swarm nest",
+      "category": "Fauna",
+      "counteredBy": "Soldier",
+      "setup": {
+        "text": "Winged bodies crawl over a papery nest, and the drone swells as the crew approach.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 G2"
+        ]
+      },
+      "passed": {
+        "text": "The crew slipped past the hive while the swarm was driven off, and finished the work.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The swarm broke from the nest and covered {crewmate}, who was stung and injured.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the nest undisturbed and returned to the shuttle.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "territorial_beast",
+      "name": "Territorial beast",
+      "category": "Fauna",
+      "counteredBy": "Soldier",
+      "setup": {
+        "text": "A large animal stands over a trampled patch of ground, bristling, and does not yield.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W4"
+        ]
+      },
+      "passed": {
+        "text": "The crew held the beast at bay and moved past it.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The beast charged and struck {crewmate}, who was injured.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew edged away from the beast and returned to the shuttle.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "radiation_spike",
+      "name": "Radiation spike",
+      "category": "Environmental",
+      "counteredBy": "Pilot",
+      "setup": {
+        "text": "Dosimeters chatter and climb as a surge of radiation sweeps the site.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W7"
+        ]
+      },
+      "passed": {
+        "text": "The crew timed the surge, worked in the lull and got clear.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The surge peaked while the crew was exposed, and {crewmate} was injured by the dose.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew sealed their suits and returned to the shuttle while readings stayed high.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "acid_storm",
+      "name": "Acid storm",
+      "category": "Environmental",
+      "counteredBy": "Pilot",
+      "setup": {
+        "text": "Yellow cloud rolls over the ridge, and rain hisses where it strikes the rock.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W9"
+        ]
+      },
+      "passed": {
+        "text": "The crew worked through the gaps in the front and finished as the rain thickened.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      },
+      "failed": {
+        "text": "A sheet of acid caught {crewmate} in the open. The injury sent the crew back.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew ran for the shuttle ahead of the acid front and lifted off.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "fuel_vent_eruption",
+      "name": "Fuel vent eruption",
+      "category": "Environmental",
+      "counteredBy": "Pilot",
+      "setup": {
+        "text": "A fuel vent shudders and hisses, and a vapor plume builds above it.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W7"
+        ]
+      },
+      "passed": {
+        "text": "The crew kept clear of the plume, and the vent settled while they finished.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      },
+      "failed": {
+        "text": "The vent erupted under the crew, and {crewmate} was thrown clear and injured.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the shuddering vent and returned to the shuttle.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "rich_deep_vein",
+      "name": "Rich deep vein",
+      "category": "Opportunity",
+      "counteredBy": "No one",
+      "setup": {
+        "text": "A seam of dense mineral runs wide and bright into the rock, deeper than the lamps reach.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 G1"
+        ]
+      },
+      "passed": {
+        "text": "The crew cut into the vein and carried out the haul.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The cut went deeper than the rock allowed, and {crewmate} was injured as it gave way.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the vein uncut and returned to the shuttle.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "derelict_cargo_pod",
+      "name": "Derelict cargo pod",
+      "category": "Opportunity",
+      "counteredBy": "No one",
+      "setup": {
+        "text": "A cargo pod rests on its side, its hatch seals cracked.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 C5"
+        ]
+      },
+      "passed": {
+        "text": "The crew pried the hatch, loaded the contents and left.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The pod shifted as the crew opened it, and {crewmate} was injured.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the pod sealed and returned to the shuttle.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9"
+        ]
+      }
+    },
+    {
+      "id": "storm_tracking_beacon",
+      "name": "Storm-tracking beacon",
+      "category": "Opportunity",
+      "counteredBy": "No one",
+      "setup": {
+        "text": "A storm-tracking beacon still hums, its dish turning slowly.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W4"
+        ]
+      },
+      "passed": {
+        "text": "The crew reached the beacon and got it running.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.9"
+        ]
+      },
+      "failed": {
+        "text": "The beacon's mast came down as the crew worked, and {crewmate} was injured.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the beacon blinking and returned to the shuttle.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    }
+  ]
+}

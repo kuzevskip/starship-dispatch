@@ -1,0 +1,196 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Acid storm: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "Acid rain hissed against the crew's suits and lamps, and the crew got past the storm.",
+        "otherLinesInThisSlot": [
+          "The crew worked at the battered, sealed pod and got past it."
+        ]
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The cargo pod went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "The beacon went wrong. {crewmate} was hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Derelict cargo pod: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew worked at the battered, sealed pod and got past it.",
+        "otherLinesInThisSlot": [
+          "Acid rain hissed against the crew's suits and lamps, and the crew got past the storm."
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The cargo pod went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "The beacon went wrong. {crewmate} was hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The beacon went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "The cargo pod went wrong. {crewmate} was hurt, and the crew left with what they already had."
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "The line describes what the acid storm does (rain hissing on suits and lamps) using generic work gear (G5), with no invented objects or causes. It is past tense, neutral, and ends without sending the crew home, so another hazard can follow."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The deep vein went wrong.",
+            "severity": "minor",
+            "problem": "The line gives the player nothing to picture about the vein; the developer ruling allows describing what the hazard itself looks or sounds like.",
+            "fix": "Add a brief look or sound of the vein itself without naming a cause or object."
+          }
+        ],
+        "reason": "The line follows the W8 ruling for Opportunity failures: the hazard went wrong, {crewmate} was hurt, and the crew left with what they had. It names no cause and does not claim the whole haul was lost. It is minimal and shares its frame with the pod and beacon lines, so there is little sensory detail."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "scores": {
+          "world": 19,
+          "voice": 23,
+          "form": 23,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "battered, sealed pod",
+            "severity": "minor",
+            "problem": "\"Sealed\" is a state the GDD does not establish for the derelict cargo pod, and the crew working at it implies a tactic the GDD doesn't name.",
+            "fix": "Drop \"sealed\" and keep to what a derelict pod looks or sounds like without adding a mechanism or tactic."
+          }
+        ],
+        "reason": "The line is a plain past-tense report and does not send the crew home. \"Sealed\" is a small invented detail about the pod (W8), and \"worked at\" hints at a tactic."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The cargo pod went wrong.",
+            "severity": "minor",
+            "problem": "The line gives no sense of what the pod looks like, so the player has little to picture.",
+            "fix": "Add a brief allowed look or sound of the derelict pod without naming a cause."
+          }
+        ],
+        "reason": "The line follows the W8 ruling on failed Opportunity lines: it names no cause, says {crewmate} was hurt, and says the crew kept what they had. It is correct but bare, and it repeats the frame of the other two Opportunity failed lines."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The beacon went wrong.",
+            "severity": "minor",
+            "problem": "The line gives no detail of the storm-tracking beacon, so the player has little to picture.",
+            "fix": "Add a brief allowed look or sound of the beacon without naming a cause."
+          }
+        ],
+        "reason": "The line follows the W8 ruling on failed Opportunity lines: it names no cause, {crewmate} was hurt, and the crew kept what they had. It is correct but bare, and it shares its frame with the vein and pod lines."
+      }
+    ],
+    "openQuestions": []
+  }
+}

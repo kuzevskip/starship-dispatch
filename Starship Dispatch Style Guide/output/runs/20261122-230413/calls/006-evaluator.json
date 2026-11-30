@@ -1,0 +1,483 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:territorial_beast.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "passed",
+          "job": "Mission report line for the Territorial beast: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ]
+      },
+      {
+        "lineId": "hazard:territorial_beast.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Territorial beast: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:territorial_beast.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "aborted",
+          "job": "Mission report line for the Territorial beast: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew backed away from the growling animal, gave up its ground and returned to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The crew backed out of the dusty tunnel before the ceiling shifted again and returned to the shuttle.",
+          "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home.",
+          "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle.",
+          "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle.",
+          "The crew eased back from the humming mound, left the nest untouched and returned to the shuttle.",
+          "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle.",
+          "The crew turned back from the hissing rain, covered up and returned to the shuttle.",
+          "The crew backed away from the hissing vents, left the cracks behind and returned to the shuttle.",
+          "The crew left the glittering seam untouched and walked back to the shuttle.",
+          "The crew left the pod as they found it and walked back to the shuttle.",
+          "The crew left the blinking beacon on its ridge and walked back to the shuttle."
+        ]
+      },
+      {
+        "lineId": "hazard:radiation_spike.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "setup",
+          "job": "Mission report line for the Radiation spike: what the crew find (present tense)"
+        },
+        "text": "The hand counters crackle and climb. A pale shimmer hangs over the ground, and the suit alarms begin to chirp.",
+        "otherLinesInThisSlot": [
+          "Dust sifts from the tunnel ceiling and loose rock clatters down the walls. The passage ahead is half buried in fresh rubble.",
+          "The vertical shaft groans. Timber supports bow inward, and the ladder rungs shake as grit streams down the walls.",
+          "The drill shudders, then grinds to a stop. A burning smell rises from the housing and the bit is jammed in the rock.",
+          "The ground ripples underfoot. Loose soil heaves in lines, and fresh mounds break the surface closer to the crew.",
+          "A papery mound clings to the rock ahead. A dark cloud hangs over it, and a steady drone fills the air.",
+          "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing.",
+          "Yellow clouds roll in low over the ground. Rain hisses where it lands, and pitted rock steams around the crew.",
+          "The ground trembles and the vents begin to whistle. Heat shimmers above the cracks as a sharp reek of fuel spreads.",
+          "The tunnel opens onto a thick band of bright mineral running deeper into the rock. The seam glitters under the lamps.",
+          "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded.",
+          "A storm-tracking beacon stands on a ridge, its lamp blinking. Its antenna turns slowly, and a faint tone repeats from the casing."
+        ]
+      },
+      {
+        "lineId": "hazard:radiation_spike.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Radiation spike: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ]
+      },
+      {
+        "lineId": "hazard:radiation_spike.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "failed",
+          "job": "Mission report line for the Radiation spike: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:radiation_spike.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "aborted",
+          "job": "Mission report line for the Radiation spike: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The crew backed out of the dusty tunnel before the ceiling shifted again and returned to the shuttle.",
+          "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home.",
+          "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle.",
+          "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle.",
+          "The crew eased back from the humming mound, left the nest untouched and returned to the shuttle.",
+          "The crew backed away from the growling animal, gave up its ground and returned to the shuttle.",
+          "The crew turned back from the hissing rain, covered up and returned to the shuttle.",
+          "The crew backed away from the hissing vents, left the cracks behind and returned to the shuttle.",
+          "The crew left the glittering seam untouched and walked back to the shuttle.",
+          "The crew left the pod as they found it and walked back to the shuttle.",
+          "The crew left the blinking beacon on its ridge and walked back to the shuttle."
+        ]
+      },
+      {
+        "lineId": "hazard:acid_storm.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "setup",
+          "job": "Mission report line for the Acid storm: what the crew find (present tense)"
+        },
+        "text": "Yellow clouds roll in low over the ground. Rain hisses where it lands, and pitted rock steams around the crew.",
+        "otherLinesInThisSlot": [
+          "Dust sifts from the tunnel ceiling and loose rock clatters down the walls. The passage ahead is half buried in fresh rubble.",
+          "The vertical shaft groans. Timber supports bow inward, and the ladder rungs shake as grit streams down the walls.",
+          "The drill shudders, then grinds to a stop. A burning smell rises from the housing and the bit is jammed in the rock.",
+          "The ground ripples underfoot. Loose soil heaves in lines, and fresh mounds break the surface closer to the crew.",
+          "A papery mound clings to the rock ahead. A dark cloud hangs over it, and a steady drone fills the air.",
+          "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing.",
+          "The hand counters crackle and climb. A pale shimmer hangs over the ground, and the suit alarms begin to chirp.",
+          "The ground trembles and the vents begin to whistle. Heat shimmers above the cracks as a sharp reek of fuel spreads.",
+          "The tunnel opens onto a thick band of bright mineral running deeper into the rock. The seam glitters under the lamps.",
+          "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded.",
+          "A storm-tracking beacon stands on a ridge, its lamp blinking. Its antenna turns slowly, and a faint tone repeats from the casing."
+        ]
+      },
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Acid storm: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ]
+      },
+      {
+        "lineId": "hazard:acid_storm.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "failed",
+          "job": "Mission report line for the Acid storm: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:territorial_beast.passed",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 22,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "tracked the crew but never charged",
+            "severity": "minor",
+            "problem": "Reads as the beast's intent, and 'never charged' leans on invented animal behavior rather than what the hazard looks and sounds like.",
+            "fix": "Describe only what the beast does in plain observed terms, e.g. it stays put, growling, while the crew pass."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "reached the cargo",
+            "severity": "minor",
+            "problem": "A territorial beast has no cargo of its own; this implies a cargo object or location the GDD doesn't name.",
+            "fix": "Say the crew got past the beast and collected their share without implying a specific cargo site."
+          }
+        ],
+        "reason": "The line is tidy and in voice, but 'tracked ... never charged' attributes behavior and intent to the beast (G1, W8), and 'reached the cargo' invents a cargo site. It also describes the beast very little beyond that, so the sensory detail is thin for a Fauna hazard."
+      },
+      {
+        "lineId": "hazard:territorial_beast.failed",
+        "scores": {
+          "world": 19,
+          "voice": 23,
+          "form": 22,
+          "fit": 20
+        },
+        "violations": [
+          {
+            "rule": "2.14 W9",
+            "quote": "knocked down and hurt",
+            "severity": "minor",
+            "problem": "The injury is stated plainly, but 'knocked down' adds a specific mechanism for the injury that the GDD doesn't specify.",
+            "fix": "State the injury plainly as hurt by the beast without describing how."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "without warning",
+            "severity": "minor",
+            "problem": "Implies the crew's expectations or awareness, a thought not supplied by the state.",
+            "fix": "Drop 'without warning' and describe the charge directly."
+          }
+        ],
+        "reason": "The line fits the failed slot, names {crewmate} and keeps the shuttle return. However, 'without warning' implies the crew's perception (G1), and 'knocked down' adds an injury mechanism (W9). Neither is serious, but both are avoidable."
+      },
+      {
+        "lineId": "hazard:territorial_beast.aborted",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "gave up its ground",
+            "severity": "minor",
+            "problem": "Frames the retreat as ceding territory, which implies intent or a tactic not in the GDD.",
+            "fix": "Say they backed away and returned to the shuttle."
+          }
+        ],
+        "reason": "A clean abort line with a clear beast image (growling animal) and a correct return to the shuttle. 'Gave up its ground' is mildly editorial (G1) and could be simplified."
+      },
+      {
+        "lineId": "hazard:radiation_spike.setup",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "A pale shimmer hangs over the ground",
+            "severity": "minor",
+            "problem": "Radiation is a hazard, but a visible pale shimmer is an unnamed visual effect beyond what the hazard looks like in the GDD.",
+            "fix": "Keep the sound cues (crackling counters, chirping alarms) and drop or soften the visible shimmer."
+          }
+        ],
+        "reason": "This line is a well-formed present-tense setup that stays in the Environmental category and uses generic gear (counters, suits). The shimmer is a small embellishment, and the line gives no sign that the Pilot's role matters, which G5 doesn't require."
+      },
+      {
+        "lineId": "hazard:radiation_spike.passed",
+        "scores": {
+          "world": 22,
+          "voice": 24,
+          "form": 22,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "timed their moves between surges",
+            "severity": "minor",
+            "problem": "Introduces a tactic (timing between surges) that the GDD doesn't name.",
+            "fix": "Describe the crew getting through without naming a tactic."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "gathered the cargo",
+            "severity": "minor",
+            "problem": "Implies a collected cargo at this hazard in a neutral way but doesn't say how a radiation spike yields cargo.",
+            "fix": "Use plain wording such as 'collected their share'."
+          }
+        ],
+        "reason": "The line is past tense and doesn't send the crew home, so it fits the passed slot. 'Timed their moves between surges' is a tactic the GDD doesn't establish (W8), which is a minor invention."
+      },
+      {
+        "lineId": "hazard:radiation_spike.failed",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "A second surge hit hard.",
+            "severity": "minor",
+            "problem": "Refers to a 'second surge' the setup never established and uses an intensifier that reads as emphasis rather than report.",
+            "fix": "Say 'A surge hit the crew.'"
+          }
+        ],
+        "reason": "The line is past tense, injures {crewmate} plainly and returns to the shuttle without claiming the whole haul was lost. 'A second surge' presumes a prior surge not in the setup, a small continuity slip."
+      },
+      {
+        "lineId": "hazard:radiation_spike.aborted",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "The line is a correct, plain abort: the crew turned back, sealed their suits and returned to the shuttle, consistent with the radiation setup. It does what the slot needs with no invention."
+      },
+      {
+        "lineId": "hazard:acid_storm.setup",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "This is a clean present-tense setup that shows only what an acid storm looks and sounds like (yellow clouds, hissing rain, steaming rock). It fits the Environmental category and invents nothing."
+      },
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "crossed between the heaviest bands of rain",
+            "severity": "minor",
+            "problem": "Adds a tactic (picking a path between rain bands) the GDD doesn't name.",
+            "fix": "Describe the crew getting through the rain without a stated tactic."
+          }
+        ],
+        "reason": "The line is past tense, matches the acid storm and doesn't send the crew home. The route between rain bands is a small tactic invention (W8)."
+      },
+      {
+        "lineId": "hazard:acid_storm.failed",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "This line plainly states that {crewmate} was burned and hurt by acid rain, with no gore, and the crew ran for the shuttle. It doesn't claim the whole haul was lost, and it matches the acid storm setup."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Should failed hazard lines say the crew 'ran' or 'retreated', or is 'ran' too frantic for the tense-not-frantic tone?",
+        "whyItMatters": "T1 requires tense but not frantic; 'ran for the shuttle' may cross that line, and the guide doesn't settle it."
+      }
+    ]
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "crew:vasquez.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Vasquez",
+          "class": "Engineer",
+          "trait": "Greedy",
+          "pronouns": "he/him",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Vasquez recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "{crewmate} died on a push I voted for. The math changed."
+      },
+      {
+        "lineId": "crew:vasquez.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Vasquez",
+          "class": "Engineer",
+          "trait": "Greedy",
+          "pronouns": "he/him",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+          "toneLabel": "haunted",
+          "job": "Vasquez recalls a strong memory (MY_DISOBEDIENCE_HURT_CREWMATE) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Cheaper to follow orders than repeat what happened to {crewmate}."
+      },
+      {
+        "lineId": "crew:vasquez.refusal",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Vasquez",
+          "class": "Engineer",
+          "trait": "Greedy",
+          "pronouns": "he/him",
+          "lineKind": "refusal",
+          "action": null,
+          "memoryType": null,
+          "toneLabel": "wry",
+          "job": "Vasquez refuses to fly with a crewmate they distrust ({crewmate}). The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "{crewmate} costs me more than the haul pays. Pass."
+      },
+      {
+        "lineId": "crew:kade.action.push_deeper",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "action",
+          "action": "push_deeper",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Kade votes to push deeper. The tone label is the one the line ships with."
+        },
+        "text": "Floor it! I can make that angle."
+      },
+      {
+        "lineId": "crew:kade.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Kade votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "Straight line, no tricks. Let's fly."
+      },
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Kade recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Not taking that angle again. {crewmate} didn't make it."
+      },
+      {
+        "lineId": "crew:kade.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+          "toneLabel": "haunted",
+          "job": "Kade recalls a strong memory (MY_DISOBEDIENCE_HURT_CREWMATE) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Orders first. Last time I skipped them, {crewmate} paid."
+      },
+      {
+        "lineId": "crew:kade.refusal",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "refusal",
+          "action": null,
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Kade refuses to fly with a crewmate they distrust ({crewmate}). The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "I'd rather go solo than sit beside {crewmate}."
+      },
+      {
+        "lineId": "crew:mira.action.push_deeper",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Mira",
+          "class": "Medic",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "push_deeper",
+          "memoryType": null,
+          "toneLabel": "warm",
+          "job": "Mira votes to push deeper. The tone label is the one the line ships with."
+        },
+        "text": "Understood, Captain. We go deeper, together."
+      },
+      {
+        "lineId": "crew:mira.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Mira",
+          "class": "Medic",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "warm",
+          "job": "Mira votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "Carrying on, Captain. Tell me if anyone's hurt."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "crew:vasquez.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "scores": {
+          "world": 23,
+          "voice": 19,
+          "form": 24,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "The math changed.",
+            "severity": "minor",
+            "problem": "The line says the vote changed but not what Vasquez now does; as a vote-changing quote it does not signal Abort or protecting others, which is what the memory adds.",
+            "fix": "Name the action the memory justifies, such as turning back or protecting someone, instead of the vague 'math'."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "The math changed.",
+            "severity": "minor",
+            "problem": "The clipped, cold phrasing reads as wry or blunt rather than haunted guilt, which is the tone label the line ships with.",
+            "fix": "Let the remembered loss carry the weight, with fewer calculating words."
+          }
+        ],
+        "reason": "The line recalls the right memory (death after a push Vasquez voted for), uses {crewmate}, and stays within limits. Under 2.14 T3 and A.7, 'The math changed' is vague and does not show the haunted guilt or the Abort/protect shift the memory allows."
+      },
+      {
+        "lineId": "crew:vasquez.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "scores": {
+          "world": 20,
+          "voice": 20,
+          "form": 24,
+          "fit": 15
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "Cheaper to follow orders than repeat what happened to {crewmate}.",
+            "severity": "major",
+            "problem": "The line never says Vasquez disobeyed or that the crewmate was hurt; 'what happened to {crewmate}' is vague, so the memory type is not identifiable.",
+            "fix": "State that ignoring the order got {crewmate} hurt."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "Cheaper to follow orders",
+            "severity": "minor",
+            "problem": "'Cheaper' implies a cost-based motive that the GDD does not give for this memory.",
+            "fix": "Drop the cost framing and state the remembered consequence."
+          }
+        ],
+        "reason": "Under A.7, the line must describe disobeying an order and a crewmate being hurt, but 'what happened to {crewmate}' leaves both unstated. The cost-ledger framing also adds motive beyond the supplied memory (2.14 W8) and sits oddly with the haunted tone (T3)."
+      },
+      {
+        "lineId": "crew:vasquez.refusal",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 24,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 T3",
+            "quote": "{crewmate} costs me more than the haul pays. Pass.",
+            "severity": "minor",
+            "problem": "It does not say distrust or unwillingness to fly together, so the refusal could read as a cargo calculation; it is wry about cost rather than gear or logistics.",
+            "fix": "Make it clear Vasquez will not fly with {crewmate}, keeping any dry humor about logistics or gear."
+          }
+        ],
+        "reason": "The Greedy voice fits and the line stays in length and form. Under 2.14 T3 and the refusal slot, 'Pass' only loosely signals refusing to fly with {crewmate}, and the wit is about the person rather than equipment."
+      },
+      {
+        "lineId": "crew:kade.action.push_deeper",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Blunt, in character for a Reckless Pilot, and clearly a push-deeper vote. Nothing invented and well within the limit."
+      },
+      {
+        "lineId": "crew:kade.action.proceed",
+        "scores": {
+          "world": 24,
+          "voice": 22,
+          "form": 24,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "no tricks",
+            "severity": "minor",
+            "problem": "Nothing in the line signals proceeding past a hazard, so it could be read as a plain route statement; a Blind Reader may not tell it from push or abort.",
+            "fix": "Add a cue that the crew continues at normal pace through the hazard."
+          }
+        ],
+        "reason": "The voice suits Kade and nothing is invented. The proceed action is only loosely identifiable, so it should say more clearly that the crew is carrying on through the hazard."
+      },
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 24,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Not taking that angle again.",
+            "severity": "minor",
+            "problem": "'That angle' invents a piloting maneuver and event detail not in the memory data.",
+            "fix": "Refer only to the decision and the death, without an invented maneuver."
+          },
+          {
+            "rule": "A.7",
+            "quote": "didn't make it",
+            "severity": "minor",
+            "problem": "Does not tie the death to Kade's own pushing decision, so the guilt of the memory type is weak.",
+            "fix": "State that Kade's push led to {crewmate}'s death."
+          }
+        ],
+        "reason": "The line is haunted in tone and uses {crewmate}, but 'that angle' adds an invented specific (2.14 W8). Under A.7 the link between Kade's decision and the death is also missing."
+      },
+      {
+        "lineId": "crew:kade.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "scores": {
+          "world": 24,
+          "voice": 22,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "{crewmate} paid",
+            "severity": "minor",
+            "problem": "'Paid' is vague about injury and could imply death, which differs from the 'hurt' of this memory type.",
+            "fix": "Say {crewmate} was hurt."
+          }
+        ],
+        "reason": "The line clearly shows disobeying orders and a consequence, with a believable haunted voice. Under A.7, 'paid' should be made explicit as injury."
+      },
+      {
+        "lineId": "crew:kade.refusal",
+        "scores": {
+          "world": 23,
+          "voice": 22,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "I'd rather go solo",
+            "severity": "minor",
+            "problem": "Solo flight is a real option but at -10% safety, so the line implies a preference the rules make costly, and it is not tied to distrust.",
+            "fix": "Express refusing to fly with {crewmate} without referring to a solo alternative."
+          }
+        ],
+        "reason": "The blunt tone fits and the refusal is clear. Referencing solo flight (2.9) adds a mechanical option that may not be available."
+      },
+      {
+        "lineId": "crew:mira.action.push_deeper",
+        "scores": {
+          "world": 24,
+          "voice": 22,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 T3",
+            "quote": "Understood, Captain. We go deeper, together.",
+            "severity": "minor",
+            "problem": "Reads as acceptance of an order rather than Mira's own vote, and 'together' leans sentimental; it fits a Loyal trait but the warm tone label is weakly practical.",
+            "fix": "Make the warmth practical care rather than a sentiment of unity."
+          }
+        ],
+        "reason": "Loyal voice, correct Captain address, and clearly a push-deeper vote. The warm tone should lean on practical care rather than sentiment (2.14 T1, T3)."
+      },
+      {
+        "lineId": "crew:mira.action.proceed",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "A.5",
+            "quote": "Carrying on, Captain.",
+            "severity": "minor",
+            "problem": "Loyal under 'Bring it home' can proceed, but the line implies awaiting orders in a way that does not signal proceeding past a hazard.",
+            "fix": "Tie the line more clearly to continuing through the hazard."
+          }
+        ],
+        "reason": "Practical care matches the warm tone for a Medic, and nothing is invented. The proceed action is clear enough but could be tied more clearly to the hazard."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Should action quotes by a Loyal crew member refer to the Captain's order, or only the vote itself?",
+        "whyItMatters": "Mira's lines address the Captain as if responding to an order, which only applies under certain Captain's Orders."
+      },
+      {
+        "question": "Can a refusal quote mention flying solo as an alternative?",
+        "whyItMatters": "Solo flights are allowed but risky (2.9), and the style guide does not say whether a refusal may reference them."
+      }
+    ]
+  }
+}

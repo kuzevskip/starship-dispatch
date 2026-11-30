@@ -1,0 +1,412 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 1 of 3: make the smallest edit that fixes every listed violation. Keep everything else word for word.",
+    "lines": [
+      {
+        "lineId": "hazard:collapsing_shaft.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Collapsing shaft: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home.",
+        "score": 81,
+        "reason": "The aborted line omits that the crew keep their collected cargo, so it only half does the slot's job (2.9, A.8). The 'bowing supports' detail embellishes beyond the GDD (G1); tighten to plain, neutral reporting.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "and the shuttle turned for home",
+            "severity": "major",
+            "problem": "Abort outcome says nothing about keeping the cargo already collected, and the line stops at the shuttle turning back; the slot job also asks for keeping cargo.",
+            "fix": "State plainly that the crew turned back and kept what they had already collected."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "stepped back from the bowing supports",
+            "severity": "minor",
+            "problem": "Adds an invented detail (bowing supports) not supplied; it is a collapse-warning observation not in the hazard state.",
+            "fix": "Use a generic observation of the shaft hazard without new specifics."
+          },
+          {
+            "rule": "2.14 G3",
+            "quote": "climbed away from the shaft",
+            "severity": "minor",
+            "problem": "Describes two movements before the turn-back, so the line is wordy and less like an operational report.",
+            "fix": "Cut to one plain action before the turn-back."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:drill_failure.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Drill failure: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+        "score": 85,
+        "reason": "The 'cargo was loaded' ending reads as final and conflicts with the possibility of a second hazard (A.8, 2.9). Reword so it states only that this hazard was passed and its share collected.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "The cargo was loaded.",
+            "severity": "major",
+            "problem": "Implies cargo for the whole mission is secured; actually only this hazard's share is collected and another hazard may follow, and it implies the mission is wrapping up.",
+            "fix": "Say they got past the hazard and collected this hazard's share, without implying the run is done."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "finished the cut",
+            "severity": "minor",
+            "problem": "Implies a completed task that could close the planet; it reads as the work ending rather than a hazard passed with more to come.",
+            "fix": "Describe getting past the failure without finishing the whole job."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:drill_failure.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "failed",
+          "job": "Mission report line for the Drill failure: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+        "score": 78,
+        "reason": "The line fails to convey the 2.9 consequence (share lost, shuttle returns with prior cargo). The flying-housing detail invents a mechanism (W8, T2); keep injuries plain.",
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "struck by the flying housing",
+            "severity": "minor",
+            "problem": "Invents a specific injury mechanism and mildly graphic detail beyond the supplied state.",
+            "fix": "Say plainly that the crewmate was hurt when the drill failed."
+          },
+          {
+            "rule": "2.9",
+            "quote": "the cut was abandoned",
+            "severity": "major",
+            "problem": "Does not say the shuttle comes home with what it already had; only this hazard's share is lost, and 'abandoned' leaves the outcome unclear.",
+            "fix": "State that the share was lost and the shuttle returned with what it already carried."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:drill_failure.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Drill failure: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle.",
+        "score": 87,
+        "reason": "The abort line omits that cargo already collected is kept (2.9, A.2), which the slot requires. Otherwise neutral and in past tense.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "returned to the shuttle",
+            "severity": "major",
+            "problem": "Does not say the crew keep what they already collected; the slot job requires that.",
+            "fix": "Add that they kept what they had collected."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "packed up their tools",
+            "severity": "minor",
+            "problem": "Describes an extra action that adds nothing about the outcome.",
+            "fix": "Drop the packing detail."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:burrowing_predators.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Burrowing predators",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "aborted",
+          "job": "Mission report line for the Burrowing predators: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle.",
+        "score": 88,
+        "reason": "The abort line omits that collected cargo is kept (2.9, A.2). Tone and tense are right.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "returned to the shuttle",
+            "severity": "major",
+            "problem": "Does not say the crew keep what they already collected, which the slot job requires.",
+            "fix": "Add that they kept what they had already collected."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:swarm_nest.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Swarm nest",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "passed",
+          "job": "Mission report line for the Swarm nest: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+        "score": 80,
+        "reason": "Fails its slot: 'the cargo was collected' reads as the whole mission's haul and closure, violating the A.8 passed-line constraint. The invented method of passing is a minor G1 issue.  Rest of the line is clean.",
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "and the cargo was collected",
+            "severity": "major",
+            "problem": "A passed line is shown at every hazard; on a 2-hazard planet only this hazard's share is collected, so saying 'the cargo was collected' implies the whole haul and an ending to the mission.",
+            "fix": "Say only that they got past the nest, or that this hazard's share was gathered, without implying the mission is over."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "slowly and kept their distance",
+            "severity": "minor",
+            "problem": "Invents a specific manner of passing (slow, distant) that the supplied state does not record.",
+            "fix": "Describe only the outcome (they got past the nest) rather than how it was done."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:swarm_nest.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Swarm nest",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Swarm nest: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+        "score": 79,
+        "reason": "Mostly fits the failed slot with {crewmate} hurt, but 'ran for the shuttle' and 'roaring cloud' push the tone toward frantic (T1) against a neutral report (G1). Keep injuries plain per T2.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "the crew ran for the shuttle",
+            "severity": "major",
+            "problem": "'ran' conveys frantic flight; the outcome only needs to say the shuttle comes home, and the failed line must not suggest more than that this hazard's share is lost.",
+            "fix": "State neutrally that the crew returned to the shuttle."
+          },
+          {
+            "rule": "2.14 T1",
+            "quote": "The nest burst into a roaring cloud.",
+            "severity": "minor",
+            "problem": "Dramatic phrasing leans frantic rather than neutral operational report.",
+            "fix": "Use plain past-tense report wording about the nest reacting."
+          },
+          {
+            "rule": "2.14 T2",
+            "quote": "swarmed and stung",
+            "severity": "minor",
+            "problem": "Describes injury with extra detail beyond plain statement.",
+            "fix": "State plainly that {crewmate} was hurt."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:territorial_beast.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "passed",
+          "job": "Mission report line for the Territorial beast: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+        "score": 79,
+        "reason": "A passed line cannot imply the crew reached the cargo or finished (A.8); this fails the slot. Minor invented behavior detail (G1).",
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "and reached the cargo",
+            "severity": "major",
+            "problem": "Implies the crew reached the planet's cargo/end of mission, but another hazard may follow after a passed hazard.",
+            "fix": "End on getting past the beast without implying the cargo or the mission end."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "tracked the crew but never charged",
+            "severity": "minor",
+            "problem": "Attributes intent-like behavior to the beast beyond the supplied state.",
+            "fix": "Describe only that the crew got past."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:radiation_spike.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Radiation spike: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+        "score": 79,
+        "reason": "The passed line implies the cargo is gathered, breaking the A.8 constraint that another hazard may follow. The invented method is minor (G1/G5).",
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "gathered the cargo before the counters climbed again",
+            "severity": "major",
+            "problem": "Implies the cargo is gathered and the work finished though another hazard may follow; passed line should not close the mission.",
+            "fix": "Say only that they got past the spike without implying cargo gathering or the end."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "timed their moves between surges, kept their suits sealed",
+            "severity": "minor",
+            "problem": "Invents a specific method of getting past, which is not supplied state and fits a particular approach.",
+            "fix": "State the outcome without describing the method."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:radiation_spike.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "aborted",
+          "job": "Mission report line for the Radiation spike: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle.",
+        "score": 78,
+        "reason": "The line never names or clearly evokes a radiation spike; \"counters rattled\" is ambiguous, so a Blind Reader may not place the hazard (A.7/fit). Trim the extra invented action (W8) and keep it a plain past-tense report that the crew turned back.",
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "as the counters rattled",
+            "severity": "major",
+            "problem": "The line doesn't convey the abort slot cleanly: counters rattling is a vague cue, and an abort doesn't say the crew keep their cargo or end the mission.",
+            "fix": "Make the radiation hazard and the decision to turn back clear, in plain operational wording."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "sealed their suits",
+            "severity": "minor",
+            "problem": "Adds an unsupplied action and detail that goes past illustrating the hazard.",
+            "fix": "Drop the suit-sealing action and state only the turn back."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "sealed their suits",
+            "severity": "minor",
+            "problem": "Suit sealing is acceptable generic gear, but it is padding rather than outcome info.",
+            "fix": "Replace it with a plain report of the retreat to the shuttle."
+          }
+        ],
+        "previousAttempts": []
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "hazard:collapsing_shaft.aborted",
+        "text": "The crew turned back at the collapsing shaft, and the shuttle returned with what they had already collected.",
+        "changed": "Removed the invented 'bowing supports' and the extra climbing action, and stated that the crew kept their collected cargo (2.9, G1)."
+      },
+      {
+        "lineId": "hazard:drill_failure.passed",
+        "text": "The crew freed the jammed bit and got the drill turning again. They got past the drill failure and collected this hazard's share.",
+        "changed": "Replaced 'finished the cut' and 'The cargo was loaded' with getting past the hazard and collecting only its share, so no ending is implied (2.9, G5)."
+      },
+      {
+        "lineId": "hazard:drill_failure.failed",
+        "text": "The drill failed. {crewmate} was hurt, the hazard's share was lost, and the shuttle returned with what it already carried.",
+        "changed": "Removed the invented flying-housing injury and 'abandoned', and stated the lost share and the shuttle returning with prior cargo (G1, 2.9)."
+      },
+      {
+        "lineId": "hazard:drill_failure.aborted",
+        "text": "The crew left the stalled drill and returned to the shuttle, keeping what they had already collected.",
+        "changed": "Dropped the packing-tools detail and added that they kept their collected cargo (2.9, G5)."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.aborted",
+        "text": "The crew backed away from the rippling ground and returned to the shuttle, keeping what they had already collected.",
+        "changed": "Added that the crew kept what they had already collected (2.9)."
+      },
+      {
+        "lineId": "hazard:swarm_nest.passed",
+        "text": "The crew got past the swarm nest and collected this hazard's share.",
+        "changed": "Removed the invented manner of passing and the whole-haul 'cargo was collected' wording, keeping only this hazard's share (A.8, G1)."
+      },
+      {
+        "lineId": "hazard:swarm_nest.failed",
+        "text": "The nest reacted. {crewmate} was hurt, this hazard's share was lost, and the crew returned to the shuttle.",
+        "changed": "Replaced the dramatic 'roaring cloud', 'swarmed and stung' and 'ran' with plain wording, and added the lost share (2.9, T1, T2)."
+      },
+      {
+        "lineId": "hazard:territorial_beast.passed",
+        "text": "The crew got past the territorial beast and collected this hazard's share.",
+        "changed": "Removed the beast's invented behavior and 'reached the cargo', ending on getting past the hazard (A.8, G1)."
+      },
+      {
+        "lineId": "hazard:radiation_spike.passed",
+        "text": "The crew got past the radiation spike and collected this hazard's share.",
+        "changed": "Removed the invented method and the cargo-gathering closure, stating only the outcome (A.8, G5)."
+      },
+      {
+        "lineId": "hazard:radiation_spike.aborted",
+        "text": "The crew turned back at the radiation spike and returned to the shuttle, keeping what they had already collected.",
+        "changed": "Named the radiation spike, dropped the suit-sealing action, and added that collected cargo was kept (A.7, W8, G5)."
+      }
+    ]
+  }
+}

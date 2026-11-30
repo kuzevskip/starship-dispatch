@@ -1,0 +1,517 @@
+{
+  "game": "Starship Dispatch",
+  "contentType": "hazardText",
+  "schemaVersion": 1,
+  "gddVersion": "1.1",
+  "generatedAt": "2026-11-09T04:23:42+00:00",
+  "generator": "Starship Dispatch content pipeline",
+  "placeholders": {
+    "{crewmate}": "The game fills in the name of the crewmate the line is about."
+  },
+  "hazards": [
+    {
+      "id": "cave_in",
+      "name": "Cave-in",
+      "category": "Structural",
+      "counteredBy": "Engineer",
+      "setup": {
+        "text": "Dust drops from the roof as the tunnel groans. Loose rock slides down the walls ahead.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 G2"
+        ]
+      },
+      "passed": {
+        "text": "The crew crossed the rubble while the ceiling held, and collected the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The ceiling gave way. Rock came down on {crewmate}, who was hurt, and the shuttle turned for home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew saw the roof shedding rock and turned back. The shuttle headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "collapsing_shaft",
+      "name": "Collapsing shaft",
+      "category": "Structural",
+      "counteredBy": "Engineer",
+      "setup": {
+        "text": "The shaft's support beams bow and shriek. Loose stone rattles down from above.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 G2"
+        ]
+      },
+      "passed": {
+        "text": "The crew climbed through the shaft as the braces held, and came out with the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The shaft collapsed under the crew. {crewmate} was injured, and the shuttle came home with what it had.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew found the shaft unsound and climbed back to the shuttle. It headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "drill_failure",
+      "name": "Drill failure",
+      "category": "Structural",
+      "counteredBy": "Engineer",
+      "setup": {
+        "text": "The drill grinds, shudders and stalls. The bit is jammed in the rock and the housing runs hot.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W7"
+        ]
+      },
+      "passed": {
+        "text": "The crew freed the bit, got the drill turning again and collected the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The drill tore loose from its mount and struck {crewmate}, who was hurt. The share was lost.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the jammed drill where it stood and returned to the shuttle, which headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "burrowing_predators",
+      "name": "Burrowing predators",
+      "category": "Fauna",
+      "counteredBy": "Soldier",
+      "setup": {
+        "text": "The ground ripples underfoot. Loose soil heaves up in lines as something moves beneath it.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W4"
+        ]
+      },
+      "passed": {
+        "text": "The tunneling faded behind them. The crew crossed the ground intact and took the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "Something broke up through the soil and seized {crewmate}, who was hurt. The share was lost.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew saw the soil moving and backed off the ground. The shuttle headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "swarm_nest",
+      "name": "Swarm nest",
+      "category": "Fauna",
+      "counteredBy": "Soldier",
+      "setup": {
+        "text": "A low drone fills the air. The nest swells with movement as the swarm stirs.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W4"
+        ]
+      },
+      "passed": {
+        "text": "The swarm thinned and scattered. The crew passed the nest and collected the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The swarm boiled out of the nest and covered {crewmate}, who was stung and hurt. The share was lost.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew backed away from the humming nest and returned to the shuttle, which headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "territorial_beast",
+      "name": "Territorial beast",
+      "category": "Fauna",
+      "counteredBy": "Soldier",
+      "setup": {
+        "text": "A huge animal stands over its ground, bristling. Its roar rolls across the rocks and it blocks the way.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W4"
+        ]
+      },
+      "passed": {
+        "text": "The crew held their ground until the beast gave way, then collected the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The beast charged and struck {crewmate}, who was hurt. The share was lost.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the beast its ground and returned to the shuttle, which headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "radiation_spike",
+      "name": "Radiation spike",
+      "category": "Environmental",
+      "counteredBy": "Pilot",
+      "setup": {
+        "text": "Detectors rattle into a steady shriek. The air shimmers and the instrument needles climb.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W7"
+        ]
+      },
+      "passed": {
+        "text": "The crew crossed the hot zone as the readings peaked and fell, and collected the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The readings jumped past the limit. {crewmate} took a harmful dose and was hurt. The share was lost.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew heard the detectors climb and turned back. The shuttle headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "acid_storm",
+      "name": "Acid storm",
+      "category": "Environmental",
+      "counteredBy": "Pilot",
+      "setup": {
+        "text": "Yellow rain sweeps in, hissing on the rock. Metal pits and smokes where the drops land.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 G2"
+        ]
+      },
+      "passed": {
+        "text": "The crew crossed between the squalls, sealed against the rain, and collected the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "A wave of corrosive rain broke over the crew. {crewmate} was injured, and the shuttle turned for home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew watched the rain begin to eat the rock and went back to the shuttle, which headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "fuel_vent_eruption",
+      "name": "Fuel vent eruption",
+      "category": "Environmental",
+      "counteredBy": "Pilot",
+      "setup": {
+        "text": "A fuel vent hisses and shudders. Pressure builds in the ground and vapor streams from the cracks.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 G2"
+        ]
+      },
+      "passed": {
+        "text": "The eruption blew itself out. The crew moved through the thinning vapor and took the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The vent erupted at the crew. {crewmate} was caught in the blast and hurt. The share was lost.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew heard the vent roar and turned back. The shuttle headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "rich_deep_vein",
+      "name": "Rich deep vein",
+      "category": "Opportunity",
+      "counteredBy": "No one",
+      "setup": {
+        "text": "A thick seam glitters in the rock wall and runs on into the dark. The way along it is narrow and uneven.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 G2"
+        ]
+      },
+      "passed": {
+        "text": "The crew worked the vein and came out with the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The crew pushed deeper along the seam and the rock gave way. {crewmate} was hurt and the share was lost.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the vein untouched and turned back. The shuttle headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "derelict_cargo_pod",
+      "name": "Derelict cargo pod",
+      "category": "Opportunity",
+      "counteredBy": "No one",
+      "setup": {
+        "text": "A battered cargo pod lies half buried ahead, its hatch dented and its markings worn.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 C5"
+        ]
+      },
+      "passed": {
+        "text": "The crew pried the hatch open and collected the share.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      },
+      "failed": {
+        "text": "The hatch tore free and the pod shifted. {crewmate} was injured, and the shuttle turned for home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the pod sealed and turned back. The shuttle headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    },
+    {
+      "id": "storm_tracking_beacon",
+      "name": "Storm-tracking beacon",
+      "category": "Opportunity",
+      "counteredBy": "No one",
+      "setup": {
+        "text": "A worn beacon stands on the ridge, its lamp blinking slowly. A faint pulse sounds from its dish.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.14 W4"
+        ]
+      },
+      "passed": {
+        "text": "The crew got past the beacon and collected the share. The storm's arrival was pushed back.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "2.9"
+        ]
+      },
+      "failed": {
+        "text": "The crew pushed deeper at the beacon and its mast came down. {crewmate} was hurt and the share was lost.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.7",
+          "A.3"
+        ]
+      },
+      "aborted": {
+        "text": "The crew left the beacon blinking and turned back. The shuttle headed home.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.9",
+          "2.7"
+        ]
+      }
+    }
+  ]
+}

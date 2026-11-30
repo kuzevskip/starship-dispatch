@@ -1,0 +1,48 @@
+<resources>
+    <string name="crew_title">Crew</string>
+    <string name="crew_rank">Rank %1$d</string>
+    <string name="crew_remembers">What %1$s remembers</string>
+    <string name="crew_no_memories">No memories yet.</string>
+    <string name="crew_strong_through">Strong through Sector %1$d</string>
+    <!-- Status on a crew card (GDD v1.5 2.3) -->
+    <string name="crew_status_injured">Injured · recovers in %1$s</string>
+    <string name="crew_status_on_shuttle">Out on Shuttle %1$d</string>
+    <string name="hours_minutes">%1$dh %2$dm</string>
+    <string name="minutes_only">%1$dm</string>
+    <string name="crew_lines_unavailable">The memory lines couldn't be loaded, so plain lines are shown.</string>
+
+    <!-- Classes and traits (GDD 2.6) -->
+    <string name="class_pilot">Pilot</string>
+    <string name="class_soldier">Soldier</string>
+    <string name="class_engineer">Engineer</string>
+    <string name="class_medic">Medic</string>
+    <string name="trait_reckless">Reckless</string>
+    <string name="trait_cautious">Cautious</string>
+    <string name="trait_greedy">Greedy</string>
+    <string name="trait_loyal">Loyal</string>
+
+    <!-- What each class and trait means: the pop-ups on the Crew screen (GDD 2.6's tables) -->
+    <string name="class_pilot_desc">Counters Environmental hazards. A shuttle without a Pilot is more dangerous.</string>
+    <string name="class_soldier_desc">Counters Fauna hazards.</string>
+    <string name="class_engineer_desc">Counters Structural hazards. +20% ore on each hazard's share.</string>
+    <string name="class_medic_desc">Halves the chance that an injured crew member dies.</string>
+    <string name="trait_reckless_desc">Pushes deeper; ignores "Nobody gets hurt".</string>
+    <string name="trait_cautious_desc">Aborts on dangerous planets or when a crewmate is lying injured on the ship.</string>
+    <string name="trait_greedy_desc">Pushes deeper only when the prize is big: 3★+ planets and Opportunity hazards.</string>
+    <string name="trait_loyal_desc">Follows the captain's order; protects friends.</string>
+    <string name="crew_rank_desc">As leader, makes the shuttle %1$d% safer (5% per rank).</string>
+    <string name="crew_class_label">Class: %1$s</string>
+    <string name="crew_trait_label">Trait: %1$s</string>
+    <string name="crew_memories_strong">%1$d strong</string>
+    <string name="crew_memories_show">Show memories</string>
+    <string name="crew_memories_hide">Hide memories</string>
+
+    <!-- Plain lines, shown only when memory-lines.json has no line for a type (GDD 4.9) -->
+    <string name="memory_plain_crewmate_died">A crewmate died after my decision.</string>
+    <string name="memory_plain_disobedience_hurt">I went against the order, and a crewmate was hurt.</string>
+    <string name="memory_plain_hurt_by_push">I was hurt after a push I voted against.</string>
+    <string name="memory_plain_overruled">I was overruled.</string>
+    <string name="memory_plain_injured">I was hurt at a hazard.</string>
+    <string name="memory_plain_protected">A crewmate protected me.</string>
+    <string name="memory_plain_big_haul">We brought back a big haul.</string>
+</resources>

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "starship-dispatch/memory-lines.schema.json",
+  "title": "Starship Dispatch memory lines",
+  "description": "Crew screen memory lines (GDD 4.9) and Crew Log lines (2.13), one per memory type (A.7) and view. Read by MemoryLines.kt in :core:domain, which fills the placeholders.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["game", "contentType", "schemaVersion", "gddVersion", "generatedAt", "generator", "placeholders", "views", "lines"],
+  "properties": {
+    "game": {"const": "Starship Dispatch"},
+    "contentType": {"const": "memoryLines"},
+    "schemaVersion": {"const": 1},
+    "gddVersion": {"type": "string"},
+    "generatedAt": {"type": "string"},
+    "generator": {"type": "string"},
+    "placeholders": {"type": "object", "additionalProperties": {"type": "string"}},
+    "views": {"type": "object", "additionalProperties": {"type": "string"}},
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["memoryType", "view", "text", "score", "provenance", "sources"],
+        "properties": {
+          "memoryType": {"enum": ["CREWMATE_DIED_AFTER_MY_DECISION", "MY_DISOBEDIENCE_HURT_CREWMATE", "HURT_BY_CREWMATE_PUSH", "OVERRULED_BY", "INJURED_AT_HAZARD", "PROTECTED_BY", "BIG_HAUL"]},
+          "view": {"enum": ["crewScreen", "crewLog"]},
+          "text": {"type": "string", "minLength": 1},
+          "score": {"type": "integer", "minimum": 0, "maximum": 100},
+          "provenance": {"enum": ["ai-generated", "developer-written"]},
+          "sources": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

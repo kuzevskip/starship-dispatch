@@ -1,0 +1,156 @@
+{
+  "game": "Starship Dispatch",
+  "source": "Starship Dispatch GDD v1.0: sections 1, 2.6, 2.8, 2.9, 3.2, A.2, A.5, A.7",
+  "premise": "A mobile idle crew-management RPG. The player commands a spaceship fleeing a deadly void storm and sends small crews down to planets on timed missions to bring back fuel. The crew decide for themselves what to do when things go wrong. The player never controls a mission and never types text.",
+  "world_facts": [
+    "The captain is the player. The GDD gives the captain no name.",
+    "Missions happen on planets. Crew are hurt or killed at hazards on planets, never in space or the void.",
+    "A planet offers either fuel or ore, so a reusable line can't name either one.",
+    "Each crew member only has lines for the actions their trait allows, so missing action lines are intentional.",
+    "Only Okafor has a backstory (it's handled separately). No other crew member has a known past."
+  ],
+  "max_line_chars": 80,
+  "allowed_tones": [
+    "blunt",
+    "wry",
+    "anxious",
+    "warm",
+    "haunted"
+  ],
+  "tone_rules": [
+    "haunted is reserved for memory lines. It's never a crew member's default_tone, because it implies a past loss.",
+    "A memory line uses haunted or the speaker's default_tone. Every other line uses the speaker's default_tone."
+  ],
+  "banned_words": [
+    "fuck",
+    "shit",
+    "bitch",
+    "asshole",
+    "cunt",
+    "bastard"
+  ],
+  "actions": {
+    "push_deeper": "Push on past the hazard for a bigger haul. More dangerous, and the trip takes longer.",
+    "proceed": "Carry on normally past the hazard.",
+    "abort": "Turn the shuttle back now, keeping only what is already collected. No risk."
+  },
+  "traits": {
+    "Reckless": {
+      "tends_to": "Pushes deeper; ignores the order \"Nobody gets hurt\".",
+      "allowed_actions": [
+        "push_deeper",
+        "proceed"
+      ]
+    },
+    "Cautious": {
+      "tends_to": "Aborts on dangerous planets or when a crewmate is lying injured on the ship.",
+      "allowed_actions": [
+        "proceed",
+        "abort"
+      ]
+    },
+    "Greedy": {
+      "tends_to": "Pushes deeper only when the prize is big: 3-star or higher planets and Opportunity hazards.",
+      "allowed_actions": [
+        "push_deeper",
+        "proceed"
+      ]
+    },
+    "Loyal": {
+      "tends_to": "Follows the captain's order; protects friends.",
+      "allowed_actions": [
+        "push_deeper",
+        "proceed",
+        "abort"
+      ]
+    }
+  },
+  "crew": [
+    {
+      "id": "reyes",
+      "name": "Reyes",
+      "class": "Pilot",
+      "trait": "Loyal",
+      "rank": 2,
+      "joins": "start"
+    },
+    {
+      "id": "okafor",
+      "name": "Okafor",
+      "class": "Soldier",
+      "trait": "Reckless",
+      "rank": 3,
+      "joins": "start"
+    },
+    {
+      "id": "lin",
+      "name": "Lin",
+      "class": "Medic",
+      "trait": "Cautious",
+      "rank": 1,
+      "joins": "start"
+    },
+    {
+      "id": "vasquez",
+      "name": "Vasquez",
+      "class": "Engineer",
+      "trait": "Greedy",
+      "rank": 2,
+      "joins": "start"
+    },
+    {
+      "id": "kade",
+      "name": "Kade",
+      "class": "Pilot",
+      "trait": "Reckless",
+      "rank": 1,
+      "joins": "sector event"
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "class": "Medic",
+      "trait": "Loyal",
+      "rank": 2,
+      "joins": "sector event"
+    }
+  ],
+  "strong_memories": {
+    "CREWMATE_DIED_AFTER_MY_DECISION": {
+      "situation": "A crewmate died at a hazard after this crew member chose to push deeper. Facing a similar hazard, they now vote to abort, even if it goes against their personality.",
+      "action": "abort"
+    },
+    "MY_DISOBEDIENCE_HURT_CREWMATE": {
+      "situation": "A crewmate was hurt after this crew member disobeyed the captain's order. They now follow the order, even if it goes against their personality.",
+      "action": "follows the order"
+    }
+  },
+  "refusal_situation": "The player tries to put this crew member on a shuttle with a crewmate they distrust. They refuse to fly together and say why.",
+  "fixed_lines": [
+    {
+      "slot_id": "okafor.backstory",
+      "speaker_id": "okafor",
+      "kind": "backstory",
+      "action": "abort",
+      "memory_type": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "tone": "haunted",
+      "line": "Not again. Not like Tomas."
+    }
+  ],
+  "default_lines": {
+    "action": {
+      "push_deeper": "Keep going.",
+      "proceed": "Steady. We carry on.",
+      "abort": "We're turning back."
+    },
+    "memory": {
+      "CREWMATE_DIED_AFTER_MY_DECISION": "Not again. Not after {crewmate}.",
+      "MY_DISOBEDIENCE_HURT_CREWMATE": "Orders this time. I remember {crewmate}."
+    },
+    "refusal": "I'm not flying with {crewmate}."
+  },
+  "banned_in_lines": [
+    "fuel",
+    "ore"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 1 of 3: make the smallest edit that fixes every listed violation. Keep everything else word for word.",
+    "lines": [
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the refinery with cutters and drills, hauling ore back to Wayfarer in loads.",
+        "score": 83,
+        "reason": "The line invents stripping tools (cutters, drills) and a hauling method, breaking W8. Keep the outcome plain: the refinery was stripped and ore taken aboard, with only the refinery's own look as detail.|",
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "back to Wayfarer in loads",
+            "severity": "major",
+            "problem": "Gives the ship's name an article-free but unneeded form is fine, yet 'back to Wayfarer' sits oddly; the real problem is the invented tools and hauling method.",
+            "fix": "Use 'the ship' or Wayfarer without implying a method, and drop the invented hauling detail."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "with cutters and drills",
+            "severity": "major",
+            "problem": "Names cutters, a tool the GDD doesn't establish, and adds a stripping method; this is invented tactics/mechanism, not hazard description.",
+            "fix": "Remove the tools and describe only the refinery being stripped and ore taken aboard."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "in loads",
+            "severity": "minor",
+            "problem": "Adds an invented hauling detail beyond the supplied outcome.",
+            "fix": "State plainly that ore came aboard."
+          }
+        ],
+        "previousAttempts": []
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "event:E4.B.result",
+        "text": "The crew stripped the derelict refinery and brought the ore aboard the ship.",
+        "changed": "Removed the invented cutters, drills and hauling method (W8, G1) and replaced 'back to Wayfarer in loads' with plain 'aboard the ship' (W6)."
+      }
+    ]
+  }
+}

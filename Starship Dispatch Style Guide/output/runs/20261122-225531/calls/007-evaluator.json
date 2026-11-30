@@ -1,0 +1,406 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:collapsing_shaft.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Collapsing shaft: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home."
+      },
+      {
+        "lineId": "hazard:drill_failure.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "setup",
+          "job": "Mission report line for the Drill failure: what the crew find (present tense)"
+        },
+        "text": "The drill shudders, then grinds to a stop. A burning smell rises from the housing and the bit is jammed in the rock."
+      },
+      {
+        "lineId": "hazard:drill_failure.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Drill failure: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded."
+      },
+      {
+        "lineId": "hazard:drill_failure.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "failed",
+          "job": "Mission report line for the Drill failure: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned."
+      },
+      {
+        "lineId": "hazard:drill_failure.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Drill failure: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Burrowing predators",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "setup",
+          "job": "Mission report line for the Burrowing predators: what the crew find (present tense)"
+        },
+        "text": "The ground ripples underfoot. Loose soil heaves in lines, and fresh mounds break the surface closer to the crew."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Burrowing predators",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "passed",
+          "job": "Mission report line for the Burrowing predators: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Burrowing predators",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Burrowing predators: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Burrowing predators",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "aborted",
+          "job": "Mission report line for the Burrowing predators: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:swarm_nest.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Swarm nest",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "setup",
+          "job": "Mission report line for the Swarm nest: what the crew find (present tense)"
+        },
+        "text": "A papery mound clings to the rock ahead. A dark cloud hangs over it, and a steady drone fills the air."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:collapsing_shaft.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 19,
+          "fit": 14
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "and the shuttle turned for home",
+            "severity": "major",
+            "problem": "Abort outcome says nothing about keeping the cargo already collected, and the line stops at the shuttle turning back; the slot job also asks for keeping cargo.",
+            "fix": "State plainly that the crew turned back and kept what they had already collected."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "stepped back from the bowing supports",
+            "severity": "minor",
+            "problem": "Adds an invented detail (bowing supports) not supplied; it is a collapse-warning observation not in the hazard state.",
+            "fix": "Use a generic observation of the shaft hazard without new specifics."
+          },
+          {
+            "rule": "2.14 G3",
+            "quote": "climbed away from the shaft",
+            "severity": "minor",
+            "problem": "Describes two movements before the turn-back, so the line is wordy and less like an operational report.",
+            "fix": "Cut to one plain action before the turn-back."
+          }
+        ],
+        "reason": "The aborted line omits that the crew keep their collected cargo, so it only half does the slot's job (2.9, A.8). The 'bowing supports' detail embellishes beyond the GDD (G1); tighten to plain, neutral reporting."
+      },
+      {
+        "lineId": "hazard:drill_failure.setup",
+        "scores": {
+          "world": 23,
+          "voice": 23,
+          "form": 22,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 G2",
+            "quote": "A burning smell rises from the housing",
+            "severity": "minor",
+            "problem": "Sensory detail about a burning housing adds an invented cause/state not given by the Drill failure hazard.",
+            "fix": "Keep sensory detail limited to the jam and stop, or frame it as generic gear noise."
+          }
+        ],
+        "reason": "Present-tense setup clearly signals a drill failure and uses only generic work gear (G5). The burning smell is a mild embellishment beyond the hazard (W8) but harmless."
+      },
+      {
+        "lineId": "hazard:drill_failure.passed",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 23,
+          "fit": 15
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "The cargo was loaded.",
+            "severity": "major",
+            "problem": "Implies cargo for the whole mission is secured; actually only this hazard's share is collected and another hazard may follow, and it implies the mission is wrapping up.",
+            "fix": "Say they got past the hazard and collected this hazard's share, without implying the run is done."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "finished the cut",
+            "severity": "minor",
+            "problem": "Implies a completed task that could close the planet; it reads as the work ending rather than a hazard passed with more to come.",
+            "fix": "Describe getting past the failure without finishing the whole job."
+          }
+        ],
+        "reason": "The 'cargo was loaded' ending reads as final and conflicts with the possibility of a second hazard (A.8, 2.9). Reword so it states only that this hazard was passed and its share collected."
+      },
+      {
+        "lineId": "hazard:drill_failure.failed",
+        "scores": {
+          "world": 22,
+          "voice": 22,
+          "form": 19,
+          "fit": 15
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "struck by the flying housing",
+            "severity": "minor",
+            "problem": "Invents a specific injury mechanism and mildly graphic detail beyond the supplied state.",
+            "fix": "Say plainly that the crewmate was hurt when the drill failed."
+          },
+          {
+            "rule": "2.9",
+            "quote": "the cut was abandoned",
+            "severity": "major",
+            "problem": "Does not say the shuttle comes home with what it already had; only this hazard's share is lost, and 'abandoned' leaves the outcome unclear.",
+            "fix": "State that the share was lost and the shuttle returned with what it already carried."
+          }
+        ],
+        "reason": "The line fails to convey the 2.9 consequence (share lost, shuttle returns with prior cargo). The flying-housing detail invents a mechanism (W8, T2); keep injuries plain."
+      },
+      {
+        "lineId": "hazard:drill_failure.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 23,
+          "fit": 15
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "returned to the shuttle",
+            "severity": "major",
+            "problem": "Does not say the crew keep what they already collected; the slot job requires that.",
+            "fix": "Add that they kept what they had collected."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "packed up their tools",
+            "severity": "minor",
+            "problem": "Describes an extra action that adds nothing about the outcome.",
+            "fix": "Drop the packing detail."
+          }
+        ],
+        "reason": "The abort line omits that cargo already collected is kept (2.9, A.2), which the slot requires. Otherwise neutral and in past tense."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.setup",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "fresh mounds break the surface closer to the crew",
+            "severity": "minor",
+            "problem": "Implies the creatures are approaching with intent, a mild invented detail.",
+            "fix": "Keep to observations of rippling ground without implying approach."
+          }
+        ],
+        "reason": "Present-tense setup clearly signals burrowing creatures and uses no weapons or class-specific action. The 'closer to the crew' phrasing slightly implies stalking behavior (G1) but stays within fauna hazard bounds."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.passed",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 23,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "reached the cargo",
+            "severity": "minor",
+            "problem": "Implies the cargo is reached and the job done, though another hazard may follow.",
+            "fix": "Say they got past the predators without implying completion."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "moved while the furrows ran elsewhere",
+            "severity": "minor",
+            "problem": "Describes a tactical approach that implies a specific skill, and invents a cause for success.",
+            "fix": "State the passing without attributing how."
+          }
+        ],
+        "reason": "The line shows the hazard was passed, and it does not send the crew home, which is good. It invents how they succeeded (W8, G5), and 'reached the cargo' mildly suggests an ending."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.failed",
+        "scores": {
+          "world": 21,
+          "voice": 22,
+          "form": 19,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "something seized {crewmate}",
+            "severity": "minor",
+            "problem": "'Something' is vague and 'seized' adds an invented attack mechanism.",
+            "fix": "Name the burrowing predators and say plainly that {crewmate} was hurt."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "The earth gave way",
+            "severity": "minor",
+            "problem": "Invents a ground collapse, which is Structural, not a burrowing predator action.",
+            "fix": "Keep the cause to the predators."
+          }
+        ],
+        "reason": "The line states injury and withdrawal with prior cargo, matching 2.9. It blurs category with a ground collapse (W8) and uses vague 'something'; keep the cause to the predators."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 23,
+          "fit": 16
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "returned to the shuttle",
+            "severity": "major",
+            "problem": "Does not say the crew keep what they already collected, which the slot job requires.",
+            "fix": "Add that they kept what they had already collected."
+          }
+        ],
+        "reason": "The abort line omits that collected cargo is kept (2.9, A.2). Tone and tense are right."
+      },
+      {
+        "lineId": "hazard:swarm_nest.setup",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "A dark cloud hangs over it",
+            "severity": "minor",
+            "problem": "Adds an invented specific (a cloud of swarming creatures) without naming it.",
+            "fix": "Describe the swarm directly or keep to the nest."
+          }
+        ],
+        "reason": "Clear present-tense setup with sensory detail that signals a swarm nest and no weapons (G5). The cloud detail is a small embellishment (W8) but still illustrates the existing hazard."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Must abort lines state outright that collected cargo is kept, or is the turn-back implication enough?",
+        "whyItMatters": "Several abort lines omit it, and the slot job lists it, so the standard decides whether that is a major fit failure."
+      },
+      {
+        "question": "How much invented sensory detail (smells, mound shapes, clouds) is allowed under W8 for hazard setups?",
+        "whyItMatters": "Writers vary in embellishment, and the reviewers need a consistent line between illustration and invention."
+      }
+    ]
+  }
+}

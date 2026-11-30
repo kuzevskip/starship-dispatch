@@ -1,0 +1,92 @@
+{
+  "status": "complete",
+  "run": "20261123-002557",
+  "model": "claude-sonnet-5-5",
+  "seconds": 12.641754150390625,
+  "cost": "$0.10",
+  "gddVersion": "1.4",
+  "lines": [
+    {
+      "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.64,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "{crewmate} died on a push I voted for. Abort, Captain. Turn us back.",
+          "score": 71,
+          "passed": false,
+          "scores": {
+            "world": 24,
+            "voice": 23,
+            "form": 24,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "1.4",
+              "problem": "Shares '{crewmate} died on a' with Vasquez's line for the same slot (“{crewmate} died on a push I voted for. The math changed.”). Give Kade their own words.",
+              "quote": "{crewmate} died on a",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "1.4",
+              "quote": "{crewmate} died on a push I voted for.",
+              "severity": "minor",
+              "problem": "This opening repeats the frame and wording of another line in the slot ('{crewmate} died on a push I voted for. The math changed.'), so the two lines are not distinct.",
+              "fix": "Open with a different frame, such as a direct reaction, so it doesn't repeat the sibling line's first sentence.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T3",
+              "quote": "Abort, Captain. Turn us back.",
+              "severity": "minor",
+              "problem": "The line is tagged haunted, but the second half is a blunt command. The remembered guilt is stated flatly, and the quote leans toward the blunt tone.",
+              "fix": "Let the remembered loss carry the line, and cut or soften the command so the haunted tone comes through.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is accurate to the GDD. It recalls a death after Kade's own push vote (A.7), uses the Captain correctly, and stays within 80 characters. It loses fit points because its first sentence copies a sibling line's frame, and the blunt command at the end dilutes the haunted tone (2.14 T3). Rework the opening so it is distinct, and keep the guilt as the main note.."
+        },
+        {
+          "pass": 1,
+          "text": "I voted to push, and {crewmate} paid for it. I'm not doing that twice.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 22,
+            "form": 24,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "A.7",
+              "quote": "{crewmate} paid for it",
+              "severity": "minor",
+              "problem": "\"Paid for it\" does not state that the crewmate died, so the memory type (a crewmate died after the push) is less clear to the player than it should be.",
+              "fix": "State the death plainly, for example by saying {crewmate} died.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "3.2",
+              "quote": "I'm not doing that twice.",
+              "severity": "minor",
+              "problem": "It only implies a changed vote (Abort) and does not clearly show the memory changing the decision, and it shares the \"won't do it again\" frame with other lines in the slot.",
+              "fix": "Make the changed action concrete (turning back or aborting) and use wording distinct from the other lines.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is a haunted memory quote with correct they/them neutrality and no invented facts. It is vague about the death (\"paid for it\") and about the resulting action (\"not doing that twice\"), which weakens fit under A.7 and 3.2, and its frame overlaps the other lines in the slot. State the death plainly and make the changed vote concrete.</br>",
+          "changed": "Replaced the shared '{crewmate} died on a push I voted for' opening with Kade's own wording and dropped the blunt 'Abort, Captain. Turn us back.' command so guilt carries the haunted tone (1.4, 2.14 T3)."
+        }
+      ],
+      "escalation": null
+    }
+  ]
+}

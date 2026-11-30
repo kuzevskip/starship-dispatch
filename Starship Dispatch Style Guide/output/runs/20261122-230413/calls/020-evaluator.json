@@ -1,0 +1,161 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The cargo pod sat dented and silent. {crewmate} was hurt, the pod's contents were lost, and the crew turned back to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The beacon stood still on the ground. {crewmate} was hurt, the beacon's cargo was lost, and the crew turned back to the shuttle."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The beacon stood still on the ground. {crewmate} was hurt, the beacon's cargo was lost, and the crew turned back to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The cargo pod sat dented and silent. {crewmate} was hurt, the pod's contents were lost, and the crew turned back to the shuttle."
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "scores": {
+          "world": 19,
+          "voice": 24,
+          "form": 20,
+          "fit": 15
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "the pod's contents were lost, and the crew turned back to the shuttle",
+            "severity": "minor",
+            "problem": "Only this hazard's share is lost and the shuttle comes home with what it already had, but the line implies the contents were all lost and gives no sign of the cargo already aboard.",
+            "fix": "Say only this hazard's share was lost, or that the shuttle left with what it already had."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "dented and silent",
+            "severity": "minor",
+            "problem": "Pod damage and silence are detail the GDD does not name for the pod, so they drift toward an invented object state.",
+            "fix": "Describe the pod only by its looks or what it does as a hazard, with no added condition."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "the pod's contents were lost",
+            "severity": "minor",
+            "problem": "Describing 'contents' as lost speaks in mechanics, and the line never says how the crew failed.",
+            "fix": "Describe what happened to the crew at the pod in plain observation."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "The cargo pod sat dented and silent.",
+            "severity": "minor",
+            "problem": "The setup is a static scene with no event, so nothing shows how the crew was hurt, and a pod being 'silent' is a mood not an operational observation.",
+            "fix": "Name what actually hurt {crewmate} at the pod."
+          }
+        ],
+        "reason": "The line is nearly identical in frame to the beacon line (same slot), and the injury has no cause, so a reader cannot tell what went wrong at the pod (fit). 'Dented and silent' and 'contents were lost' are mild W8/G1/2.9 issues; it should say the share was lost, or that the shuttle left with what it already had, and describe a concrete event."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "scores": {
+          "world": 15,
+          "voice": 24,
+          "form": 20,
+          "fit": 11
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The beacon stood still on the ground.",
+            "severity": "major",
+            "problem": "Placing the beacon 'on the ground' adds a terrain/object detail the GDD does not name, and the beacon is a hazard rather than a thing that 'stands'.",
+            "fix": "Describe the beacon only by what it does or looks like as a hazard, without placing it."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "the beacon's cargo was lost",
+            "severity": "minor",
+            "problem": "The beacon has no 'cargo' in the GDD; it delays the storm, and 'lost' speaks in mechanics for a share.",
+            "fix": "Say the share from the beacon was lost, or omit it."
+          },
+          {
+            "rule": "A.7",
+            "quote": "{crewmate} was hurt",
+            "severity": "major",
+            "problem": "The line gives no cause of the injury, so the player cannot tell what happened at the beacon.",
+            "fix": "State what hurt {crewmate} at the beacon."
+          },
+          {
+            "rule": "2.9",
+            "quote": "the crew turned back to the shuttle",
+            "severity": "minor",
+            "problem": "The line does not say the shuttle left with what it already had.",
+            "fix": "Add that the shuttle left with what it already had."
+          }
+        ],
+        "reason": "The beacon line is a near copy of the pod line (same slot), and the beacon 'standing still on the ground' invents a terrain detail (W8). The injury has no cause and 'the beacon's cargo' is invented; the beacon has no cargo in the GDD, so the line fails its slot."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Does the storm-tracking beacon hold any cargo or share, or does it only delay the storm?",
+        "whyItMatters": "The failed line for the beacon needs to say what was lost, and the GDD only names the storm delay."
+      },
+      {
+        "question": "May Opportunity hazard lines describe what the pod or beacon looks like, such as its condition?",
+        "whyItMatters": "The W8 developer ruling covers dust, rock, jets and the swarm, but not the pod or beacon."
+      }
+    ]
+  }
+}

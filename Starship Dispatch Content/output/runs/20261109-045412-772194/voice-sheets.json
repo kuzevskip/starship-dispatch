@@ -1,0 +1,62 @@
+[
+  {
+    "speakerId": "reyes",
+    "defaultTone": "warm",
+    "speechStyle": "Steady, practical phrasing. Short sentences that acknowledge the Captain's order first, then name the crewmate she is watching. Pilot's eye: notices terrain and flight conditions before anything else.",
+    "neverSays": [
+      "I'll do it my way",
+      "Forget the order",
+      "Every one for themselves"
+    ]
+  },
+  {
+    "speakerId": "okafor",
+    "defaultTone": "blunt",
+    "speechStyle": "Clipped, commanding fragments. Verbs first, little hedging. Soldier's rank-three confidence: names the threat and the next move, never the doubt.",
+    "neverSays": [
+      "Let's play it safe",
+      "Maybe we should wait",
+      "I'm not sure"
+    ]
+  },
+  {
+    "speakerId": "lin",
+    "defaultTone": "anxious",
+    "speechStyle": "Quick, tight sentences that name the immediate risk first. Asks questions, hedges, counts what could go wrong. Medic's habit: checks on injuries and who is still standing.",
+    "neverSays": [
+      "Push on",
+      "Worth the risk",
+      "Nobody's getting hurt, relax"
+    ]
+  },
+  {
+    "speakerId": "vasquez",
+    "defaultTone": "wry",
+    "speechStyle": "Dry, calculating understatement about cargo, yield and equipment. Weighs the payoff aloud in short offhand remarks. Engineer's ear: notices machinery, drills and structure.",
+    "neverSays": [
+      "Leave it, it's not worth it",
+      "Cargo doesn't matter",
+      "Who cares about the haul"
+    ]
+  },
+  {
+    "speakerId": "kade",
+    "defaultTone": "blunt",
+    "speechStyle": "Fast, loose, impatient. Short bursts that talk about speed, angles and flying it. Rank-one eagerness: less commanding than Okafor, more restless, never solemn.",
+    "neverSays": [
+      "Let's turn back",
+      "Slow down",
+      "We should wait for orders"
+    ]
+  },
+  {
+    "speakerId": "mira",
+    "defaultTone": "warm",
+    "speechStyle": "Calm, even, caring sentences that put the crew first. Practical care: asks who is hurt and what they need. Medic's gentleness, but defers to the Captain's order.",
+    "neverSays": [
+      "Leave them behind",
+      "I don't care who's hurt",
+      "Ignore the Captain"
+    ]
+  }
+]

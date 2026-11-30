@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Starship Dispatch — GDD v1.3 — Appendix D — Stress Test and Revision Log</title><style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-left { content: "Starship Dispatch · Game Design Document v1.3"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --accent: #2f5d9f; --ink: #1f2430; --muted: #5b6577; --line: #d5dbe5; --soft: #f5f7fb; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); background: #fff; margin: 0; }
+h1, h2, h3, h4 { color: #16233b; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+h2 { font-size: 19pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4pt; margin: 0 0 12pt; break-before: page; page-break-before: always; }
+h3 { font-size: 12.5pt; margin: 18pt 0 6pt; }
+p { margin: 0 0 7pt; }
+p:has(+ table), p:has(+ ul), p:has(+ ol), p:has(+ pre), p:has(+ blockquote), p:has(+ .figure) { break-after: avoid; page-break-after: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 2pt 0; }
+ul, ol { break-inside: avoid; page-break-inside: avoid; }
+li > ul, li > ol { margin: 2pt 0; }
+strong { color: #111a2e; }
+hr { display: none; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 11pt; font-size: 8.4pt; line-height: 1.36; }
+th, td { border: 1px solid var(--line); padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eaf0f8; color: #16233b; font-weight: 700; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+table.long { break-inside: auto; page-break-inside: auto; }
+thead { display: table-header-group; }
+table:not(:has(thead)) th, table:not(:has(thead)) td { padding: 3pt 6pt; }
+table:not(:has(thead)) td:first-child { width: 22%; }
+blockquote { margin: 8pt 0 10pt; padding: 7pt 11pt; background: var(--soft); border-left: 3px solid var(--accent); color: #27324a; break-inside: avoid; }
+blockquote p:last-child { margin-bottom: 0; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; background: #f1f3f7; padding: 0 1.5pt; border-radius: 3px; }
+pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 6px; padding: 7pt 10pt; font-size: 7.6pt; line-height: 1.32; white-space: pre-wrap; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 10pt; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.figure { margin: 8pt 0 10pt; break-inside: avoid; }
+.figure svg { width: 100%; height: auto; display: block; }
+
+.cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; page-break-after: always; }
+.cover .eyebrow { font-size: 10pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-top: 30mm; }
+.cover h1 { font-size: 40pt; margin: 6pt 0 4pt; color: #101a2f; border: none; }
+.cover .subtitle { font-size: 16pt; color: var(--muted); margin-bottom: 14pt; }
+.cover .meta { font-size: 10.5pt; color: var(--ink); border-top: 2px solid var(--accent); padding-top: 9pt; display: inline-block; }
+.cover .note { font-size: 10pt; color: var(--muted); margin-top: 8pt; }
+.cover .contents h4 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 6pt; }
+.cover .contents ol, .cover .contents ul { font-size: 10.5pt; margin-bottom: 10pt; }
+.cover .contents .small { font-size: 9pt; color: var(--muted); }
+
+.appx-head { border-bottom: 2px solid var(--accent); padding-bottom: 8pt; margin-bottom: 14pt; }
+.appx-head .eyebrow { font-size: 9pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.appx-head h1 { font-size: 22pt; margin: 4pt 0 0; }
+.appx-head .meta { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+</style></head><body>
+<header class="appx-head">
+  <div class="eyebrow">Starship Dispatch · Game Design Document v1.3</div>
+  <h1>Appendix D — Stress Test and Revision Log</h1>
+  <div class="meta">Appendix to the Starship Dispatch Game Design Document · November 2026</div>
+</header><p><strong>Method:</strong> Version 0.1, exactly as submitted, was reviewed by a crew of six Claude subagents run in parallel from Claude Code. Each read the whole document from one perspective and reported up to 10 findings in the same table format (ID, issue, section, who it affects, severity, suggested fix), plus the design choices it found strong. The author merged duplicates and decided on each issue. The six raw reports are kept with the project files.</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Perspective</th>
+<th>Findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exploit Hunter</td>
+<td>The optimizer: rules that can be gamed or broken</td>
+<td>10 (5 High)</td>
+</tr>
+<tr>
+<td>Narrative Consistency</td>
+<td>Contradictions between fiction, motivation and mechanics</td>
+<td>10 (3 High)</td>
+</tr>
+<tr>
+<td>Pacing &amp; Flow</td>
+<td>Challenge escalation, rewards, downtime, frustration</td>
+<td>10 (3 High)</td>
+</tr>
+<tr>
+<td>The Explorer</td>
+<td>Synthetic player: edge cases and undefined outcomes</td>
+<td>10 (3 High)</td>
+</tr>
+<tr>
+<td>The Casual Player</td>
+<td>Synthetic player: confusion, overload, missed moments</td>
+<td>10 (6 High)</td>
+</tr>
+<tr>
+<td>Scope &amp; Clarity Auditor</td>
+<td>Course stress areas: scope creep, agent output formats, missing mechanics</td>
+<td>10 (6 High)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> 60 findings (26 High, 29 Medium, 5 Low) → <strong>36 issues</strong>: 30 accepted, 3 partly accepted, 3 rejected. The "world but no game loop" red flag was not triggered; the "5+ agent types" and "agents described by role" red flags were, and are fixed (Section 5, changes 1–2).</p>
+<table class="long">
+<thead>
+<tr>
+<th>ID</th>
+<th>Issue</th>
+<th>Decision</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>7 agent types (red flag)</td>
+<td>Accepted: 4 types</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Agents described by role, not output format</td>
+<td>Accepted</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Development agents hard to find</td>
+<td>Accepted</td>
+<td>1.2, 4.2, C</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Scale projections misreadable</td>
+<td>Accepted</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Weeks 2–3 overloaded; slice test ordering</td>
+<td>Accepted</td>
+<td>C, 4.7</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Cut list frees no time; no capacity, hosting or minimum build</td>
+<td>Accepted</td>
+<td>4.4, C</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Guilt memories and Disobeyed from own vote</td>
+<td>Accepted</td>
+<td>3.3, A.2, A.7</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Protect does nothing on Abort; protected crewmate lost trust</td>
+<td>Accepted: "shielded"</td>
+<td>2.9, A.2, A.4</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>Strong memory unlocked every action</td>
+<td>Accepted</td>
+<td>3.2, A.5</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Fading described three ways; reversal too late to fade</td>
+<td>Accepted</td>
+<td>2.6, 3.3, A.7</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>HURT_BY_CREWMATE_PUSH canceled itself</td>
+<td>Accepted: now a normal memory</td>
+<td>A.7</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>Hazard selection planted the wrong trigger</td>
+<td>Accepted</td>
+<td>A.6, A.7</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>Defining moment rare and late</td>
+<td>Accepted: Okafor's backstory</td>
+<td>2.2, 2.6</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>Moment read as disobedience</td>
+<td>Accepted</td>
+<td>2.3, 2.8</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>Moment felt like a penalty</td>
+<td>Accepted: planet stays available</td>
+<td>2.5, A.8</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>Crew size and solo flights undefined</td>
+<td>Accepted</td>
+<td>2.9, A.2</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>Softlocks (no legal crew; hazards run out)</td>
+<td>Accepted</td>
+<td>A.4, A.6</td>
+</tr>
+<tr>
+<td>T18</td>
+<td>Rest and Deep Scan while shuttles are out</td>
+<td>Accepted</td>
+<td>2.10, A.9</td>
+</tr>
+<tr>
+<td>T19</td>
+<td>Recall could erase a decided hazard</td>
+<td>Accepted</td>
+<td>4.6, A.9</td>
+</tr>
+<tr>
+<td>T20</td>
+<td>Tutorial gaps</td>
+<td>Accepted</td>
+<td>2.2, A.9</td>
+</tr>
+<tr>
+<td>T21</td>
+<td>Only 1 of 6 events written</td>
+<td>Accepted</td>
+<td>A.10</td>
+</tr>
+<tr>
+<td>T22</td>
+<td>Small rule gaps (Loyal default, Cautious trigger, Opportunity hazards, danger by sector)</td>
+<td>Accepted</td>
+<td>2.7, A.5, A.6</td>
+</tr>
+<tr>
+<td>T23</td>
+<td>Failure the default; early deaths decide runs</td>
+<td>Accepted</td>
+<td>A.1, A.6, A.10</td>
+</tr>
+<tr>
+<td>T24</td>
+<td>Low-star planets dominate</td>
+<td>Accepted</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>T25</td>
+<td>Relationships spiral down; permanent Bonded pairs</td>
+<td>Accepted</td>
+<td>A.4</td>
+</tr>
+<tr>
+<td>T26</td>
+<td>Storm pressure weak and late</td>
+<td>Partly: starting values; final from simulator</td>
+<td>2.10, 4.8</td>
+</tr>
+<tr>
+<td>T27</td>
+<td>Level 2 upgrades and late ore are dead content</td>
+<td>Partly: one level, cheaper; ore trade in E5</td>
+<td>2.12, A.10</td>
+</tr>
+<tr>
+<td>T28</td>
+<td>Rank fixes the leader</td>
+<td>Accepted: player chooses</td>
+<td>2.6, A.2</td>
+</tr>
+<tr>
+<td>T29</td>
+<td>Nothing carries over after a lost run</td>
+<td>Rejected: beyond a 6-week solo build</td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td>T30</td>
+<td>Safety % unclear; death risk hidden</td>
+<td>Accepted</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>T31</td>
+<td>Too much to track; timers look frozen</td>
+<td>Partly: relationship states and timer labels; tips left to the build</td>
+<td>2.3, 2.6</td>
+</tr>
+<tr>
+<td>T32</td>
+<td>Jump sessions run long</td>
+<td>Rejected: UI polish for the build phase</td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td>T33</td>
+<td>Greedy plays like Reckless</td>
+<td>Accepted</td>
+<td>2.6, A.5</td>
+</tr>
+<tr>
+<td>T34</td>
+<td>No in-world reason for the storm waiting</td>
+<td>Accepted</td>
+<td>2.10</td>
+</tr>
+<tr>
+<td>T35</td>
+<td>Errors in examples</td>
+<td>Accepted</td>
+<td>2.2, B.2</td>
+</tr>
+<tr>
+<td>T36</td>
+<td>Rift details undefined</td>
+<td>Rejected: the Rift moved to the wishlist</td>
+<td>E</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the crew found strong</strong> (kept unchanged): ship time protects casual players and blocks idle tricks; the rules-first design keeps crew behavior learnable and gives a playable build, an outage fallback and a simulator engine; the Crew Agent was already specified with an input contract, a per-call schema and numeric pass marks; Okafor's arc is supported by the rules; results revealed on return, with the "returning early" alert, turn waiting into anticipation.</p>
+</body></html>

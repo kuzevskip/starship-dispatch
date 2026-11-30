@@ -1,0 +1,59 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E6.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E6",
+          "title": "Old grudge",
+          "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Hold a hearing",
+              "effects": "Both crew members' scores +1 · The storm arrives 1h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Let it go",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Hold a hearing",
+          "effects": "Both crew members' scores +1 · The storm arrives 1h sooner",
+          "job": "The result line after the player chose 'Hold a hearing' (past tense, no numbers)."
+        },
+        "text": "The hearing was held and the two crew members' standing improved. The storm's arrival moved sooner."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E6.A.result",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 22,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 G6",
+            "quote": "The storm's arrival moved sooner.",
+            "severity": "minor",
+            "problem": "Reads as a clipped fragment; it is correct in substance but names no amount and sounds awkward next to the first sentence.",
+            "fix": "Phrase it as the storm's arrival moving sooner in a smoother clause, still without numbers."
+          }
+        ],
+        "reason": "The line is past tense, has no numbers, and describes the storm as its arrival moving sooner (G6), so it passes. It states what happened (hearing held, standing improved, storm sooner) and invents nothing. The only weakness is the stilted second sentence (G6, minor); joining the two clauses would read better.\n"
+      }
+    ],
+    "openQuestions": []
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the refinery with cutters and drills, hauling ore back to Wayfarer in loads."
+      },
+      {
+        "lineId": "event:E4.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the refinery untouched. Wayfarer moved on and the dark structure fell behind."
+      },
+      {
+        "lineId": "event:E5.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E5",
+          "title": "Passing freighter",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Trade 60 ore for 40 fuel",
+              "effects": "+40 fuel · −60 ore"
+            },
+            {
+              "key": "B",
+              "label": "Trade 40 fuel for 80 ore",
+              "effects": "−40 fuel · +80 ore"
+            },
+            {
+              "key": "C",
+              "label": "Decline",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A freighter passes close to Wayfarer, its hull patched and its drive loud, and signals an offer to trade. The crew can swap ore for fuel, fuel for ore, or decline."
+      },
+      {
+        "lineId": "event:E5.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E5",
+          "title": "Passing freighter",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Trade 60 ore for 40 fuel",
+              "effects": "+40 fuel · −60 ore"
+            },
+            {
+              "key": "B",
+              "label": "Trade 40 fuel for 80 ore",
+              "effects": "−40 fuel · +80 ore"
+            },
+            {
+              "key": "C",
+              "label": "Decline",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Trade 60 ore for 40 fuel",
+          "effects": "+40 fuel · −60 ore",
+          "job": "The result line after the player chose 'Trade 60 ore for 40 fuel' (past tense, no numbers)."
+        },
+        "text": "The crew traded ore across to the freighter and took fuel in return. The freighter pulled away afterward."
+      },
+      {
+        "lineId": "event:E5.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E5",
+          "title": "Passing freighter",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Trade 60 ore for 40 fuel",
+              "effects": "+40 fuel · −60 ore"
+            },
+            {
+              "key": "B",
+              "label": "Trade 40 fuel for 80 ore",
+              "effects": "−40 fuel · +80 ore"
+            },
+            {
+              "key": "C",
+              "label": "Decline",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Trade 40 fuel for 80 ore",
+          "effects": "−40 fuel · +80 ore",
+          "job": "The result line after the player chose 'Trade 40 fuel for 80 ore' (past tense, no numbers)."
+        },
+        "text": "The crew traded fuel across to the freighter and took ore in return. The freighter's drive roared as it departed."
+      },
+      {
+        "lineId": "event:E5.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E5",
+          "title": "Passing freighter",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Trade 60 ore for 40 fuel",
+              "effects": "+40 fuel · −60 ore"
+            },
+            {
+              "key": "B",
+              "label": "Trade 40 fuel for 80 ore",
+              "effects": "−40 fuel · +80 ore"
+            },
+            {
+              "key": "C",
+              "label": "Decline",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Decline",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Decline' (past tense, no numbers)."
+        },
+        "text": "The crew declined the trade. The freighter slid past and shrank from view."
+      },
+      {
+        "lineId": "event:E6.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E6",
+          "title": "Old grudge",
+          "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Hold a hearing",
+              "effects": "Both crew members' scores +1 · The storm arrives 1h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Let it go",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "requiredPlaceholders": [
+          "{crewmateA}",
+          "{crewmateB}"
+        ],
+        "text": "Bad feeling between {crewmateA} and {crewmateB} is affecting how the crew works. The crew can hold a hearing to address it, or let it go."
+      },
+      {
+        "lineId": "event:E6.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E6",
+          "title": "Old grudge",
+          "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Hold a hearing",
+              "effects": "Both crew members' scores +1 · The storm arrives 1h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Let it go",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Hold a hearing",
+          "effects": "Both crew members' scores +1 · The storm arrives 1h sooner",
+          "job": "The result line after the player chose 'Hold a hearing' (past tense, no numbers)."
+        },
+        "text": "The hearing was held and both crew members were heard out. Their relations eased, and the storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E6.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E6",
+          "title": "Old grudge",
+          "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Hold a hearing",
+              "effects": "Both crew members' scores +1 · The storm arrives 1h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Let it go",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Let it go",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Let it go' (past tense, no numbers)."
+        },
+        "text": "The crew let the grudge go. No hearing was held, and the ship went on as before."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E4.B.result",
+        "scores": {
+          "world": 17,
+          "voice": 24,
+          "form": 22,
+          "fit": 20
+        },
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "back to Wayfarer in loads",
+            "severity": "major",
+            "problem": "Gives the ship's name an article-free but unneeded form is fine, yet 'back to Wayfarer' sits oddly; the real problem is the invented tools and hauling method.",
+            "fix": "Use 'the ship' or Wayfarer without implying a method, and drop the invented hauling detail."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "with cutters and drills",
+            "severity": "major",
+            "problem": "Names cutters, a tool the GDD doesn't establish, and adds a stripping method; this is invented tactics/mechanism, not hazard description.",
+            "fix": "Remove the tools and describe only the refinery being stripped and ore taken aboard."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "in loads",
+            "severity": "minor",
+            "problem": "Adds an invented hauling detail beyond the supplied outcome.",
+            "fix": "State plainly that ore came aboard."
+          }
+        ],
+        "reason": "The line invents stripping tools (cutters, drills) and a hauling method, breaking W8. Keep the outcome plain: the refinery was stripped and ore taken aboard, with only the refinery's own look as detail.|"
+      },
+      {
+        "lineId": "event:E4.C.result",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "the dark structure",
+            "severity": "minor",
+            "problem": "'Dark' is a mild unsupported descriptor of the refinery, though plausible sensory detail.",
+            "fix": "Use a descriptor tied only to a derelict, e.g. 'the derelict refinery'."
+          }
+        ],
+        "reason": "The line states the Ignore outcome clearly in past tense with no numbers. 'Dark structure' is slight embellishment; otherwise it fits.|"
+      },
+      {
+        "lineId": "event:E5.intro",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "its hull patched and its drive loud",
+            "severity": "minor",
+            "problem": "Describes the freighter with sensory detail; consistent with W7 worn tech, but the freighter's crew is not shown, and it is acceptable. Slightly asserts a state the GDD doesn't name for this ship.",
+            "fix": "Keep the detail light or tie it to generic worn gear."
+          }
+        ],
+        "reason": "The intro sets up the trade and its three options in present tense, and the worn-gear detail matches W7. The only issue is the embellishment of the freighter's condition, which is minor.|"
+      },
+      {
+        "lineId": "event:E5.A.result",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [],
+        "reason": "Past tense, no numbers, and says what happened: ore out, fuel in. The freighter pulling away is harmless detail."
+      },
+      {
+        "lineId": "event:E5.B.result",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "The crew traded fuel across to the freighter and took ore in return.",
+            "severity": "minor",
+            "problem": "Frame is nearly identical to the A result line, weakening distinctness between choices.",
+            "fix": "Vary the wording of the trade sentence between A and B."
+          }
+        ],
+        "reason": "Accurate and number-free, with a correct direction of trade. It mirrors the A line's frame almost word for word, so the slot lines are only barely distinct."
+      },
+      {
+        "lineId": "event:E5.C.result",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "Plain past-tense result that clearly shows nothing was traded; no numbers or invention."
+      },
+      {
+        "lineId": "event:E6.intro",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "is affecting how the crew works",
+            "severity": "minor",
+            "problem": "Asserts an effect on crew work that isn't established by the GDD.",
+            "fix": "State only that the two have a score of bad feeling toward each other."
+          }
+        ],
+        "reason": "The intro uses both placeholders and offers the two choices. The claim that the grudge affects how the crew works is an unsupported assertion (W8), though minor."
+      },
+      {
+        "lineId": "event:E6.A.result",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Past tense, no numbers, and storm timing is described as arrival moving sooner per G6. Clear and fits the choice."
+      },
+      {
+        "lineId": "event:E6.B.result",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [],
+        "reason": "States plainly nothing changed; past tense and no numbers. Slightly generic but accurate."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Should 'Wayfarer' appear in event lines without 'the ship' in the same slot variety?",
+        "whyItMatters": "Several lines use Wayfarer, and repetition may affect distinctness within a slot."
+      }
+    ]
+  }
+}

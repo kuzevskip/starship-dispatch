@@ -1,0 +1,15 @@
+<resources>
+    <!-- Settings (GDD v1.5 2.3) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_replay_onboarding">Replay onboarding</string>
+    <string name="settings_replay_onboarding_desc">See the six introduction pages again.</string>
+    <string name="settings_abandon_run">Abandon run</string>
+    <string name="settings_abandon_run_desc">Give up this run. There's no Crew Log; the Bridge offers a new run.</string>
+    <string name="settings_no_run">No run in progress.</string>
+    <string name="settings_abandon_confirm_title">Abandon this run?</string>
+    <string name="settings_abandon_confirm_text">This ends the run.</string>
+    <string name="settings_abandon_confirm">Abandon run</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_abandon_failed">The run couldn't be removed. Try again.</string>
+</resources>

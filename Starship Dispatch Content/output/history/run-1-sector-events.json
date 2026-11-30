@@ -1,0 +1,384 @@
+{
+  "game": "Starship Dispatch",
+  "contentType": "sectorEvents",
+  "schemaVersion": 1,
+  "gddVersion": "1.1",
+  "generatedAt": "2026-11-09T04:23:42+00:00",
+  "generator": "Starship Dispatch content pipeline",
+  "placeholders": {
+    "{crewmate}": "The game fills in the name of the crewmate the line is about.",
+    "{crewmateA}": "Sector events only: the first of the two crew members involved.",
+    "{crewmateB}": "Sector events only: the second of the two crew members involved."
+  },
+  "events": [
+    {
+      "id": "E1",
+      "title": "Distress beacon: stranded miners",
+      "drawnWhen": "Kade hasn't joined",
+      "intro": {
+        "text": "A distress beacon repeats on the open band. Its source is a stranded mining crew. Wayfarer can answer, strip the wrecked rig, or hold course.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.11",
+          "A.10",
+          "2.14 W6"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Rescue them",
+          "effects": {
+            "recruit": "kade",
+            "stormDelayHours": -2
+          },
+          "effectText": "Kade joins the crew · The storm arrives 2h sooner",
+          "result": {
+            "text": "Wayfarer answered the beacon. Kade, the miners' pilot, came aboard and joined the crew. The storm moved 2h closer.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 C4",
+              "2.14 G2"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Salvage their wrecked rig",
+          "effects": {
+            "ore": 80,
+            "stormDelayHours": -1
+          },
+          "effectText": "+80 ore · The storm arrives 1h sooner",
+          "result": {
+            "text": "The crew stripped the wrecked rig and hauled 80 ore aboard. The storm's arrival came 1h sooner.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G2"
+            ]
+          }
+        },
+        {
+          "key": "C",
+          "label": "Ignore",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew left the beacon unanswered. Wayfarer held its course and nothing changed aboard.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.11"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Medical frigate wreck",
+      "drawnWhen": "Mira hasn't joined",
+      "intro": {
+        "text": "A wrecked medical frigate drifts across the scanner. Its hull is open in places, and its cause of loss is unknown. Wayfarer can search it, take its supplies, or pass.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.14 C4",
+          "2.14 C5",
+          "A.10"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Search the wreck",
+          "effects": {
+            "recruit": "mira",
+            "stormDelayHours": -2
+          },
+          "effectText": "Mira joins the crew · The storm arrives 2h sooner",
+          "result": {
+            "text": "The crew searched the frigate. Mira, a medic from the wreck, joined Wayfarer. The search cost 2h, and the storm came that much sooner.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "2.14 C4",
+              "A.10"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Take its supplies",
+          "effects": {
+            "healAllInjured": true
+          },
+          "effectText": "All injured crew recover now",
+          "result": {
+            "text": "The crew took the frigate's medical supplies. Every injured crew member recovered at once.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.11"
+            ]
+          }
+        },
+        {
+          "key": "C",
+          "label": "Ignore",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew passed the frigate by. Wayfarer kept its heading, and the wreck fell behind.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.11"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Ion current",
+      "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+      "intro": {
+        "text": "An ion current crosses Wayfarer's path, bright on the sensors and loud in the hull. Riding it could buy time and would burn fuel. Staying on course costs nothing.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "A.10",
+          "2.11",
+          "2.14 T1"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Ride the current",
+          "effects": {
+            "stormDelayHours": 2,
+            "fuel": -40
+          },
+          "effectText": "−40 fuel · The storm arrives 2h later",
+          "result": {
+            "text": "Wayfarer rode the current. The drive burned 40 fuel, and the storm's arrival was pushed 2h later.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G2"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Stay on course",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "Wayfarer stayed on course. The ion current passed off the port side, and nothing changed.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Derelict refinery",
+      "drawnWhen": null,
+      "intro": {
+        "text": "A derelict refinery hangs in the sector, its stacks cold and its frame patched with old plating. Its cause of abandonment is unknown. It could be restarted, stripped, or left.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.14 W4",
+          "2.14 C5",
+          "A.10"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Restart it",
+          "effects": {
+            "fuel": 60,
+            "injureRandomCrewmate": true
+          },
+          "effectText": "+60 fuel · A random crew member is injured",
+          "result": {
+            "text": "The crew restarted the refinery and drew 60 fuel from it. {crewmate} was injured during the restart.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 W9"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Strip it",
+          "effects": {
+            "ore": 60
+          },
+          "effectText": "+60 ore",
+          "result": {
+            "text": "The crew stripped the refinery of usable metal and loaded 60 ore. No one was hurt.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 W9"
+            ]
+          }
+        },
+        {
+          "key": "C",
+          "label": "Ignore",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew left the refinery untouched. Wayfarer kept its course.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.11"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Passing freighter",
+      "drawnWhen": null,
+      "intro": {
+        "text": "A freighter holds position nearby and hails Wayfarer with trade terms. Ore for fuel, or fuel for ore. The crew can accept either offer or decline.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "A.10",
+          "2.14 W4"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Trade 60 ore for 40 fuel",
+          "effects": {
+            "ore": -60,
+            "fuel": 40
+          },
+          "effectText": "+40 fuel · −60 ore",
+          "result": {
+            "text": "The trade was made. Wayfarer gave up 60 ore and took on 40 fuel.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G2"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Trade 40 fuel for 80 ore",
+          "effects": {
+            "fuel": -40,
+            "ore": 80
+          },
+          "effectText": "−40 fuel · +80 ore",
+          "result": {
+            "text": "The trade was made. Wayfarer gave up 40 fuel and took on 80 ore.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G2"
+            ]
+          }
+        },
+        {
+          "key": "C",
+          "label": "Decline",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew declined the offer. The freighter broke off and Wayfarer kept its stores as they were.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.11"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "title": "Old grudge",
+      "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+      "intro": {
+        "text": "{crewmateA} and {crewmateB} are at odds, and the rest of the crew has noticed. A hearing would take time. Leaving it costs none.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "A.10",
+          "2.11"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Hold a hearing",
+          "effects": {
+            "pairScoreChange": 1,
+            "stormDelayHours": -1
+          },
+          "effectText": "Both crew members' scores +1 · The storm arrives 1h sooner",
+          "result": {
+            "text": "The hearing was held. Both crew members came away on better terms, and the storm's arrival came 1h sooner.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "A.4"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Let it go",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The Captain let it go. No hearing was held, and the crew went back to their stations.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.11"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

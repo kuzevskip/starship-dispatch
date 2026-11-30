@@ -1,0 +1,244 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Acid storm: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+        "otherLinesInThisSlot": [
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle."
+        ]
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Derelict cargo pod: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard."
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+        "otherLinesInThisSlot": [
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost."
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 25,
+          "fit": 20
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "crossed between the heaviest bands of rain",
+            "severity": "minor",
+            "problem": "The GDD names only an acid storm; 'bands of rain' adds terrain-like structure and a route (a tactic) that the GDD does not name.",
+            "fix": "Describe only what the acid storm itself looks and sounds like, such as acid rain, hissing or corroding suits, without a route or tactic."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "kept their suits covered",
+            "severity": "minor",
+            "problem": "Suits are allowed generic gear, but 'kept their suits covered' implies a specific tactic the GDD does not establish.",
+            "fix": "Mention suits only as gear the acid hit, with no tactic."
+          }
+        ],
+        "reason": "The line is plain and past tense, with no weapons or numbers, and it is specific to the acid storm. But W8 is strained by the 'heaviest bands' route and the 'suits covered' tactic, which are invented tactics. Fix by keeping the acid-storm sensory detail and dropping the tactics, and keep it open-ended so another hazard can follow ('got the cargo aboard' leans toward finishing)."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The rock gave way along the seam.",
+            "severity": "major",
+            "problem": "This names a cause (rock giving way along a seam) for a failed Opportunity hazard; the developer ruling says such lines name no cause.",
+            "fix": "Say only that the vein went wrong, {crewmate} was hurt, and the crew came home with what they had."
+          }
+        ],
+        "reason": "W8 and the developer ruling forbid a named cause for a failed Opportunity hazard, and 'The rock gave way along the seam' is one, with an added seam feature. Placeholder, tense and the 'left with what they already had' outcome are right, and the line is distinct from the others in the slot. Remove the cause and keep the vein detail neutral."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 25,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "pried the pod open, hauled out its contents",
+            "severity": "minor",
+            "problem": "'Pried open' adds a mechanism and tactic the GDD does not name for the pod.",
+            "fix": "Describe the pod itself (derelict, sealed, battered) and that the crew got past it, without a method."
+          },
+          {
+            "rule": "A.8",
+            "quote": "carried them to the shuttle",
+            "severity": "minor",
+            "problem": "Ending with the cargo carried to the shuttle suggests the mission is finished, but another hazard may follow on the same planet.",
+            "fix": "End on getting past the pod without implying the trip is over."
+          }
+        ],
+        "reason": "Past tense, neutral narration, no numbers or invented people. But 'pried open' is an invented method (W8), and carrying the contents to the shuttle implies the crew went back, which conflicts with a passed line when another hazard may follow (A.8). Keep the detail on the pod and end open."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "scores": {
+          "world": 8,
+          "voice": 24,
+          "form": 24,
+          "fit": 14
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "caught by the falling plating",
+            "severity": "major",
+            "problem": "Falling plating is an invented cause for a failed Opportunity hazard, and the developer ruling says none may be named.",
+            "fix": "Say only that the pod went wrong and {crewmate} was hurt, with no cause."
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the cargo was lost",
+            "severity": "major",
+            "problem": "A failed hazard loses only its own share, and the shuttle comes home with what it already had; 'the cargo was lost' reads as the whole haul.",
+            "fix": "Say the crew came home with what they already had."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "The pod shifted as the crew dug deeper into it.",
+            "severity": "minor",
+            "problem": "Digging into the pod and the pod shifting add an action and a mechanism the GDD does not name.",
+            "fix": "Avoid describing a mechanism or the crew's method."
+          }
+        ],
+        "reason": "The failure names a cause (falling plating), which breaks W8 and the Opportunity ruling, and says 'the cargo was lost' where 2.9 says only this hazard's share is lost and the crew return with what they had. The placeholder and past tense are right. Rewrite with no cause and with the correct return phrasing."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "scores": {
+          "world": 8,
+          "voice": 24,
+          "form": 24,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "its mast came down. {crewmate} was struck",
+            "severity": "major",
+            "problem": "A falling mast is an invented object and cause for a failed Opportunity hazard, which must name no cause.",
+            "fix": "Say the beacon went wrong and {crewmate} was hurt, with no mast or striking."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "The crew pushed on at the beacon",
+            "severity": "minor",
+            "problem": "'Pushed on' uses the game mechanic as narration and states the crew's choice, which this report line doesn't supply.",
+            "fix": "Report the outcome at the beacon without naming the vote action."
+          }
+        ],
+        "reason": "The mast is invented, and 'struck' names a mechanism of injury, both breaking W8 and the developer ruling for failed Opportunity lines. The outcome phrasing 'left with what they already had' is correct, and placeholder and tense are fine. Remove the mast and the cause."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "May a passed hazard line say the cargo was 'got aboard' or 'carried to the shuttle' mid-mission?",
+        "whyItMatters": "Another hazard may follow, so cargo-handling phrasing could imply the mission has ended; the GDD doesn't say how cargo moves within a mission."
+      }
+    ]
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:cave_in.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Cave-in",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Cave-in: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+        "otherLinesInThisSlot": [
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ]
+      },
+      {
+        "lineId": "hazard:cave_in.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Cave-in",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "failed",
+          "job": "Mission report line for the Cave-in: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:cave_in.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Cave-in",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Cave-in: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew backed out of the dusty tunnel before the ceiling shifted again and returned to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home.",
+          "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle.",
+          "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle.",
+          "The crew eased back from the humming mound, left the nest untouched and returned to the shuttle.",
+          "The crew backed away from the growling animal, gave up its ground and returned to the shuttle.",
+          "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle.",
+          "The crew turned back from the hissing rain, covered up and returned to the shuttle.",
+          "The crew backed away from the hissing vents, left the cracks behind and returned to the shuttle.",
+          "The crew left the glittering seam untouched and walked back to the shuttle.",
+          "The crew left the pod as they found it and walked back to the shuttle.",
+          "The crew left the blinking beacon on its ridge and walked back to the shuttle."
+        ]
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "setup",
+          "job": "Mission report line for the Collapsing shaft: what the crew find (present tense)"
+        },
+        "text": "The vertical shaft groans. Timber supports bow inward, and the ladder rungs shake as grit streams down the walls.",
+        "otherLinesInThisSlot": [
+          "Dust sifts from the tunnel ceiling and loose rock clatters down the walls. The passage ahead is half buried in fresh rubble.",
+          "The drill shudders, then grinds to a stop. A burning smell rises from the housing and the bit is jammed in the rock.",
+          "The ground ripples underfoot. Loose soil heaves in lines, and fresh mounds break the surface closer to the crew.",
+          "A papery mound clings to the rock ahead. A dark cloud hangs over it, and a steady drone fills the air.",
+          "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing.",
+          "The hand counters crackle and climb. A pale shimmer hangs over the ground, and the suit alarms begin to chirp.",
+          "Yellow clouds roll in low over the ground. Rain hisses where it lands, and pitted rock steams around the crew.",
+          "The ground trembles and the vents begin to whistle. Heat shimmers above the cracks as a sharp reek of fuel spreads.",
+          "The tunnel opens onto a thick band of bright mineral running deeper into the rock. The seam glitters under the lamps.",
+          "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded.",
+          "A storm-tracking beacon stands on a ridge, its lamp blinking. Its antenna turns slowly, and a faint tone repeats from the casing."
+        ]
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Collapsing shaft: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ]
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "failed",
+          "job": "Mission report line for the Collapsing shaft: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Collapsing shaft: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home.",
+        "otherLinesInThisSlot": [
+          "The crew backed out of the dusty tunnel before the ceiling shifted again and returned to the shuttle.",
+          "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle.",
+          "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle.",
+          "The crew eased back from the humming mound, left the nest untouched and returned to the shuttle.",
+          "The crew backed away from the growling animal, gave up its ground and returned to the shuttle.",
+          "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle.",
+          "The crew turned back from the hissing rain, covered up and returned to the shuttle.",
+          "The crew backed away from the hissing vents, left the cracks behind and returned to the shuttle.",
+          "The crew left the glittering seam untouched and walked back to the shuttle.",
+          "The crew left the pod as they found it and walked back to the shuttle.",
+          "The crew left the blinking beacon on its ridge and walked back to the shuttle."
+        ]
+      },
+      {
+        "lineId": "hazard:drill_failure.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "setup",
+          "job": "Mission report line for the Drill failure: what the crew find (present tense)"
+        },
+        "text": "The drill shudders, then grinds to a stop. A burning smell rises from the housing and the bit is jammed in the rock.",
+        "otherLinesInThisSlot": [
+          "Dust sifts from the tunnel ceiling and loose rock clatters down the walls. The passage ahead is half buried in fresh rubble.",
+          "The vertical shaft groans. Timber supports bow inward, and the ladder rungs shake as grit streams down the walls.",
+          "The ground ripples underfoot. Loose soil heaves in lines, and fresh mounds break the surface closer to the crew.",
+          "A papery mound clings to the rock ahead. A dark cloud hangs over it, and a steady drone fills the air.",
+          "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing.",
+          "The hand counters crackle and climb. A pale shimmer hangs over the ground, and the suit alarms begin to chirp.",
+          "Yellow clouds roll in low over the ground. Rain hisses where it lands, and pitted rock steams around the crew.",
+          "The ground trembles and the vents begin to whistle. Heat shimmers above the cracks as a sharp reek of fuel spreads.",
+          "The tunnel opens onto a thick band of bright mineral running deeper into the rock. The seam glitters under the lamps.",
+          "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded.",
+          "A storm-tracking beacon stands on a ridge, its lamp blinking. Its antenna turns slowly, and a faint tone repeats from the casing."
+        ]
+      },
+      {
+        "lineId": "hazard:drill_failure.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Drill failure: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ]
+      },
+      {
+        "lineId": "hazard:drill_failure.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "failed",
+          "job": "Mission report line for the Drill failure: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:cave_in.passed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 22,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "before the ceiling settled",
+            "severity": "minor",
+            "problem": "Implies a settling ceiling as a timing mechanism, which reads as a tactic or cause the GDD does not name.",
+            "fix": "Describe the crossing without a timing cause, keeping only the rubble and dust."
+          },
+          {
+            "rule": "2.9",
+            "quote": "left the dust cloud behind with the cargo secured",
+            "severity": "minor",
+            "problem": "Phrasing suggests leaving the site, which could imply the mission is ending even though another hazard may follow.",
+            "fix": "End on the cargo collected without implying departure."
+          }
+        ],
+        "reason": "Mostly grounded in the cave-in and does not send the crew home. Minor G1 narration issues: the 'ceiling settled' timing and the 'left ... behind' wording suggest an ending or tactic not in the GDD (2.9).."
+      },
+      {
+        "lineId": "hazard:cave_in.failed",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "the crew turned back to the shuttle",
+            "severity": "minor",
+            "problem": "Does not state that the cargo already collected is kept; the line only implies the crew returned, so the player cannot tell only this share was lost.",
+            "fix": "Say the crew returned with what they already had, as the collapsing shaft line does."
+          }
+        ],
+        "reason": "Plain injury and past tense fit a failed cave-in. Fit is weaker because it never states that earlier cargo is kept and only this share was lost (2.9)."
+      },
+      {
+        "lineId": "hazard:cave_in.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "before the ceiling shifted again",
+            "severity": "minor",
+            "problem": "'Again' implies an earlier shift and a cause for turning back that the GDD does not give; it also never says collected cargo is kept.",
+            "fix": "Drop 'again' and let the line end on keeping what they had collected."
+          }
+        ],
+        "reason": "Clear aborted outcome that matches the cave-in, but 'shifted again' adds an implied prior event (W8) and the line omits that collected cargo is kept (2.9)."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.setup",
+        "scores": {
+          "world": 19,
+          "voice": 24,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Timber supports bow inward, and the ladder rungs shake",
+            "severity": "minor",
+            "problem": "Timber supports and a ladder are objects the GDD doesn't name for this hazard.",
+            "fix": "Describe the shaft's walls, grit and groaning without naming supports or a ladder."
+          }
+        ],
+        "reason": "Evocative setup in present tense for the right hazard. W8 minor: timber supports and ladder rungs add objects the developer ruling forbids."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "scores": {
+          "world": 19,
+          "voice": 24,
+          "form": 14,
+          "fit": 14
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them",
+            "severity": "major",
+            "problem": "Says the crew went back up and brought the cargo out, implying the mission has ended, though another hazard may follow.",
+            "fix": "Describe getting past the shaft and collecting cargo without ending the trip."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "back up again before the walls closed in",
+            "severity": "minor",
+            "problem": "Adds a descent-and-return tactic and walls closing in, which the GDD does not name.",
+            "fix": "Keep to what the shaft itself does, like groaning and shifting."
+          }
+        ],
+        "reason": "The passed line sends the crew back up and out, which could contradict a following hazard (2.9, A.8). It also adds a descent/return tactic and closing walls (W8)."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.failed",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The supports snapped",
+            "severity": "minor",
+            "problem": "Supports are an object not named in the GDD for this hazard.",
+            "fix": "Say the shaft walls gave way instead."
+          }
+        ],
+        "reason": "Plain injury, past tense, and it states the shuttle left with what it already had, as 2.9 requires. Only a minor W8 issue with the supports."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.aborted",
+        "scores": {
+          "world": 23,
+          "voice": 25,
+          "form": 24,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "bowing supports",
+            "severity": "minor",
+            "problem": "Supports are an object the GDD does not name.",
+            "fix": "Refer to the bowing walls or groaning shaft."
+          }
+        ],
+        "reason": "Clear abort and a plain outcome that fits the slot. Minor W8 for the supports, and it doesn't say cargo is kept."
+      },
+      {
+        "lineId": "hazard:drill_failure.setup",
+        "scores": {
+          "world": 19,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "A burning smell rises from the housing and the bit is jammed in the rock",
+            "severity": "minor",
+            "problem": "Names a housing and a jammed bit, parts and a cause of failure that the GDD does not specify.",
+            "fix": "Describe only the drill shuddering, grinding and stopping."
+          }
+        ],
+        "reason": "Setup is present tense and matches drill failure, with sensory detail. W8 minor: the burning smell, housing and jammed bit add mechanism and cause the GDD doesn't name."
+      },
+      {
+        "lineId": "hazard:drill_failure.passed",
+        "scores": {
+          "world": 19,
+          "voice": 24,
+          "form": 23,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "freed the jammed bit, got the drill turning again",
+            "severity": "minor",
+            "problem": "Describes a repair tactic and mechanism not named in the GDD.",
+            "fix": "Say the drill ran again without detailing the fix."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "finished the cut",
+            "severity": "minor",
+            "problem": "'Cut' implies a completed operation in mechanical terms not established; mildly mechanics-flavored.",
+            "fix": "Say the crew finished the work or collected the share in plain terms."
+          }
+        ],
+        "reason": "Past tense, doesn't send crew home, and fits drill failure. Minor W8 for the repair tactic detail, and G1 for 'finished the cut'."
+      },
+      {
+        "lineId": "hazard:drill_failure.failed",
+        "scores": {
+          "world": 19,
+          "voice": 24,
+          "form": 23,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The drill tore loose from its mount. {crewmate} was struck by the flying housing",
+            "severity": "minor",
+            "problem": "Invents a mount and a flying housing as the cause of injury.",
+            "fix": "Say the drill failed and {crewmate} was hurt, without naming parts."
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the cut was abandoned",
+            "severity": "minor",
+            "problem": "Doesn't say the crew kept what they already collected; 'abandoned' reads as the whole work lost.",
+            "fix": "State the shuttle returned with what the crew already had."
+          }
+        ],
+        "reason": "Injury is plain and in past tense. W8 minor for the mount and housing mechanism, and 2.9 minor because the line never states earlier cargo is kept."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Are timber supports, ladders and a drill's housing or bit allowed as part of the Structural hazards' own appearance, or are they added objects?",
+        "whyItMatters": "Several Structural lines rely on those parts, and the W8 ruling draws the line at objects the GDD doesn't name."
+      },
+      {
+        "question": "Should a hazard 'failed' line state explicitly that earlier cargo is kept, or is that the interface's job?",
+        "whyItMatters": "Without it, the player can't tell only this hazard's share was lost (2.9)."
+      }
+    ]
+  }
+}

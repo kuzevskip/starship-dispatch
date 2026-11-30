@@ -1,0 +1,511 @@
+{
+  "game": "Starship Dispatch",
+  "contentType": "crewLines",
+  "schemaVersion": 1,
+  "gddVersion": "1.1",
+  "generatedAt": "2026-11-09T04:23:42+00:00",
+  "generator": "Starship Dispatch content pipeline",
+  "placeholders": {
+    "{crewmate}": "The game fills in the name of the crewmate the line is about."
+  },
+  "lines": [
+    {
+      "id": "reyes.action.push_deeper",
+      "speakerId": "reyes",
+      "kind": "action",
+      "action": "push_deeper",
+      "memoryType": null,
+      "tone": "warm",
+      "text": "We go deeper, Captain. I'll keep the shuttle steady.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.6",
+        "A.5"
+      ]
+    },
+    {
+      "id": "reyes.action.proceed",
+      "speakerId": "reyes",
+      "kind": "action",
+      "action": "proceed",
+      "memoryType": null,
+      "tone": "warm",
+      "text": "We carry on as planned. I've got the shuttle.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.9",
+        "A.2"
+      ]
+    },
+    {
+      "id": "reyes.action.abort",
+      "speakerId": "reyes",
+      "kind": "action",
+      "action": "abort",
+      "memoryType": null,
+      "tone": "warm",
+      "text": "Turn us back. Nothing here is worth the crew.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.5",
+        "2.6"
+      ]
+    },
+    {
+      "id": "reyes.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "speakerId": "reyes",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "tone": "haunted",
+      "text": "{crewmate} died after I pushed. I won't do it again.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "reyes.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "speakerId": "reyes",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+      "tone": "haunted",
+      "text": "I ignored the order and {crewmate} got hurt. Not this time.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "reyes.refusal",
+      "speakerId": "reyes",
+      "kind": "refusal",
+      "action": null,
+      "memoryType": null,
+      "tone": "anxious",
+      "text": "If {crewmate} is aboard, I'm not. I can't count on them.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.6",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "okafor.action.push_deeper",
+      "speakerId": "okafor",
+      "kind": "action",
+      "action": "push_deeper",
+      "memoryType": null,
+      "tone": "blunt",
+      "text": "Deeper. We need this.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.14 T4",
+        "A.5"
+      ]
+    },
+    {
+      "id": "okafor.action.proceed",
+      "speakerId": "okafor",
+      "kind": "action",
+      "action": "proceed",
+      "memoryType": null,
+      "tone": "blunt",
+      "text": "Proceed. Keep moving.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.5",
+        "A.2"
+      ]
+    },
+    {
+      "id": "okafor.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "speakerId": "okafor",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "tone": "haunted",
+      "text": "Not again. Not like {crewmate}.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.14 T4",
+        "1.1",
+        "2.14 C3"
+      ]
+    },
+    {
+      "id": "okafor.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "speakerId": "okafor",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+      "tone": "haunted",
+      "text": "I ignored orders and {crewmate} got hurt. Not twice.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "okafor.refusal",
+      "speakerId": "okafor",
+      "kind": "refusal",
+      "action": null,
+      "memoryType": null,
+      "tone": "blunt",
+      "text": "Not flying with {crewmate}. Choose someone else.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.6",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "okafor.backstory",
+      "speakerId": "okafor",
+      "kind": "backstory",
+      "action": "abort",
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "tone": "haunted",
+      "text": "Not again. Not like Tomas.",
+      "provenance": "gdd-fixed",
+      "loreVerified": true,
+      "sources": [
+        "2.2",
+        "2.6",
+        "2.14 T4"
+      ]
+    },
+    {
+      "id": "lin.action.proceed",
+      "speakerId": "lin",
+      "kind": "action",
+      "action": "proceed",
+      "memoryType": null,
+      "tone": "anxious",
+      "text": "Okay, we continue. Slowly. Watch your footing.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.5",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "lin.action.abort",
+      "speakerId": "lin",
+      "kind": "action",
+      "action": "abort",
+      "memoryType": null,
+      "tone": "warm",
+      "text": "Let's go home. Nobody needs to be hurt for this.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.6",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "lin.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "speakerId": "lin",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "tone": "haunted",
+      "text": "{crewmate} didn't make it back. Turn us around.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "lin.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "speakerId": "lin",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+      "tone": "haunted",
+      "text": "I ignored the order and {crewmate} got hurt. Never again.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "lin.refusal",
+      "speakerId": "lin",
+      "kind": "refusal",
+      "action": null,
+      "memoryType": null,
+      "tone": "warm",
+      "text": "Captain, please split us up. {crewmate} and I can't fly together.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.6",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "vasquez.action.push_deeper",
+      "speakerId": "vasquez",
+      "kind": "action",
+      "action": "push_deeper",
+      "memoryType": null,
+      "tone": "wry",
+      "text": "The haul is bigger deeper. The extra time is a fair trade.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.2",
+        "A.5"
+      ]
+    },
+    {
+      "id": "vasquez.action.proceed",
+      "speakerId": "vasquez",
+      "kind": "action",
+      "action": "proceed",
+      "memoryType": null,
+      "tone": "wry",
+      "text": "Steady as she goes. The prize isn't worth the gamble.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.5",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "vasquez.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "speakerId": "vasquez",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "tone": "haunted",
+      "text": "I voted to push and {crewmate} died. No haul is worth that.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "vasquez.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "speakerId": "vasquez",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+      "tone": "haunted",
+      "text": "I broke the order and {crewmate} got hurt. We follow it now.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "vasquez.refusal",
+      "speakerId": "vasquez",
+      "kind": "refusal",
+      "action": null,
+      "memoryType": null,
+      "tone": "wry",
+      "text": "Fly with {crewmate}? I don't trust them with the shuttle, Captain.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.6",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "kade.action.push_deeper",
+      "speakerId": "kade",
+      "kind": "action",
+      "action": "push_deeper",
+      "memoryType": null,
+      "tone": "blunt",
+      "text": "Go deeper! Bigger haul, let's move!",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.5",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "kade.action.proceed",
+      "speakerId": "kade",
+      "kind": "action",
+      "action": "proceed",
+      "memoryType": null,
+      "tone": "blunt",
+      "text": "Proceed. Keep flying, nothing fancy.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.5",
+        "A.2"
+      ]
+    },
+    {
+      "id": "kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "speakerId": "kade",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "tone": "haunted",
+      "text": "{crewmate} died after I pushed. I'm not doing that again.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "kade.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "speakerId": "kade",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+      "tone": "haunted",
+      "text": "I ignored the order, {crewmate} got hurt. I'm following it now.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "kade.refusal",
+      "speakerId": "kade",
+      "kind": "refusal",
+      "action": null,
+      "memoryType": null,
+      "tone": "blunt",
+      "text": "I'm not flying with {crewmate}. Find someone else.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.6",
+        "2.14 T3"
+      ]
+    },
+    {
+      "id": "mira.action.push_deeper",
+      "speakerId": "mira",
+      "kind": "action",
+      "action": "push_deeper",
+      "memoryType": null,
+      "tone": "warm",
+      "text": "We can go deeper, Captain. I'll watch over everyone.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.5",
+        "2.6"
+      ]
+    },
+    {
+      "id": "mira.action.proceed",
+      "speakerId": "mira",
+      "kind": "action",
+      "action": "proceed",
+      "memoryType": null,
+      "tone": "warm",
+      "text": "Let's carry on as planned. I'll check on everyone.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.2",
+        "2.6"
+      ]
+    },
+    {
+      "id": "mira.action.abort",
+      "speakerId": "mira",
+      "kind": "action",
+      "action": "abort",
+      "memoryType": null,
+      "tone": "warm",
+      "text": "Let's head back. Everyone matters more than the haul.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.5",
+        "2.14 T1"
+      ]
+    },
+    {
+      "id": "mira.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "speakerId": "mira",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "tone": "haunted",
+      "text": "I pushed, and {crewmate} died. I can't do that again.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "mira.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "speakerId": "mira",
+      "kind": "memory",
+      "action": null,
+      "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+      "tone": "haunted",
+      "text": "I went against the order and {crewmate} got hurt. Not again.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "A.7",
+        "3.2"
+      ]
+    },
+    {
+      "id": "mira.refusal",
+      "speakerId": "mira",
+      "kind": "refusal",
+      "action": null,
+      "memoryType": null,
+      "tone": "warm",
+      "text": "Captain, I can't fly with {crewmate}. Please, pair us differently.",
+      "provenance": "ai-generated",
+      "loreVerified": true,
+      "sources": [
+        "2.6",
+        "2.14 T3"
+      ]
+    }
+  ]
+}

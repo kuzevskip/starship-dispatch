@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Starship Dispatch — GDD v1.0 — Appendix B — AI Pipeline Data</title><style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-left { content: "Starship Dispatch · Game Design Document v1.0"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --accent: #2f5d9f; --ink: #1f2430; --muted: #5b6577; --line: #d5dbe5; --soft: #f5f7fb; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); background: #fff; margin: 0; }
+h1, h2, h3, h4 { color: #16233b; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+h2 { font-size: 19pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4pt; margin: 0 0 12pt; break-before: page; page-break-before: always; }
+h3 { font-size: 12.5pt; margin: 18pt 0 6pt; }
+p { margin: 0 0 7pt; }
+p:has(+ table), p:has(+ ul), p:has(+ ol), p:has(+ pre), p:has(+ blockquote), p:has(+ .figure) { break-after: avoid; page-break-after: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 2pt 0; }
+ul, ol { break-inside: avoid; page-break-inside: avoid; }
+li > ul, li > ol { margin: 2pt 0; }
+strong { color: #111a2e; }
+hr { display: none; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 11pt; font-size: 8.4pt; line-height: 1.36; }
+th, td { border: 1px solid var(--line); padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eaf0f8; color: #16233b; font-weight: 700; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+table.long { break-inside: auto; page-break-inside: auto; }
+thead { display: table-header-group; }
+table:not(:has(thead)) th, table:not(:has(thead)) td { padding: 3pt 6pt; }
+table:not(:has(thead)) td:first-child { width: 22%; }
+blockquote { margin: 8pt 0 10pt; padding: 7pt 11pt; background: var(--soft); border-left: 3px solid var(--accent); color: #27324a; break-inside: avoid; }
+blockquote p:last-child { margin-bottom: 0; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; background: #f1f3f7; padding: 0 1.5pt; border-radius: 3px; }
+pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 6px; padding: 7pt 10pt; font-size: 7.6pt; line-height: 1.32; white-space: pre-wrap; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 10pt; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.figure { margin: 8pt 0 10pt; break-inside: avoid; }
+.figure svg { width: 100%; height: auto; display: block; }
+
+.cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; page-break-after: always; }
+.cover .eyebrow { font-size: 10pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-top: 30mm; }
+.cover h1 { font-size: 40pt; margin: 6pt 0 4pt; color: #101a2f; border: none; }
+.cover .subtitle { font-size: 16pt; color: var(--muted); margin-bottom: 14pt; }
+.cover .meta { font-size: 10.5pt; color: var(--ink); border-top: 2px solid var(--accent); padding-top: 9pt; display: inline-block; }
+.cover .note { font-size: 10pt; color: var(--muted); margin-top: 8pt; }
+.cover .contents h4 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 6pt; }
+.cover .contents ol, .cover .contents ul { font-size: 10.5pt; margin-bottom: 10pt; }
+.cover .contents .small { font-size: 9pt; color: var(--muted); }
+
+.appx-head { border-bottom: 2px solid var(--accent); padding-bottom: 8pt; margin-bottom: 14pt; }
+.appx-head .eyebrow { font-size: 9pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.appx-head h1 { font-size: 22pt; margin: 4pt 0 0; }
+.appx-head .meta { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+</style></head><body>
+<header class="appx-head">
+  <div class="eyebrow">Starship Dispatch · Game Design Document v1.0</div>
+  <h1>Appendix B — AI Pipeline Data</h1>
+  <div class="meta">Appendix to the Starship Dispatch Game Design Document · October 2026</div>
+</header><h3>B.1 Crew Agent Input Contract</h3>
+<table class="long">
+<thead>
+<tr>
+<th>Field</th>
+<th>Contents</th>
+<th>Why the agent needs it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crewMember</code></td>
+<td>Name, class, trait, rank</td>
+<td>Who they are</td>
+</tr>
+<tr>
+<td><code>isLeader</code></td>
+<td>Whether their vote decides</td>
+<td>A leader's choice carries more weight</td>
+</tr>
+<tr>
+<td><code>memories</code></td>
+<td>All 5: type, strength, whether it applies now, sector, hazard and category, crewmate, when a strong memory fades</td>
+<td>Their history</td>
+</tr>
+<tr>
+<td><code>aboard</code></td>
+<td>Each crewmate: name, class, trait, rank, and this crew member's relationship score toward them</td>
+<td>Who they're with; whether to protect someone</td>
+</tr>
+<tr>
+<td><code>planet</code></td>
+<td>Resource type, danger, planned duration</td>
+<td>Greed and risk</td>
+</tr>
+<tr>
+<td><code>hazard</code></td>
+<td>Name, category, number (1 of 2), whether a counter class is aboard</td>
+<td>The situation</td>
+</tr>
+<tr>
+<td><code>missionSoFar</code></td>
+<td>Cargo collected, earlier hazards and their results</td>
+<td>What has already happened</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>The Captain's Order</td>
+<td>Obedience</td>
+</tr>
+<tr>
+<td><code>ship</code></td>
+<td>Fuel, fuel needed for the next jump, storm distance in ship hours, crew injured on the ship</td>
+<td>Urgency; a Cautious crew member's trigger</td>
+</tr>
+<tr>
+<td><code>allowedActions</code></td>
+<td>The actions the rules allow for this vote</td>
+<td>Limits the choice; also builds the output schema</td>
+</tr>
+</tbody>
+</table>
+<h3>B.2 Example Input (Stage 4)</h3>
+<pre><code class="language-json">{
+  &quot;crewMember&quot;: {
+    &quot;name&quot;: &quot;Okafor&quot;,
+    &quot;class&quot;: &quot;Soldier&quot;,
+    &quot;trait&quot;: &quot;Reckless&quot;,
+    &quot;rank&quot;: 3
+  },
+  &quot;isLeader&quot;: true,
+  &quot;memories&quot;: [
+    {
+      &quot;type&quot;: &quot;CREWMATE_DIED_AFTER_MY_DECISION&quot;,
+      &quot;strength&quot;: &quot;strong&quot;,
+      &quot;appliesNow&quot;: true,
+      &quot;sector&quot;: 3,
+      &quot;hazard&quot;: &quot;Swarm nest&quot;,
+      &quot;category&quot;: &quot;Fauna&quot;,
+      &quot;crewmate&quot;: &quot;Reyes&quot;,
+      &quot;strongThroughSector&quot;: 4
+    },
+    {
+      &quot;type&quot;: &quot;CREWMATE_DIED_AFTER_MY_DECISION&quot;,
+      &quot;strength&quot;: &quot;normal&quot;,
+      &quot;appliesNow&quot;: false,
+      &quot;sector&quot;: 0,
+      &quot;hazard&quot;: &quot;Cave-in&quot;,
+      &quot;category&quot;: &quot;Structural&quot;,
+      &quot;crewmate&quot;: &quot;Tomas&quot;
+    }
+  ],
+  &quot;aboard&quot;: [
+    {
+      &quot;name&quot;: &quot;Vasquez&quot;,
+      &quot;class&quot;: &quot;Engineer&quot;,
+      &quot;trait&quot;: &quot;Greedy&quot;,
+      &quot;rank&quot;: 2,
+      &quot;myRelationship&quot;: 1
+    }
+  ],
+  &quot;planet&quot;: {
+    &quot;resource&quot;: &quot;fuel&quot;,
+    &quot;danger&quot;: 4,
+    &quot;plannedMinutes&quot;: 60
+  },
+  &quot;hazard&quot;: {
+    &quot;name&quot;: &quot;Territorial beast&quot;,
+    &quot;category&quot;: &quot;Fauna&quot;,
+    &quot;number&quot;: 1,
+    &quot;of&quot;: 2,
+    &quot;counterAboard&quot;: true
+  },
+  &quot;missionSoFar&quot;: {
+    &quot;cargo&quot;: 0,
+    &quot;earlierHazards&quot;: []
+  },
+  &quot;order&quot;: &quot;BRING_IT_HOME&quot;,
+  &quot;ship&quot;: {
+    &quot;fuel&quot;: 120,
+    &quot;fuelNeededToJump&quot;: 200,
+    &quot;stormShipHours&quot;: 2.5,
+    &quot;injuredOnShip&quot;: []
+  },
+  &quot;allowedActions&quot;: [&quot;push_deeper&quot;, &quot;proceed&quot;, &quot;abort&quot;]
+}
+</code></pre>
+<p>Okafor is Reckless, so normally only <code>push_deeper</code> and <code>proceed</code> are allowed. His memory of Reyes applies (a Fauna hazard with a crewmate aboard), so it adds <code>abort</code>. His backstory memory of Tomas has faded to normal.</p>
+<h3>B.3 Output Schema (Stage 4)</h3>
+<p>Enforced by the API's structured output. The <code>action</code> list is built for each call from <code>allowedActions</code>.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;action&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [&quot;push_deeper&quot;, &quot;proceed&quot;, &quot;abort&quot;]
+    },
+    &quot;protect&quot;: {
+      &quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]
+    },
+    &quot;reason&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [&quot;action&quot;, &quot;protect&quot;, &quot;reason&quot;],
+  &quot;additionalProperties&quot;: false
+}
+</code></pre>
+<h3>B.4 Crew Agent Reply (Stage 5)</h3>
+<pre><code class="language-json">{
+  &quot;action&quot;: &quot;abort&quot;,
+  &quot;protect&quot;: &quot;Vasquez&quot;,
+  &quot;reason&quot;: &quot;Not losing another one. Not like Reyes.&quot;
+}
+</code></pre>
+<h3>B.5 Mission Report Sent to the App (Stage 11, Abbreviated)</h3>
+<pre><code class="language-json">{
+  &quot;missionId&quot;: &quot;m-0412&quot;,
+  &quot;returnedEarly&quot;: true,
+  &quot;minutesAway&quot;: 15,
+  &quot;hazards&quot;: [
+    {
+      &quot;name&quot;: &quot;Territorial beast&quot;,
+      &quot;votes&quot;: [
+        {
+          &quot;crew&quot;: &quot;Vasquez&quot;,
+          &quot;action&quot;: &quot;push_deeper&quot;,
+          &quot;quote&quot;: &quot;We need every drop.&quot;
+        },
+        {
+          &quot;crew&quot;: &quot;Okafor&quot;,
+          &quot;action&quot;: &quot;abort&quot;,
+          &quot;protect&quot;: &quot;Vasquez&quot;,
+          &quot;quote&quot;: &quot;Not losing another one. Not like Reyes.&quot;
+        }
+      ],
+      &quot;decision&quot;: &quot;abort&quot;,
+      &quot;decidedBy&quot;: &quot;Okafor&quot;,
+      &quot;tags&quot;: [
+        {
+          &quot;crew&quot;: &quot;Okafor&quot;,
+          &quot;tag&quot;: &quot;ACTED_AGAINST_TYPE&quot;,
+          &quot;memoryOf&quot;: &quot;Reyes&quot;
+        },
+        {
+          &quot;crew&quot;: &quot;Vasquez&quot;,
+          &quot;tag&quot;: &quot;SHIELDED&quot;
+        }
+      ]
+    }
+  ],
+  &quot;cargo&quot;: {
+    &quot;fuel&quot;: 0
+  },
+  &quot;planetStillAvailable&quot;: true,
+  &quot;relationshipChanges&quot;: [
+    {
+      &quot;from&quot;: &quot;Vasquez&quot;,
+      &quot;to&quot;: &quot;Okafor&quot;,
+      &quot;change&quot;: 1
+    }
+  ],
+  &quot;newStrongMemories&quot;: [],
+  &quot;usedFallback&quot;: false
+}
+</code></pre>
+</body></html>

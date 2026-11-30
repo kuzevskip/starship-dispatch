@@ -1,0 +1,1431 @@
+{
+  "status": "complete",
+  "run": "20261129-220739",
+  "model": "claude-sonnet-5-5",
+  "seconds": 83.98945713043213,
+  "cost": "$0.35",
+  "gddVersion": "1.5",
+  "lines": [
+    {
+      "lineId": "hazard:rich_deep_vein.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "score": 90,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "went wrong",
+              "severity": "minor",
+              "problem": "The line is generic and gives the player nothing to picture about the vein, which the slot invites.",
+              "fix": "Add allowed sensory detail about the rich vein itself without naming a cause.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "4.9",
+              "quote": "The deep vein went wrong.",
+              "severity": "minor",
+              "problem": "Frame is identical to the cargo pod and beacon lines, so the three Opportunity lines are barely distinct.",
+              "fix": "Vary the wording with hazard-specific detail while naming no cause.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Follows the W8 Opportunity failure pattern with no invented cause, and the hurt is stated plainly. It is bare and shares its frame with the pod and beacon lines, which costs fit (G1, 4.9)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:derelict_cargo_pod.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The cargo pod went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "score": 90,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "4.9",
+              "quote": "The cargo pod went wrong.",
+              "severity": "minor",
+              "problem": "Same frame as the deep vein and beacon lines and nothing specific to the pod.",
+              "fix": "Add allowed sensory detail about the pod and vary the frame, still naming no cause.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Correct W8 pattern with no invented mechanism. The line is stripped and near-identical to its sibling Opportunity lines, so fit is reduced (4.9)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:storm_tracking_beacon.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The beacon went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+          "score": 90,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "4.9",
+              "quote": "The beacon went wrong.",
+              "severity": "minor",
+              "problem": "Same frame as the other Opportunity failures and nothing specific to the beacon.",
+              "fix": "Add allowed sensory detail about the beacon and vary the frame, still naming no cause.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "True to W8 with no cause assigned. It is generic and repeats its siblings' frame, which weakens fit (4.9)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E1.intro",
+      "kind": "event_intro",
+      "origin": "sector-events.json",
+      "status": "escalated",
+      "editSize": 0.41,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A distress beacon pulses on the long-range board. Stranded miners wait beside their wrecked rig. The ship can answer the call, salvage the rig, or hold its course.",
+          "score": 64,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 22,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "Stranded miners wait beside their wrecked rig.",
+              "severity": "minor",
+              "problem": "It invents a scene of the miners waiting beside the rig, which the GDD doesn't state.",
+              "fix": "State only that the beacon signals from stranded miners and a wrecked rig.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G2",
+              "quote": "The ship can answer the call, salvage the rig, or hold its course.",
+              "severity": "minor",
+              "problem": "It restates the choices, which the interface already shows, and 'long-range board' is an unnamed object.",
+              "fix": "Drop the choice summary and the board.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The intro is in the right tense and tone but adds a scene detail and a 'long-range board' the GDD doesn't name (W8). It also duplicates the choice list."
+        },
+        {
+          "pass": 1,
+          "text": "A distress beacon sounds in Sector 2. It signals from stranded miners and a wrecked rig. Wayfarer can rescue them, salvage the rig, or ignore the call.",
+          "score": 63,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 23,
+            "form": 21,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "problem": "No numbers: the line can't state amounts or counts the game doesn't supply (event results: the game shows the effects).",
+              "quote": "2",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 G2",
+              "quote": "A distress beacon sounds in Sector 2.",
+              "severity": "minor",
+              "problem": "The event can be drawn in Sectors 2, 3 or 4, so fixing it to Sector 2 may be false.",
+              "fix": "Remove the sector number.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W1",
+              "quote": "stranded miners and a wrecked rig",
+              "severity": "minor",
+              "problem": "The beacon is stated to signal from the rig, which is fine, but 'Kade' is not hinted and the miners' number or status is not stated; this is OK. However 'It signals from' makes the beacon a source claim beyond the GDD.",
+              "fix": "Say the beacon reports stranded miners, without saying where it signals from.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "Wayfarer can rescue them, salvage the rig, or ignore the call.",
+              "severity": "minor",
+              "problem": "Restating the choices duplicates the buttons shown below and adds little to the scene.",
+              "fix": "Replace with sensory detail about the beacon or the wreck.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Mostly consistent with GDD facts and neutral in tone, but fixing the location to Sector 2 (G2/W8) risks being false in other sectors. The last sentence repeats the choice labels, so the intro adds little. Cut the sector number and use that space for beacon detail.",
+          "changed": "Removed the invented 'wait beside' scene and the unnamed 'long-range board', and named Wayfarer without 'the' (W8, W6, G2)."
+        },
+        {
+          "pass": 2,
+          "text": "A distress beacon pulses on the long-range board, reporting stranded miners. The signal is thin and steady, and every minute spent answering it is a minute the storm gains.",
+          "score": 67,
+          "passed": false,
+          "scores": {
+            "world": 23,
+            "voice": 22,
+            "form": 20,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 G6",
+              "quote": "every minute spent answering it is a minute the storm gains",
+              "severity": "minor",
+              "problem": "Describes storm timing as the storm gaining, not the storm's arrival moving sooner, and implies a per-minute cost the GDD does not state (choice A costs 2h, C nothing).",
+              "fix": "Say that answering the signal moves the storm's arrival sooner.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The beacon and stranded miners are GDD-supported and the present tense fits. The closing clause on storm timing breaks G6's framing and overstates the cost; reword it as the storm's arrival moving sooner.\n",
+          "changed": "Removed the sector number and the choice recap, kept the beacon's pulse as sensory detail and used the storm's cost to set up the choices (G2, G1, W8)."
+        },
+        {
+          "pass": 3,
+          "text": "A distress beacon pulses on the long-range board, reporting stranded miners. The signal is thin and steady. Answering it will move the storm's arrival sooner.",
+          "score": 66,
+          "passed": false,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 19,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 G6",
+              "quote": "Answering it will move the storm's arrival sooner.",
+              "severity": "minor",
+              "problem": "The intro is stating effects that the game already shows beside the choices, and it reads as an interface note rather than a report of the situation.",
+              "fix": "Drop the effect sentence and use the space for sensory detail about the beacon or the stranded miners.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "The signal is thin and steady.",
+              "severity": "minor",
+              "problem": "Little scene detail; the line barely sets up the event, and it does not name the miners' state beyond 'stranded'.",
+              "fix": "Add one allowed sensory detail about the beacon's signal without inventing causes or people.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "World is clean: no cause for the stranding and no invented people. The final sentence restates mechanics the game shows beside the choices (G6 spirit, G1), which weakens fit. Replace it with beacon detail.",
+          "changed": "Replaced the clause about the storm gaining each minute with a statement that answering moves the storm's arrival sooner (G6); Wayfarer was not named, so W6 is satisfied."
+        }
+      ],
+      "escalation": {
+        "lineId": "event:E1.intro",
+        "problem": "After 3 refinement passes, the best version scores 67/100 (pass mark 85) and still breaks 2.14 W6.",
+        "bestText": "A distress beacon pulses on the long-range board, reporting stranded miners. The signal is thin and steady, and every minute spent answering it is a minute the storm gains.",
+        "bestScore": 67,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W6",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+            "quote": "",
+            "severity": "major",
+            "by": "code"
+          },
+          {
+            "rule": "2.14 G6",
+            "quote": "every minute spent answering it is a minute the storm gains",
+            "severity": "minor",
+            "problem": "Describes storm timing as the storm gaining, not the storm's arrival moving sooner, and implies a per-minute cost the GDD does not state (choice A costs 2h, C nothing).",
+            "fix": "Say that answering the signal moves the storm's arrival sooner.",
+            "by": "evaluator"
+          }
+        ],
+        "lastReason": "The beacon and stranded miners are GDD-supported and the present tense fits. The closing clause on storm timing breaks G6's framing and overstates the cost; reword it as the storm's arrival moving sooner.\n",
+        "tried": [
+          "A distress beacon pulses on the long-range board. Stranded miners wait beside their wrecked rig. The ship can answer the call, salvage the rig, or hold its course.",
+          "A distress beacon sounds in Sector 2. It signals from stranded miners and a wrecked rig. Wayfarer can rescue them, salvage the rig, or ignore the call.",
+          "A distress beacon pulses on the long-range board, reporting stranded miners. The signal is thin and steady, and every minute spent answering it is a minute the storm gains.",
+          "A distress beacon pulses on the long-range board, reporting stranded miners. The signal is thin and steady. Answering it will move the storm's arrival sooner."
+        ]
+      }
+    },
+    {
+      "lineId": "event:E1.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "escalated",
+      "editSize": 0.2,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The miners were taken aboard. Kade joined the crew, and the storm's arrival moved sooner.",
+          "score": 64,
+          "passed": false,
+          "scores": {
+            "world": 18,
+            "voice": 22,
+            "form": 23,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W1",
+              "quote": "The miners were taken aboard.",
+              "severity": "major",
+              "problem": "It says the miners came aboard, but only Kade joins and the other miners must not be mentioned after rescue; the fate of others stays unstated (C5).",
+              "fix": "Say only that Kade joined the crew.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Taking the miners aboard contradicts W1 and C5, which say not to mention the other miners after rescue and to leave the fate of the unrescued unstated. The storm timing wording follows G6."
+        },
+        {
+          "pass": 1,
+          "text": "Kade joined the crew, and the storm's arrival moved sooner.",
+          "score": 65,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 22,
+            "form": 24,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 G6",
+              "quote": "the storm's arrival moved sooner",
+              "severity": "minor",
+              "problem": "This is acceptable timing wording, but the line is bare and says nothing about the rescue itself.",
+              "fix": "Add a short allowed detail about the miners being brought aboard without a cause or backstory.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Correct on the facts and phrases storm timing as G6 requires, with no numbers. It is stripped to the bare outcome, so it gives the player little to picture; add a sensory touch about the rescue that invents nothing.",
+          "changed": "Removed the line saying the miners were taken aboard so only Kade is mentioned (W1, C5)."
+        },
+        {
+          "pass": 2,
+          "text": "The miners climbed aboard, worn and quiet. Kade joined the crew, and the storm's arrival moved sooner.",
+          "score": 67,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W1",
+              "quote": "The miners climbed aboard, worn and quiet.",
+              "severity": "major",
+              "problem": "Brings the other miners aboard, but only Kade joins; after rescue the other miners must not be mentioned and no passengers exist.",
+              "fix": "Drop the miners boarding and say only that Kade joined the crew.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "worn and quiet",
+              "severity": "minor",
+              "problem": "Invents a demeanor for the miners, which are people with no established state.",
+              "fix": "Remove the description of the miners.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "W1 is broken: the line has the other miners climb aboard, but only Kade joins and no passenger system exists. Remove the miners and state that Kade joined and the storm's arrival moved sooner (W1, W8).\n",
+          "changed": "Added a short sensory detail of the miners coming aboard, with no cause or backstory, and kept G6 timing wording (G6, 4.9)."
+        },
+        {
+          "pass": 3,
+          "text": "Kade joined the crew, and the storm's arrival moved sooner.",
+          "score": 71,
+          "passed": false,
+          "scores": {
+            "world": 24,
+            "voice": 23,
+            "form": 25,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "4.9",
+              "quote": "Kade joined the crew",
+              "severity": "minor",
+              "problem": "The result says nothing about the rescue itself, so it reads as a bare effect restatement.",
+              "fix": "Mention the miners being brought aboard, without inventing details or the fate of the others.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Accurate and number-free, with storm timing correctly phrased as the arrival moving sooner (G6). It is a flat restatement of the effects; a little rescue detail would help fit. Don't mention the other miners' fate (W1, C5).",
+          "changed": "Removed the miners boarding and their demeanor so only Kade's joining is stated (W1, W8); no ship name is used (W6)."
+        }
+      ],
+      "escalation": {
+        "lineId": "event:E1.A.result",
+        "problem": "After 3 refinement passes, the best version scores 71/100 (pass mark 85) and still breaks 2.14 W6.",
+        "bestText": "Kade joined the crew, and the storm's arrival moved sooner.",
+        "bestScore": 71,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W6",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+            "quote": "",
+            "severity": "major",
+            "by": "code"
+          },
+          {
+            "rule": "4.9",
+            "quote": "Kade joined the crew",
+            "severity": "minor",
+            "problem": "The result says nothing about the rescue itself, so it reads as a bare effect restatement.",
+            "fix": "Mention the miners being brought aboard, without inventing details or the fate of the others.",
+            "by": "evaluator"
+          }
+        ],
+        "lastReason": "Accurate and number-free, with storm timing correctly phrased as the arrival moving sooner (G6). It is a flat restatement of the effects; a little rescue detail would help fit. Don't mention the other miners' fate (W1, C5).",
+        "tried": [
+          "The miners were taken aboard. Kade joined the crew, and the storm's arrival moved sooner.",
+          "Kade joined the crew, and the storm's arrival moved sooner.",
+          "The miners climbed aboard, worn and quiet. Kade joined the crew, and the storm's arrival moved sooner.",
+          "Kade joined the crew, and the storm's arrival moved sooner."
+        ]
+      }
+    },
+    {
+      "lineId": "event:E1.C.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "escalated",
+      "editSize": 0.53,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew ignored the beacon and moved on. The ship held its course.",
+          "score": 68,
+          "passed": false,
+          "scores": {
+            "world": 21,
+            "voice": 22,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 C5",
+              "quote": "moved on",
+              "severity": "minor",
+              "problem": "It implies the crew left the miners, which is acceptable, but the fate of the miners must stay unstated and the line is thin.",
+              "fix": "State that the beacon was left behind without implying anything about the miners.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits the Ignore choice and has no numbers, and it doesn't state the miners' fate. It is plain and slightly redundant ('ignored' then 'held its course')."
+        },
+        {
+          "pass": 1,
+          "text": "The crew left the beacon unanswered. The storm's arrival stayed where it was.",
+          "score": 68,
+          "passed": false,
+          "scores": {
+            "world": 23,
+            "voice": 22,
+            "form": 23,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "The crew left the beacon unanswered.",
+              "severity": "minor",
+              "problem": "The first sentence fits, but 'The storm's arrival stayed where it was' states a non-event in mechanical terms.",
+              "fix": "Describe the beacon fading or going quiet, or drop the second sentence.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Accurate for an Ignore choice and no invented facts. The second sentence reads like interface text (G1) and adds little. Using a bit of beacon sensory detail would strengthen it.",
+          "changed": "Replaced 'moved on' and the ship-course wording with a neutral statement that implies nothing about the miners (C5, G6)."
+        },
+        {
+          "pass": 2,
+          "text": "The beacon's pulse faded behind the ship, and the crew held their course. Nothing changed.",
+          "score": 74,
+          "passed": false,
+          "scores": {
+            "world": 24,
+            "voice": 23,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line states plainly that the crew ignored the beacon and nothing changed, in past tense with no numbers. It leaves the miners' fate unstated, as C5 requires.\n",
+          "changed": "Replaced the interface-like second sentence with the beacon fading, and said plainly that nothing changed (G1, 4.9)."
+        },
+        {
+          "pass": 3,
+          "text": "The beacon's pulse faded behind the ship, and the crew held their course. Nothing changed.",
+          "score": 66,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 25,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "behind the ship",
+              "severity": "minor",
+              "problem": "Places the beacon's position relative to the ship, which the GDD does not establish, and it implies the pulse fading with distance.",
+              "fix": "Say the beacon went unanswered without spatial detail.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "and the crew held their course",
+              "severity": "minor",
+              "problem": "Invents a course and a crew tactic; the GDD has no course-holding mechanic.",
+              "fix": "Say the crew moved on.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line invents a minor spatial detail and a course-holding action (W8). 'Nothing changed' is accurate to the effects. Also avoid implying the fate of the miners (C5, E1).",
+          "changed": "Kept the line as is, since the only violation (W6) quotes no words and the ship is not named; no change needed."
+        }
+      ],
+      "escalation": {
+        "lineId": "event:E1.C.result",
+        "problem": "After 3 refinement passes, the best version scores 74/100 (pass mark 85) and still breaks 2.14 W6.",
+        "bestText": "The beacon's pulse faded behind the ship, and the crew held their course. Nothing changed.",
+        "bestScore": 74,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W6",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+            "quote": "",
+            "severity": "major",
+            "by": "code"
+          }
+        ],
+        "lastReason": "The line states plainly that the crew ignored the beacon and nothing changed, in past tense with no numbers. It leaves the miners' fate unstated, as C5 requires.\n",
+        "tried": [
+          "The crew ignored the beacon and moved on. The ship held its course.",
+          "The crew left the beacon unanswered. The storm's arrival stayed where it was.",
+          "The beacon's pulse faded behind the ship, and the crew held their course. Nothing changed.",
+          "The beacon's pulse faded behind the ship, and the crew held their course. Nothing changed."
+        ]
+      }
+    },
+    {
+      "lineId": "event:E2.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "escalated",
+      "editSize": 0.17,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew searched the wreck. Mira joined the crew, and the storm's arrival moved sooner.",
+          "score": 72,
+          "passed": false,
+          "scores": {
+            "world": 23,
+            "voice": 23,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "4.9",
+              "quote": "The crew searched the wreck.",
+              "severity": "minor",
+              "problem": "It is flat and gives the player nothing to picture about the wreck.",
+              "fix": "Add allowed detail about the medical frigate's wreck without assigning a cause.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Accurate to E2A, with no cause assigned and the storm timing in G6 form. It is somewhat bare, so fit loses a few points."
+        },
+        {
+          "pass": 1,
+          "text": "The crew searched the wrecked medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+          "score": 70,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 23,
+            "form": 24,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 C5",
+              "quote": "The crew searched the wrecked medical frigate.",
+              "severity": "minor",
+              "problem": "This is fine and assigns no cause, but the line gives no detail on what the search found beyond Mira joining.",
+              "fix": "Add allowed sensory detail about the wreck, such as dark corridors, with no cause.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Facts are right: Mira joins, the wreck has no cause assigned, and the storm timing follows G6. The line is a plain summary; one sensory detail of the wreck would improve fit.",
+          "changed": "Added the GDD-named medical frigate wreck, with no cause assigned, to give the line some specificity (4.9, C4)."
+        },
+        {
+          "pass": 2,
+          "text": "The crew searched the dark, silent wreck of the medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+          "score": 73,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 23,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "dark, silent wreck",
+              "severity": "minor",
+              "problem": "Sensory detail (dark, silent) is plausible for a wreck but is not established; mild embellishment.",
+              "fix": "Use only established detail, such as the wrecked medical frigate.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line does the slot's job: the search happened, Mira joined, and the storm's arrival moved sooner. 'Dark, silent' is a small unsupported embellishment under W8; otherwise it is clean and assigns no cause to the wreck.\n",
+          "changed": "Added sensory detail of the wreck (dark, silent) with no cause assigned (C5, fit)."
+        },
+        {
+          "pass": 3,
+          "text": "The crew searched the wrecked medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+          "score": 67,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 25,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 C4",
+              "quote": "wrecked medical frigate",
+              "severity": "minor",
+              "problem": "It is allowed that the frigate was wrecked, but the line leaves the wreck's cause out, which is fine; the minor issue is that 'searched' is only just supported as a mechanism.",
+              "fix": "Keep the wreck unexplained and keep it to the choice's label.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Largely faithful: it names no cause for the wreck (C4) and uses the 'storm's arrival moved sooner' phrasing (G6). It does not explain how Mira, a medic from the wreck, joined, but that is acceptable. Fit is solid, though plain.",
+          "changed": "Removed the unsupported 'dark, silent' detail so the wreck is described only as the wrecked medical frigate (W8)."
+        }
+      ],
+      "escalation": {
+        "lineId": "event:E2.A.result",
+        "problem": "After 3 refinement passes, the best version scores 73/100 (pass mark 85) and still breaks 2.14 W6.",
+        "bestText": "The crew searched the dark, silent wreck of the medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+        "bestScore": 73,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W6",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+            "quote": "",
+            "severity": "major",
+            "by": "code"
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "dark, silent wreck",
+            "severity": "minor",
+            "problem": "Sensory detail (dark, silent) is plausible for a wreck but is not established; mild embellishment.",
+            "fix": "Use only established detail, such as the wrecked medical frigate.",
+            "by": "evaluator"
+          }
+        ],
+        "lastReason": "The line does the slot's job: the search happened, Mira joined, and the storm's arrival moved sooner. 'Dark, silent' is a small unsupported embellishment under W8; otherwise it is clean and assigns no cause to the wreck.\n",
+        "tried": [
+          "The crew searched the wreck. Mira joined the crew, and the storm's arrival moved sooner.",
+          "The crew searched the wrecked medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+          "The crew searched the dark, silent wreck of the medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+          "The crew searched the wrecked medical frigate. Mira joined the crew, and the storm's arrival moved sooner."
+        ]
+      }
+    },
+    {
+      "lineId": "event:E2.C.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "escalated",
+      "editSize": 0.54,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew left the frigate where it lay. The ship turned away, and the wreck fell behind.",
+          "score": 67,
+          "passed": false,
+          "scores": {
+            "world": 21,
+            "voice": 22,
+            "form": 23,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "the wreck fell behind",
+              "severity": "minor",
+              "problem": "It adds movement (the ship turning away, the wreck falling behind) that the GDD doesn't state.",
+              "fix": "Say only that the crew left the wreck alone.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Ignore fits the slot, but the turning-away and falling-behind imagery is minor invention (W8). It avoids assigning any cause to the wreck."
+        },
+        {
+          "pass": 1,
+          "text": "The crew left the wrecked frigate alone.",
+          "score": 67,
+          "passed": false,
+          "scores": {
+            "world": 24,
+            "voice": 22,
+            "form": 24,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "4.9",
+              "quote": "The crew left the wrecked frigate alone.",
+              "severity": "minor",
+              "problem": "It is bare and does not say that nothing changed, which is the point of Ignore.",
+              "fix": "Add that the crew moved on and nothing was gained or lost, without numbers.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Accurate and free of invention, but stripped to the bare action, so it gives the player little to picture (fit). Add a brief detail about the wreck and the sense of moving on.",
+          "changed": "Removed the invented turning-away and falling-behind movement (W8)."
+        },
+        {
+          "pass": 2,
+          "text": "The crew left the wrecked frigate dark and silent behind them. Nothing was gained or lost.",
+          "score": 72,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 23,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "dark and silent",
+              "severity": "minor",
+              "problem": "Asserts the wreck's state (dark, silent), which the GDD doesn't give.",
+              "fix": "Drop the adjectives or keep them to the wreck itself.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line shows the crew leaving the wreck and nothing changing, which is true to the Ignore effect. The state of the wreck is a mild embellishment (W8), and the repeated 'dark and silent' makes the line too close to E2.A.\n",
+          "changed": "Added wreck sensory detail and stated that nothing changed, which is the point of Ignore (4.9)."
+        },
+        {
+          "pass": 3,
+          "text": "The crew left the wrecked frigate behind them. Nothing was gained or lost.",
+          "score": 70,
+          "passed": false,
+          "scores": {
+            "world": 21,
+            "voice": 23,
+            "form": 25,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "left the wrecked frigate behind them",
+              "severity": "minor",
+              "problem": "Adds a spatial action (leaving the wreck behind) that the GDD does not establish, though it is mild.",
+              "fix": "State that the crew passed the wreck by.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is true to the Ignore effect and leaves the wreck's cause out (C4, C5). The 'behind them' staging is slight invention (W8). 'Nothing was gained or lost' makes the outcome clear.",
+          "changed": "Removed 'dark and silent' as an unsupported wreck description (W8), which also separates the line from E2.A."
+        }
+      ],
+      "escalation": {
+        "lineId": "event:E2.C.result",
+        "problem": "After 3 refinement passes, the best version scores 72/100 (pass mark 85) and still breaks 2.14 W6.",
+        "bestText": "The crew left the wrecked frigate dark and silent behind them. Nothing was gained or lost.",
+        "bestScore": 72,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W6",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+            "quote": "",
+            "severity": "major",
+            "by": "code"
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "dark and silent",
+            "severity": "minor",
+            "problem": "Asserts the wreck's state (dark, silent), which the GDD doesn't give.",
+            "fix": "Drop the adjectives or keep them to the wreck itself.",
+            "by": "evaluator"
+          }
+        ],
+        "lastReason": "The line shows the crew leaving the wreck and nothing changing, which is true to the Ignore effect. The state of the wreck is a mild embellishment (W8), and the repeated 'dark and silent' makes the line too close to E2.A.\n",
+        "tried": [
+          "The crew left the frigate where it lay. The ship turned away, and the wreck fell behind.",
+          "The crew left the wrecked frigate alone.",
+          "The crew left the wrecked frigate dark and silent behind them. Nothing was gained or lost.",
+          "The crew left the wrecked frigate behind them. Nothing was gained or lost."
+        ]
+      }
+    },
+    {
+      "lineId": "event:E3.B.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 2",
+      "editSize": 0.44,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The ship held course and the ion current passed by.",
+          "score": 67,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 22,
+            "form": 22,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "the ion current passed by",
+              "severity": "minor",
+              "problem": "It states the current passed by, a behavior the GDD doesn't establish.",
+              "fix": "Say only that the ship stayed on course and left the current.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The result matches Stay on course, with no numbers and in past tense. The current 'passing by' is a small invented detail (W8)."
+        },
+        {
+          "pass": 1,
+          "text": "Wayfarer stayed on course and left the ion current alone.",
+          "score": 84,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 22,
+            "form": 22,
+            "fit": 18
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "left the ion current alone",
+              "severity": "minor",
+              "problem": "The ion current's sensory detail is missing, and 'alone' is slightly odd for a current.",
+              "fix": "Mention the current passing by without describing a mechanism.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits the Stay on course choice and invents nothing. It is thin; one sensory detail of the current would improve fit without adding facts.",
+          "changed": "Removed 'the ion current passed by' and named Wayfarer without 'the' (W8, W6)."
+        },
+        {
+          "pass": 2,
+          "text": "Wayfarer stayed on course, and the ion current streamed past, crackling against the hull.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 23,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "crackling against the hull",
+              "severity": "minor",
+              "problem": "Adds a physical interaction between the current and the hull that the GDD does not state, and it implies contact when the crew stayed on course.",
+              "fix": "Keep the detail to what the current looks or sounds like, such as it streamed past.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line shows the crew declining the current with no effect, and it uses the ship's name Wayfarer correctly (W6). The hull-contact detail is a small invention under W8 and leans toward implying the ship was affected.\n",
+          "changed": "Replaced 'left the ion current alone' with the current passing by, adding sensory detail and no mechanism (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E4.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "escalated",
+      "editSize": 0.46,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The refinery restarted. {crewmate} was injured in the restart, and the crew carried fuel back to the ship.",
+          "score": 60,
+          "passed": false,
+          "scores": {
+            "world": 16,
+            "voice": 22,
+            "form": 22,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "was injured in the restart",
+              "severity": "major",
+              "problem": "It ties the injury to the restart itself as a cause or mechanism, which the GDD doesn't state; it only says a random crew member is injured.",
+              "fix": "Say only that a crew member was injured, with no cause.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "{crewmate}",
+              "severity": "minor",
+              "problem": "The placeholder isn't in the event placeholder list (events use {crewmateA}/{crewmateB}), so the filled name may not be supplied.",
+              "fix": "Use a placeholder events allow or leave the name out.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The E4 refinery injury is allowed under W9, but the line assigns a cause ('in the restart'), which breaks W8. The event placeholder is also questionable under 4.9."
+        },
+        {
+          "pass": 1,
+          "text": "The refinery restarted. A crew member was injured, and the crew carried fuel back to Wayfarer.",
+          "score": 50,
+          "passed": false,
+          "scores": {
+            "world": 16,
+            "voice": 21,
+            "form": 18,
+            "fit": 15
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "problem": "Must contain {crewmate} exactly once: the game fills it in.",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "the crew carried fuel back to Wayfarer",
+              "severity": "major",
+              "problem": "Invents how the fuel was obtained (carried back), a mechanism not in the GDD.",
+              "fix": "Say the refinery produced fuel without describing transport.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "A crew member was injured",
+              "severity": "minor",
+              "problem": "The required {crewmate} placeholder is not used, so the injured person is not named.",
+              "fix": "Use {crewmate} for the injured crew member.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G2",
+              "quote": "The refinery restarted.",
+              "severity": "minor",
+              "problem": "Not a violation of fact, but it is flat and does not tie the injury to the restart, which the GDD does list as an effect.",
+              "fix": "Link the injury to the restart without naming a cause or mechanism.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line omits the required {crewmate} placeholder (4.9) and invents the carrying of fuel to the ship (W8). Name {crewmate} as the injured crew member and say plainly that fuel was gained.",
+          "changed": "Removed the causal 'in the restart' and the {crewmate} placeholder, leaving a plain injury (W8, G1)."
+        },
+        {
+          "pass": 2,
+          "text": "The refinery roared back to life and fuel came through. {crewmate} was injured in the restart.",
+          "score": 64,
+          "passed": false,
+          "scores": {
+            "world": 17,
+            "voice": 22,
+            "form": 22,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "roared back to life",
+              "severity": "minor",
+              "problem": "Mechanical sound detail for the refinery is plausible but not established.",
+              "fix": "State that the refinery restarted without extra sound detail.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "was injured in the restart",
+              "severity": "major",
+              "problem": "Names a cause (the restart) for the injury beyond what the GDD says; E4 states only that a random crew member is injured.",
+              "fix": "State that {crewmate} was injured without a cause.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The outcome matches E4 A (fuel gained, a crew member injured), uses {crewmate}, and has no numbers. The line should not tie the injury to the restart mechanism beyond the choice itself (W8), so say plainly that {crewmate} was injured.\n",
+          "changed": "Added {crewmate} exactly once, removed the invented carrying of fuel, and tied the injury to the restart with no cause named (G1, W8)."
+        },
+        {
+          "pass": 3,
+          "text": "The refinery restarted and fuel came through. {crewmate} was injured.",
+          "score": 73,
+          "passed": false,
+          "scores": {
+            "world": 24,
+            "voice": 23,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "The refinery restarted and fuel came through.",
+              "severity": "minor",
+              "problem": "'Came through' is vague about how fuel was obtained and adds a loose mechanism not in the GDD; the restart is a supplied choice, so this is minor.",
+              "fix": "State that the crew restarted the refinery and took on fuel.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Correct use of {crewmate} for the random injury, which is the allowed E4 refinery injury (W9). It plainly states the injury (T2) and avoids numbers (G6). The fuel clause is slightly vague but acceptable.",
+          "changed": "Removed the 'roared back to life' sound detail and the injury's cause 'in the restart' (W8); {crewmate} stays once."
+        }
+      ],
+      "escalation": {
+        "lineId": "event:E4.A.result",
+        "problem": "After 3 refinement passes, the best version scores 73/100 (pass mark 85) and still breaks 2.14 W6.",
+        "bestText": "The refinery restarted and fuel came through. {crewmate} was injured.",
+        "bestScore": 73,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W6",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+            "quote": "",
+            "severity": "major",
+            "by": "code"
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "The refinery restarted and fuel came through.",
+            "severity": "minor",
+            "problem": "'Came through' is vague about how fuel was obtained and adds a loose mechanism not in the GDD; the restart is a supplied choice, so this is minor.",
+            "fix": "State that the crew restarted the refinery and took on fuel.",
+            "by": "evaluator"
+          }
+        ],
+        "lastReason": "Correct use of {crewmate} for the random injury, which is the allowed E4 refinery injury (W9). It plainly states the injury (T2) and avoids numbers (G6). The fuel clause is slightly vague but acceptable.",
+        "tried": [
+          "The refinery restarted. {crewmate} was injured in the restart, and the crew carried fuel back to the ship.",
+          "The refinery restarted. A crew member was injured, and the crew carried fuel back to Wayfarer.",
+          "The refinery roared back to life and fuel came through. {crewmate} was injured in the restart.",
+          "The refinery restarted and fuel came through. {crewmate} was injured."
+        ]
+      }
+    },
+    {
+      "lineId": "event:E4.B.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "escalated",
+      "editSize": 0.34,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew stripped the derelict refinery and brought the ore aboard the ship.",
+          "score": 69,
+          "passed": false,
+          "scores": {
+            "world": 24,
+            "voice": 23,
+            "form": 25,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "4.9",
+              "quote": "stripped the derelict refinery and brought the ore aboard the ship",
+              "severity": "minor",
+              "problem": "The line only restates the choice label and effect in bare terms; it gives the player nothing specific to picture about the refinery or the stripping work.",
+              "fix": "Add allowed sensory detail about the worn, industrial refinery or the tools used, without naming new objects, causes or mechanisms.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is true to E4 choice B, in past tense with no numbers (G6) and a neutral report voice (G1). It is stripped to its bare outcome, so it reads as a restatement of the label 'Strip it' and the effect; add allowed sensory detail about the refinery or the work (W8, 4.9) to give fit more specificity."
+        },
+        {
+          "pass": 1,
+          "text": "The crew stripped the worn derelict refinery down to its ore and carried it back to Wayfarer.",
+          "score": 79,
+          "passed": false,
+          "scores": {
+            "world": 17,
+            "voice": 22,
+            "form": 22,
+            "fit": 18
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "worn derelict refinery",
+              "severity": "minor",
+              "problem": "'worn' is acceptable under W7, but 'derelict' repeats the event title and the line adds a mechanism.",
+              "fix": "Keep one adjective only.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "down to its ore and carried it back to Wayfarer",
+              "severity": "major",
+              "problem": "Invents that the refinery held ore and how it was moved, which the GDD doesn't state.",
+              "fix": "Say the crew stripped the refinery for ore without describing contents or transport.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line invents that the refinery was stripped 'down to its ore' and carried to the ship (W8). Keep the outcome to stripping the refinery and gaining ore.",
+          "changed": "Added a bit of industrial detail ('worn') and named Wayfarer without 'the' (4.9, W6)."
+        },
+        {
+          "pass": 2,
+          "text": "The crew stripped the worn refinery, and the ore came away in heavy pieces.",
+          "score": 69,
+          "passed": false,
+          "scores": {
+            "world": 21,
+            "voice": 22,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "the ore came away in heavy pieces",
+              "severity": "minor",
+              "problem": "Invents a physical detail about how the ore was recovered that the GDD doesn't give.",
+              "fix": "Say the crew stripped the refinery and came away with ore.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line states plainly what happened: the crew stripped the refinery and got ore, in past tense without numbers. The detail about heavy pieces is a mild invention under W8.\n",
+          "changed": "Removed the 'down to its ore' contents claim and the transport to Wayfarer, kept one adjective, and added neutral sensory detail (W8)."
+        },
+        {
+          "pass": 3,
+          "text": "The crew stripped the derelict refinery and came away with ore.",
+          "score": 75,
+          "passed": false,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out).",
+              "quote": "",
+              "severity": "major",
+              "by": "code"
+            }
+          ],
+          "dropped": [],
+          "reason": "Faithful to Strip it: ore gained, no numbers (G6), no invented cause for the refinery being derelict (C5). It is plain and a bit generic; one more concrete detail about the refinery would help fit slightly, but nothing breaks a rule.",
+          "changed": "Removed the invented 'heavy pieces' detail and the 'worn' description, keeping only the stripping and the ore (W8)."
+        }
+      ],
+      "escalation": {
+        "lineId": "event:E4.B.result",
+        "problem": "After 3 refinement passes, the best version scores 79/100 (pass mark 85) and still breaks 2.14 W8.",
+        "bestText": "The crew stripped the worn derelict refinery down to its ore and carried it back to Wayfarer.",
+        "bestScore": 79,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "worn derelict refinery",
+            "severity": "minor",
+            "problem": "'worn' is acceptable under W7, but 'derelict' repeats the event title and the line adds a mechanism.",
+            "fix": "Keep one adjective only.",
+            "by": "evaluator"
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "down to its ore and carried it back to Wayfarer",
+            "severity": "major",
+            "problem": "Invents that the refinery held ore and how it was moved, which the GDD doesn't state.",
+            "fix": "Say the crew stripped the refinery for ore without describing contents or transport.",
+            "by": "evaluator"
+          }
+        ],
+        "lastReason": "The line invents that the refinery was stripped 'down to its ore' and carried to the ship (W8). Keep the outcome to stripping the refinery and gaining ore.",
+        "tried": [
+          "The crew stripped the derelict refinery and brought the ore aboard the ship.",
+          "The crew stripped the worn derelict refinery down to its ore and carried it back to Wayfarer.",
+          "The crew stripped the worn refinery, and the ore came away in heavy pieces.",
+          "The crew stripped the derelict refinery and came away with ore."
+        ]
+      }
+    }
+  ]
+}

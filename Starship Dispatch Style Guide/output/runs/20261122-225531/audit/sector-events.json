@@ -1,0 +1,408 @@
+{
+  "game": "Starship Dispatch",
+  "contentType": "sectorEvents",
+  "schemaVersion": 1,
+  "gddVersion": "1.3",
+  "generatedAt": "2026-11-23T03:57:23+00:00",
+  "generator": "Starship Dispatch content pipeline; audited by the Starship Dispatch style-guide loop (Generator → Evaluator → Refiner)",
+  "placeholders": {
+    "{crewmate}": "The game fills in the name of the crewmate the line is about.",
+    "{crewmateA}": "Sector events only: the first of the two crew members involved.",
+    "{crewmateB}": "Sector events only: the second of the two crew members involved."
+  },
+  "events": [
+    {
+      "id": "E1",
+      "title": "Distress beacon: stranded miners",
+      "drawnWhen": "Kade hasn't joined",
+      "intro": {
+        "text": "A distress beacon signal comes in from stranded miners. A wrecked rig lies near the signal. The crew can rescue them, salvage the wrecked rig, or ignore it.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.11",
+          "A.10",
+          "2.14 W6",
+          "2.14 W8",
+          "2.14 G2"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Rescue them",
+          "effects": {
+            "recruit": "kade",
+            "stormDelayHours": -2
+          },
+          "effectText": "Kade joins the crew · The storm arrives 2h sooner",
+          "result": {
+            "text": "Kade joined the crew. The storm's arrival moved sooner.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "2.14 C4",
+              "2.14 G6",
+              "A.10",
+              "2.14 W1",
+              "2.14 W8"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Salvage their wrecked rig",
+          "effects": {
+            "ore": 80,
+            "stormDelayHours": -1
+          },
+          "effectText": "+80 ore · The storm arrives 1h sooner",
+          "result": {
+            "text": "The crew salvaged the wrecked rig, and ore came aboard. The storm's arrival moved sooner.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G5",
+              "2.14 G6",
+              "2.14 W8"
+            ]
+          }
+        },
+        {
+          "key": "C",
+          "label": "Ignore",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew ignored the beacon, and nothing changed.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 W6",
+              "2.14 W8",
+              "2.14 C5"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Medical frigate wreck",
+      "drawnWhen": "Mira hasn't joined",
+      "intro": {
+        "text": "The wreck of a medical frigate lies ahead. The crew can search the wreck, take its supplies, or ignore it.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.11",
+          "A.10",
+          "2.14 G1",
+          "2.14 C5",
+          "2.14 W8",
+          "2.14 G4"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Search the wreck",
+          "effects": {
+            "recruit": "mira",
+            "stormDelayHours": -2
+          },
+          "effectText": "Mira joins the crew · The storm arrives 2h sooner",
+          "result": {
+            "text": "The crew searched the wreck. Mira, a medic from the frigate, joined the crew. The storm's arrival moved sooner.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "2.14 C4",
+              "2.14 G6",
+              "A.10",
+              "2.14 W8",
+              "2.14 C5"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Take its supplies",
+          "effects": {
+            "healAllInjured": true
+          },
+          "effectText": "All injured crew recover now",
+          "result": {
+            "text": "The crew carried the frigate's medical supplies aboard and put them to use at once. Every injured crew member recovered.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 W10"
+            ]
+          }
+        },
+        {
+          "key": "C",
+          "label": "Ignore",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew left the frigate where it lay. Wayfarer turned away, and the wreck dwindled on the scanner.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 C5"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Ion current",
+      "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+      "intro": {
+        "text": "An ion current crosses the ship's path. The crew can ride the current or stay on course.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.11",
+          "A.10",
+          "2.14 W4",
+          "2.14 W8",
+          "2.14 W6"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Ride the current",
+          "effects": {
+            "stormDelayHours": 2,
+            "fuel": -40
+          },
+          "effectText": "−40 fuel · The storm arrives 2h later",
+          "result": {
+            "text": "The ship rode the current. It cost fuel, and the storm's arrival moved later.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G6",
+              "2.14 W6"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Stay on course",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The helm held course and the ion current passed by. Wayfarer's drive stayed even.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Derelict refinery",
+      "drawnWhen": null,
+      "intro": {
+        "text": "A derelict refinery lies ahead, dark and idle. The crew can restart it, strip it, or ignore it. A restart risks injury to a crew member.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.11",
+          "A.10",
+          "2.14 W7",
+          "2.14 W8",
+          "2.14 C5",
+          "2.14 G2"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Restart it",
+          "effects": {
+            "fuel": 60,
+            "injureRandomCrewmate": true
+          },
+          "effectText": "+60 fuel · A random crew member is injured",
+          "result": {
+            "text": "Pumps shuddered and caught, and the refinery ran. {crewmate} was hurt in the restart, and the crew carried fuel back to Wayfarer.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 W9"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Strip it",
+          "effects": {
+            "ore": 60
+          },
+          "effectText": "+60 ore",
+          "result": {
+            "text": "The crew stripped the refinery with cutters and drills, hauling ore back to Wayfarer in loads.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G5"
+            ]
+          }
+        },
+        {
+          "key": "C",
+          "label": "Ignore",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew left the refinery untouched. Wayfarer moved on and the dark structure fell behind.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 W6"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Passing freighter",
+      "drawnWhen": null,
+      "intro": {
+        "text": "A freighter passes close to Wayfarer, its hull patched and its drive loud, and signals an offer to trade. The crew can swap ore for fuel, fuel for ore, or decline.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.11",
+          "A.10",
+          "2.14 W4"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Trade 60 ore for 40 fuel",
+          "effects": {
+            "ore": -60,
+            "fuel": 40
+          },
+          "effectText": "+40 fuel · −60 ore",
+          "result": {
+            "text": "The crew traded ore across to the freighter and took fuel in return. The freighter pulled away afterward.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G6"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Trade 40 fuel for 80 ore",
+          "effects": {
+            "fuel": -40,
+            "ore": 80
+          },
+          "effectText": "−40 fuel · +80 ore",
+          "result": {
+            "text": "The crew traded fuel across to the freighter and took ore in return. The freighter's drive roared as it departed.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G6"
+            ]
+          }
+        },
+        {
+          "key": "C",
+          "label": "Decline",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew declined the trade. The freighter slid past and shrank from view.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 W4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "title": "Old grudge",
+      "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+      "intro": {
+        "text": "Ill will has built between {crewmateA} and {crewmateB}. The crew can hold a hearing to settle the old grudge, or let it go.",
+        "provenance": "ai-generated",
+        "loreVerified": true,
+        "sources": [
+          "2.11",
+          "A.10",
+          "2.14 W8",
+          "2.14 G2"
+        ]
+      },
+      "choices": [
+        {
+          "key": "A",
+          "label": "Hold a hearing",
+          "effects": {
+            "pairScoreChange": 1,
+            "stormDelayHours": -1
+          },
+          "effectText": "Both crew members' scores +1 · The storm arrives 1h sooner",
+          "result": {
+            "text": "The hearing was held and the two crew members' standing improved. The storm's arrival moved sooner.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G6",
+              "2.14 W8"
+            ]
+          }
+        },
+        {
+          "key": "B",
+          "label": "Let it go",
+          "effects": {},
+          "effectText": "No effect",
+          "result": {
+            "text": "The crew let the grudge go. No hearing was held, and the ship went on as before.",
+            "provenance": "ai-generated",
+            "loreVerified": true,
+            "sources": [
+              "A.10",
+              "2.14 G1"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

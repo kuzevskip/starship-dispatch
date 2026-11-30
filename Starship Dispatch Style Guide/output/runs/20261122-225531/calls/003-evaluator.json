@@ -1,0 +1,408 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "PROTECTED_BY.crewScreen",
+        "kind": "memory_line",
+        "maxChars": 120,
+        "person": "first",
+        "spec": {
+          "memoryType": "PROTECTED_BY",
+          "strength": "Normal",
+          "recordedFor": "A crew member who was protected or shielded",
+          "appliesWhen": "—",
+          "placeholders": {
+            "{crewmate}": "The name of the other crew member the memory or line is about.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7, 3.3 \"Protected by [name]\": a crewmate protected or shielded this crew member. {crewmate} is the protector; {hazard} is where.",
+          "view": "Crew screen",
+          "person": "first",
+          "job": "The first-person line the Crew screen shows for this memory, for whichever crew member holds it. GDD 3.3's example of this view: “Reyes died at the swarm nest. I pushed us deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{crewmate}",
+          "{hazard}"
+        ],
+        "text": "{crewmate} protected me at the {hazard}."
+      },
+      {
+        "lineId": "PROTECTED_BY.crewLog",
+        "kind": "crew_log_line",
+        "maxChars": 120,
+        "person": "third",
+        "spec": {
+          "memoryType": "PROTECTED_BY",
+          "strength": "Normal",
+          "recordedFor": "A crew member who was protected or shielded",
+          "appliesWhen": "—",
+          "placeholders": {
+            "{crewmate}": "The name of the other crew member the memory or line is about.",
+            "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+          },
+          "placeholderSource": "A.7, 3.3 \"Protected by [name]\": a crewmate protected or shielded this crew member. {crewmate} is the protector; {hazard} is where.",
+          "view": "Crew Log",
+          "person": "third",
+          "job": "The end-of-run Crew Log line for this memory. The game shows it as '<Name>: <line>' (2.13), so the line itself starts lowercase, after the colon. GDD 2.13's example: “Lin: hurt at the acid storm because Okafor pushed deeper.”"
+        },
+        "requiredPlaceholders": [
+          "{crewmate}",
+          "{hazard}"
+        ],
+        "text": "protected by {crewmate} at the {hazard}."
+      },
+      {
+        "lineId": "BIG_HAUL.crewScreen",
+        "kind": "memory_line",
+        "maxChars": 120,
+        "person": "first",
+        "spec": {
+          "memoryType": "BIG_HAUL",
+          "strength": "Normal",
+          "recordedFor": "Everyone aboard, when the mission brought back at least 1.5× a 4–5★ planet's listed share",
+          "appliesWhen": "—",
+          "placeholders": {},
+          "placeholderSource": "A.7: everyone aboard, when the mission brought back at least 1.5× a 4–5★ planet's listed share. No placeholder: the line is the same whatever the resource (fuel or ore) and planet.",
+          "view": "Crew screen",
+          "person": "first",
+          "job": "The first-person line the Crew screen shows for this memory, for whichever crew member holds it. GDD 3.3's example of this view: “Reyes died at the swarm nest. I pushed us deeper.”"
+        },
+        "text": "We brought back a big haul."
+      },
+      {
+        "lineId": "BIG_HAUL.crewLog",
+        "kind": "crew_log_line",
+        "maxChars": 120,
+        "person": "third",
+        "spec": {
+          "memoryType": "BIG_HAUL",
+          "strength": "Normal",
+          "recordedFor": "Everyone aboard, when the mission brought back at least 1.5× a 4–5★ planet's listed share",
+          "appliesWhen": "—",
+          "placeholders": {},
+          "placeholderSource": "A.7: everyone aboard, when the mission brought back at least 1.5× a 4–5★ planet's listed share. No placeholder: the line is the same whatever the resource (fuel or ore) and planet.",
+          "view": "Crew Log",
+          "person": "third",
+          "job": "The end-of-run Crew Log line for this memory. The game shows it as '<Name>: <line>' (2.13), so the line itself starts lowercase, after the colon. GDD 2.13's example: “Lin: hurt at the acid storm because Okafor pushed deeper.”"
+        },
+        "text": "helped bring back a big haul."
+      },
+      {
+        "lineId": "crew:reyes.action.push_deeper",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "push_deeper",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to push deeper. The tone label is the one the line ships with."
+        },
+        "text": "You said bring it home, Captain. Taking us further in."
+      },
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "Holding course, Captain. Carrying on as ordered."
+      },
+      {
+        "lineId": "crew:reyes.action.abort",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "abort",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to abort. The tone label is the one the line ships with."
+        },
+        "text": "Turning us back, Captain. This isn't worth the crew."
+      },
+      {
+        "lineId": "crew:reyes.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Reyes recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "I won't push us into another loss. Not after {crewmate}."
+      },
+      {
+        "lineId": "crew:reyes.refusal",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "refusal",
+          "action": null,
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes refuses to fly with a crewmate they distrust ({crewmate}). The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Captain, flying beside {crewmate} is more than I can do right now."
+      },
+      {
+        "lineId": "crew:okafor.action.push_deeper",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Okafor",
+          "class": "Soldier",
+          "trait": "Reckless",
+          "pronouns": "he/him",
+          "lineKind": "action",
+          "action": "push_deeper",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Okafor votes to push deeper. The tone label is the one the line ships with."
+        },
+        "text": "Push through. Keep moving."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "PROTECTED_BY.crewScreen",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "First person, past tense, uses both placeholders, and says plainly that someone protected the holder at a hazard. No trait, class or pronoun leaks in. It is plain but does its slot's job."
+      },
+      {
+        "lineId": "PROTECTED_BY.crewLog",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Starts lowercase, uses no pronoun, and reads naturally after 'Name:'. It states the protected-by memory and the hazard clearly (2.13, A.7)."
+      },
+      {
+        "lineId": "BIG_HAUL.crewScreen",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "We brought back a big haul.",
+            "severity": "minor",
+            "problem": "It says nothing of the resource or the planet, so it is fairly generic, though BIG_HAUL has no placeholders.",
+            "fix": "Optionally add a concrete detail, such as that the shuttle came home heavy, without inventing facts."
+          }
+        ],
+        "reason": "First person, neutral, and no leaks. It does the slot's job, but it is thin. A.7 supports it and no rule is broken."
+      },
+      {
+        "lineId": "BIG_HAUL.crewLog",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Starts lowercase, uses no pronoun, is third person, and fits the BIG_HAUL type. It reads correctly after 'Name:'."
+      },
+      {
+        "lineId": "crew:reyes.action.push_deeper",
+        "scores": {
+          "world": 22,
+          "voice": 21,
+          "form": 22,
+          "fit": 15
+        },
+        "violations": [
+          {
+            "rule": "2.14 W10",
+            "quote": "You said bring it home, Captain.",
+            "severity": "major",
+            "problem": "Fixed text assumes the order is 'Bring it home', but a push vote can come under any order, including 'Your call'.",
+            "fix": "Remove the reference to the order and state the push decision directly."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "Taking us further in.",
+            "severity": "minor",
+            "problem": "It is a weak, vague statement of 'push deeper', and the vocabulary is not the GDD's action label.",
+            "fix": "Use clearer language, such as pushing deeper."
+          }
+        ],
+        "reason": "Under 2.14 W10 and A.5, Reyes can push under 'Your call' as well, so the order reference may be false. The quote is also vague about the action itself, and a Blind Reader may not identify it."
+      },
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "scores": {
+          "world": 24,
+          "voice": 19,
+          "form": 23,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "2.14 W10",
+            "quote": "Carrying on as ordered.",
+            "severity": "major",
+            "problem": "It assumes a specific order was given, but Proceed may be voted under any order, including 'Your call'.",
+            "fix": "Drop 'as ordered' and say proceeding plainly."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "Holding course, Captain.",
+            "severity": "minor",
+            "problem": "'Holding course' sounds like a ship-navigation or no-change line, not clearly a proceed vote at a hazard.",
+            "fix": "State proceeding at the hazard."
+          }
+        ],
+        "reason": "'As ordered' presumes an order that may not exist (W10). The line is also generic, so it may not read as a proceed vote at a hazard."
+      },
+      {
+        "lineId": "crew:reyes.action.abort",
+        "scores": {
+          "world": 24,
+          "voice": 22,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 T1",
+            "quote": "This isn't worth the crew.",
+            "severity": "minor",
+            "problem": "It makes a moral judgment that slightly overstates, and Reyes may abort under 'Nobody gets hurt', though the line is okay there.",
+            "fix": "Keep the reason concrete and tied to the hazard."
+          }
+        ],
+        "reason": "A blunt abort with a clear action. The reasoning is slightly broad but harmless. It does not break any rule outright."
+      },
+      {
+        "lineId": "crew:reyes.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "scores": {
+          "world": 23,
+          "voice": 22,
+          "form": 18,
+          "fit": 16
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "I won't push us into another loss.",
+            "severity": "major",
+            "problem": "The line does not state that the crewmate died or that Reyes pushed; 'another loss' implies an earlier loss without naming it, so the memory is not clear.",
+            "fix": "Name the crewmate and the death, as in the voice reference 'Not again. Not like Tomas.'"
+          },
+          {
+            "rule": "2.14 G3",
+            "quote": "Not after {crewmate}.",
+            "severity": "minor",
+            "problem": "This is a template, so the placeholder fills in a name. Check that the filled length stays within 80 characters.",
+            "fix": "Keep the line short enough for long names."
+          }
+        ],
+        "reason": "The quote needs to name what is remembered (3.2). It is not blunt enough about the death, and the abort the memory adds is only implied. It is acceptable as haunted, but the fit is weak."
+      },
+      {
+        "lineId": "crew:reyes.refusal",
+        "scores": {
+          "world": 24,
+          "voice": 20,
+          "form": 22,
+          "fit": 20
+        },
+        "violations": [
+          {
+            "rule": "2.14 T3",
+            "quote": "is more than I can do right now",
+            "severity": "minor",
+            "problem": "It is vague and euphemistic for a refusal under Distrust, and weak for a blunt tone.",
+            "fix": "Say plainly that she will not fly with {crewmate}."
+          }
+        ],
+        "reason": "It conveys refusal but is soft for a blunt label, and it doesn't clearly say 'won't fly'. Nothing is invented."
+      },
+      {
+        "lineId": "crew:okafor.action.push_deeper",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 T3",
+            "quote": "Push through. Keep moving.",
+            "severity": "minor",
+            "problem": "It is less concrete than the reference 'Deeper. We need this.' and could pass as a proceed vote.",
+            "fix": "Use 'deeper' to mark the push."
+          }
+        ],
+        "reason": "Blunt and in character for Okafor, with no invented facts. It could be mistaken for a proceed vote, so add the word 'deeper' (A.2)."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "May action quotes refer to the Captain's order, given the order varies per mission?",
+        "whyItMatters": "Several Loyal quotes mention 'bring it home' or 'ordered', which breaks W10 if the order is not that one."
+      },
+      {
+        "question": "Should memory quotes be required to state the death and the crewmate explicitly?",
+        "whyItMatters": "3.2 says the quote must name what they remember, but the length limit may force vague wording."
+      }
+    ]
+  }
+}

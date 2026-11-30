@@ -1,0 +1,201 @@
+{
+  "game": "Starship Dispatch",
+  "contentType": "memoryLines",
+  "schemaVersion": 1,
+  "gddVersion": "1.3",
+  "generatedAt": "2026-11-23T03:57:23+00:00",
+  "generator": "Starship Dispatch style-guide loop (Generator → Evaluator → Refiner)",
+  "placeholders": {
+    "{crewmate}": "The name of the other crew member the memory or line is about.",
+    "{leader}": "The name of the shuttle's leader who made the call.",
+    "{hazard}": "The hazard's name in lowercase, e.g. 'cave-in' (the game lowercases it, as in 2.13's example)."
+  },
+  "views": {
+    "crewScreen": "Crew screen, first person (4.9).",
+    "crewLog": "End-of-run Crew Log, shown as '<Name>: <text>' (2.13)."
+  },
+  "lines": [
+    {
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "view": "crewScreen",
+      "text": "{crewmate} died at the {hazard}. I pushed us deeper.",
+      "score": 99,
+      "provenance": "ai-generated",
+      "sources": [
+        "4.9",
+        "A.7",
+        "2.14 G2",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "view": "crewLog",
+      "text": "carried the loss of {crewmate} after pushing deeper at the {hazard}.",
+      "score": 96,
+      "provenance": "ai-generated",
+      "sources": [
+        "2.13",
+        "4.9",
+        "A.7",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+      "view": "crewScreen",
+      "text": "I went against the Captain's order at the {hazard}, and {crewmate} was hurt.",
+      "score": 97,
+      "provenance": "ai-generated",
+      "sources": [
+        "4.9",
+        "A.7",
+        "2.14 G2",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+      "view": "crewLog",
+      "text": "went against the Captain's order at the {hazard}, and {crewmate} was hurt.",
+      "score": 99,
+      "provenance": "ai-generated",
+      "sources": [
+        "2.13",
+        "4.9",
+        "A.7",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "HURT_BY_CREWMATE_PUSH",
+      "view": "crewScreen",
+      "text": "{leader} pushed deeper at the {hazard} and I was hurt.",
+      "score": 96,
+      "provenance": "ai-generated",
+      "sources": [
+        "4.9",
+        "A.7",
+        "2.14 G2",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "HURT_BY_CREWMATE_PUSH",
+      "view": "crewLog",
+      "text": "hurt at the {hazard} because {leader} pushed deeper.",
+      "score": 99,
+      "provenance": "ai-generated",
+      "sources": [
+        "2.13",
+        "4.9",
+        "A.7",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "OVERRULED_BY",
+      "view": "crewScreen",
+      "text": "{leader} overruled me at the {hazard}.",
+      "score": 100,
+      "provenance": "ai-generated",
+      "sources": [
+        "4.9",
+        "A.7",
+        "2.14 G2",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "OVERRULED_BY",
+      "view": "crewLog",
+      "text": "overruled by {leader} at the {hazard}.",
+      "score": 100,
+      "provenance": "ai-generated",
+      "sources": [
+        "2.13",
+        "4.9",
+        "A.7",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "INJURED_AT_HAZARD",
+      "view": "crewScreen",
+      "text": "I was hurt at the {hazard}.",
+      "score": 100,
+      "provenance": "ai-generated",
+      "sources": [
+        "4.9",
+        "A.7",
+        "2.14 G2",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "INJURED_AT_HAZARD",
+      "view": "crewLog",
+      "text": "hurt at the {hazard}.",
+      "score": 100,
+      "provenance": "ai-generated",
+      "sources": [
+        "2.13",
+        "4.9",
+        "A.7",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "PROTECTED_BY",
+      "view": "crewScreen",
+      "text": "{crewmate} protected me at the {hazard}.",
+      "score": 97,
+      "provenance": "ai-generated",
+      "sources": [
+        "4.9",
+        "A.7",
+        "2.14 G2",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "PROTECTED_BY",
+      "view": "crewLog",
+      "text": "protected by {crewmate} at the {hazard}.",
+      "score": 98,
+      "provenance": "ai-generated",
+      "sources": [
+        "2.13",
+        "4.9",
+        "A.7",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "BIG_HAUL",
+      "view": "crewScreen",
+      "text": "We brought back a big haul.",
+      "score": 95,
+      "provenance": "ai-generated",
+      "sources": [
+        "4.9",
+        "A.7",
+        "2.14 G2",
+        "2.14"
+      ]
+    },
+    {
+      "memoryType": "BIG_HAUL",
+      "view": "crewLog",
+      "text": "helped bring back a big haul.",
+      "score": 98,
+      "provenance": "ai-generated",
+      "sources": [
+        "2.13",
+        "4.9",
+        "A.7",
+        "2.14"
+      ]
+    }
+  ]
+}

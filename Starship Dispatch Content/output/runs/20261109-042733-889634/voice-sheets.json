@@ -1,0 +1,62 @@
+[
+  {
+    "speakerId": "reyes",
+    "defaultTone": "blunt",
+    "speechStyle": "Short, steady, pilot's economy. Notices heading, drift and the Captain's order first. Confirms the order, then acts. Names crewmates directly when covering for them.",
+    "neverSays": [
+      "I don't care what the Captain ordered",
+      "Everyone for themselves",
+      "Long speeches or rambling explanations"
+    ]
+  },
+  {
+    "speakerId": "okafor",
+    "defaultTone": "blunt",
+    "speechStyle": "Clipped, commanding, soldier's cadence. Favors short imperatives and 'we' statements. Sizes up the threat first, then names the push. Rarely hedges or explains.",
+    "neverSays": [
+      "Let's turn back to be safe",
+      "Maybe we should wait",
+      "Hedging, apologies or lengthy justifications"
+    ]
+  },
+  {
+    "speakerId": "lin",
+    "defaultTone": "anxious",
+    "speechStyle": "Quick, clipped worry. Notices injury and odds first. Uses questions and flat warnings, often leaving sentences unfinished. Medical, practical wording; never boastful.",
+    "neverSays": [
+      "Push deeper, we can take it",
+      "Worth the risk",
+      "Boasting about odds or loot"
+    ]
+  },
+  {
+    "speakerId": "vasquez",
+    "defaultTone": "wry",
+    "speechStyle": "Dry, transactional, engineer's eye. Notices what the haul is worth and what the structure will bear. Understated asides about equipment and logistics; weighs the payoff aloud.",
+    "neverSays": [
+      "Money isn't everything",
+      "Forget the cargo",
+      "Mocking injury, death or grief"
+    ]
+  },
+  {
+    "speakerId": "kade",
+    "defaultTone": "wry",
+    "speechStyle": "Loose, quick, pilot's banter. Eager, with offhand jokes about the shuttle and flight. Notices speed and routes first. Longer rhythm than Okafor, never commanding.",
+    "neverSays": [
+      "Let's play it safe",
+      "Orders from Captain Okafor",
+      "Internet slang like LOL"
+    ]
+  },
+  {
+    "speakerId": "mira",
+    "defaultTone": "warm",
+    "speechStyle": "Gentle, practical, caring. Checks on people before cargo, then defers to the Captain's order. Medical terms kept plain. Calm, even sentences; offers help rather than commands.",
+    "neverSays": [
+      "Leave them behind",
+      "I don't take orders",
+      "Dismissing a crewmate's injury"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 1 of 3: make the smallest edit that fixes every listed violation. Keep everything else word for word.",
+    "lines": [
+      {
+        "lineId": "event:E6.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E6",
+          "title": "Old grudge",
+          "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Hold a hearing",
+              "effects": "Both crew members' scores +1 · The storm arrives 1h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Let it go",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Hold a hearing",
+          "effects": "Both crew members' scores +1 · The storm arrives 1h sooner",
+          "job": "The result line after the player chose 'Hold a hearing' (past tense, no numbers)."
+        },
+        "text": "The hearing was held and both crew members were heard out. Their relations eased, and the storm's arrival moved sooner.",
+        "score": 83,
+        "reason": "The line has no numbers and uses past tense. It also correctly frames the storm as arriving sooner (G6). Per W8, the detail that both were heard out is an invented event, and the line should stay with the supplied effects.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "both crew members were heard out",
+            "severity": "minor",
+            "problem": "Invents what happened at the hearing, which the GDD does not describe.",
+            "fix": "Say only that the hearing was held and the two crew's standing improved."
+          }
+        ],
+        "previousAttempts": []
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "event:E6.A.result",
+        "text": "The hearing was held and the two crew members' standing improved. The storm's arrival moved sooner.",
+        "changed": "Removed the invented detail that both were heard out and stated only the hearing and the improved standing from the supplied effects (2.14 W8)."
+      }
+    ]
+  }
+}

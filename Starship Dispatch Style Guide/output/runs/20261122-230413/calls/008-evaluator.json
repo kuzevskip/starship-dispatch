@@ -1,0 +1,600 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Derelict cargo pod: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "aborted",
+          "job": "Mission report line for the Derelict cargo pod: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew left the pod as they found it and walked back to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The crew backed out of the dusty tunnel before the ceiling shifted again and returned to the shuttle.",
+          "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home.",
+          "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle.",
+          "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle.",
+          "The crew eased back from the humming mound, left the nest untouched and returned to the shuttle.",
+          "The crew backed away from the growling animal, gave up its ground and returned to the shuttle.",
+          "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle.",
+          "The crew turned back from the hissing rain, covered up and returned to the shuttle.",
+          "The crew backed away from the hissing vents, left the cracks behind and returned to the shuttle.",
+          "The crew left the glittering seam untouched and walked back to the shuttle.",
+          "The crew left the blinking beacon on its ridge and walked back to the shuttle."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "setup",
+          "job": "Mission report line for the Storm-tracking beacon: what the crew find (present tense)"
+        },
+        "text": "A storm-tracking beacon stands on a ridge, its lamp blinking. Its antenna turns slowly, and a faint tone repeats from the casing.",
+        "otherLinesInThisSlot": [
+          "Dust sifts from the tunnel ceiling and loose rock clatters down the walls. The passage ahead is half buried in fresh rubble.",
+          "The vertical shaft groans. Timber supports bow inward, and the ladder rungs shake as grit streams down the walls.",
+          "The drill shudders, then grinds to a stop. A burning smell rises from the housing and the bit is jammed in the rock.",
+          "The ground ripples underfoot. Loose soil heaves in lines, and fresh mounds break the surface closer to the crew.",
+          "A papery mound clings to the rock ahead. A dark cloud hangs over it, and a steady drone fills the air.",
+          "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing.",
+          "The hand counters crackle and climb. A pale shimmer hangs over the ground, and the suit alarms begin to chirp.",
+          "Yellow clouds roll in low over the ground. Rain hisses where it lands, and pitted rock steams around the crew.",
+          "The ground trembles and the vents begin to whistle. Heat shimmers above the cracks as a sharp reek of fuel spreads.",
+          "The tunnel opens onto a thick band of bright mineral running deeper into the rock. The seam glitters under the lamps.",
+          "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Storm-tracking beacon: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "aborted",
+          "job": "Mission report line for the Storm-tracking beacon: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew left the blinking beacon on its ridge and walked back to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The crew backed out of the dusty tunnel before the ceiling shifted again and returned to the shuttle.",
+          "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home.",
+          "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle.",
+          "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle.",
+          "The crew eased back from the humming mound, left the nest untouched and returned to the shuttle.",
+          "The crew backed away from the growling animal, gave up its ground and returned to the shuttle.",
+          "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle.",
+          "The crew turned back from the hissing rain, covered up and returned to the shuttle.",
+          "The crew backed away from the hissing vents, left the cracks behind and returned to the shuttle.",
+          "The crew left the glittering seam untouched and walked back to the shuttle.",
+          "The crew left the pod as they found it and walked back to the shuttle."
+        ]
+      },
+      {
+        "lineId": "event:E1.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A distress beacon pulses on the long-range board. It leads to a mining rig adrift and dark, its work lamps out. Wayfarer can answer the call, strip the rig, or hold its course."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Rescue them",
+          "effects": "Kade joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Rescue them' (past tense, no numbers)."
+        },
+        "text": "The rescue went through. Kade, a pilot, boarded Wayfarer and took a place with the crew while the storm's arrival slipped sooner."
+      },
+      {
+        "lineId": "event:E1.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Salvage their wrecked rig",
+          "effects": "+80 ore · The storm arrives 1h sooner",
+          "job": "The result line after the player chose 'Salvage their wrecked rig' (past tense, no numbers)."
+        },
+        "text": "Crew in suits worked the rig's frame with cutters and drills, and ore came back aboard in loads. The storm's arrival moved sooner."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:derelict_cargo_pod.passed",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 24,
+          "fit": 18
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "pried the pod open",
+            "severity": "minor",
+            "problem": "Prying adds a tactic the GDD doesn't name for the pod.",
+            "fix": "Describe the crew getting into the pod without naming a method."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "carried them to the shuttle",
+            "severity": "minor",
+            "problem": "The crew heads to the shuttle, but another hazard may follow, so this implies the trip ends.",
+            "fix": "End on the cargo being secured, not on a return to the shuttle."
+          }
+        ],
+        "reason": "The line fits the pod but sends the crew toward the shuttle, though a passed line must allow another hazard to follow (A.8). Pried open is a tactic the GDD doesn't name (W8). It is also generic, with little pod-specific detail.."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "scores": {
+          "world": 19,
+          "voice": 24,
+          "form": 23,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "falling plating",
+            "severity": "major",
+            "problem": "Falling plating and the pod shifting add objects and a mechanism the GDD doesn't name.",
+            "fix": "Describe the failure without inventing a mechanism, e.g. say only that the pod gave way."
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the cargo was lost",
+            "severity": "major",
+            "problem": "This implies the whole haul was lost; only this hazard's share is lost and earlier cargo is kept.",
+            "fix": "Say the crew left with what they already had, or that this share was lost."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "dug deeper into it",
+            "severity": "minor",
+            "problem": "This is mechanics wording echoing the push action, and it implies a tactic.",
+            "fix": "Use plain physical description of the pod."
+          }
+        ],
+        "reason": "The cargo-lost wording contradicts 2.9, since only this share is lost and earlier cargo stays. The falling plating is an invented mechanism (W8), and the line reads as mechanics-speak (G1)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.aborted",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 16
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "left the pod as they found it",
+            "severity": "minor",
+            "problem": "Generic, with no sensory detail about the pod, and it doesn't say they keep what they already collected.",
+            "fix": "Add what the pod looks like and note that the crew keep their earlier cargo."
+          }
+        ],
+        "reason": "Accurate and safe, but stripped of detail the slot invites. It adds nothing a player could picture, and it omits that earlier cargo is kept."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.setup",
+        "scores": {
+          "world": 19,
+          "voice": 23,
+          "form": 22,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "stands on a ridge, its lamp blinking",
+            "severity": "minor",
+            "problem": "The ridge and the lamp are terrain and objects the GDD doesn't name.",
+            "fix": "Describe the beacon's own look and sound without adding a ridge or lamp."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "Its antenna turns slowly, and a faint tone repeats from the casing.",
+            "severity": "minor",
+            "problem": "The antenna and casing are mechanisms the GDD doesn't name for the beacon.",
+            "fix": "Keep to the beacon's blinking and tone as the hazard itself."
+          }
+        ],
+        "reason": "The setup is evocative and in present tense, but the ridge, lamp, antenna and casing are invented details (W8). It also says nothing to show this is a storm-tracking beacon beyond its name."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.passed",
+        "scores": {
+          "world": 21,
+          "voice": 24,
+          "form": 23,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The beacon's dish kept turning as the crew worked at its base.",
+            "severity": "minor",
+            "problem": "The dish and working at its base are invented parts and tactics.",
+            "fix": "Describe the beacon without adding a dish or a tactic."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "walked back",
+            "severity": "major",
+            "problem": "Sends the crew back, but another hazard may follow a passed one.",
+            "fix": "End on the cargo being loaded, with no return."
+          }
+        ],
+        "reason": "Walking back implies the mission is ending, which a passed line cannot do because another hazard may follow (A.8). The dish is an invented part (W8). It also says nothing of the beacon's storm-tracking nature."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "scores": {
+          "world": 19,
+          "voice": 23,
+          "form": 23,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "its mast came down",
+            "severity": "major",
+            "problem": "A mast collapsing is an invented object and mechanism of failure.",
+            "fix": "Describe the failure without a specific structure falling."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "pushed on at the beacon",
+            "severity": "minor",
+            "problem": "Uses the push mechanic's wording in narration.",
+            "fix": "Describe what happened physically."
+          }
+        ],
+        "reason": "The falling mast adds a cause and a structure the GDD doesn't name (W8). Pushed on is mechanics talk in narration (G1). The injury and the crew leaving with what they already had are correct."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.aborted",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 24,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "on its ridge",
+            "severity": "minor",
+            "problem": "The ridge is a terrain feature the GDD doesn't name.",
+            "fix": "Drop the ridge."
+          },
+          {
+            "rule": "4.9",
+            "quote": "walked back to the shuttle",
+            "severity": "minor",
+            "problem": "Does not say that earlier cargo is kept.",
+            "fix": "Add that the crew keep what they collected."
+          }
+        ],
+        "reason": "A clear abort that fits the slot, but the ridge is an invented terrain feature (W8). It is thin on beacon detail and does not show cargo kept."
+      },
+      {
+        "lineId": "event:E1.intro",
+        "scores": {
+          "world": 16,
+          "voice": 22,
+          "form": 16,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "Wayfarer can answer the call",
+            "severity": "major",
+            "problem": "Wayfarer is given no article, which reads as broken English.",
+            "fix": "Use 'the ship' or phrase it so the name works."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "its work lamps out",
+            "severity": "minor",
+            "problem": "Work lamps are an invented detail for the rig.",
+            "fix": "Describe the dark rig without lamps."
+          },
+          {
+            "rule": "2.14 C5",
+            "quote": "adrift and dark",
+            "severity": "minor",
+            "problem": "Adrift and dark describes the rig's state and implies a cause, while the choices call it a wreck with no cause given.",
+            "fix": "Describe the rig as seen, without implying how it came to be there."
+          },
+          {
+            "rule": "2.14 W1",
+            "quote": "a mining rig",
+            "severity": "major",
+            "problem": "The GDD names stranded miners; a rig adrift with no people mentioned is a different premise, and the line never mentions miners.",
+            "fix": "Mention the stranded miners the title names."
+          }
+        ],
+        "reason": "The intro never mentions the stranded miners, which is the event's premise (W1, 2.11). Wayfarer without an article reads oddly (W6), and the lamps and adrift state add invented details (W8, C5)."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "scores": {
+          "world": 17,
+          "voice": 20,
+          "form": 15,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W1",
+            "quote": "Kade, a pilot, boarded Wayfarer",
+            "severity": "minor",
+            "problem": "Missing article for the ship name reads awkwardly; the spec allows Wayfarer or the ship.",
+            "fix": "Use 'the ship'."
+          },
+          {
+            "rule": "2.14 G6",
+            "quote": "while the storm's arrival slipped sooner",
+            "severity": "minor",
+            "problem": "Slipped sooner is slightly off, since the arrival moves sooner, not slips.",
+            "fix": "Say the storm's arrival moved sooner."
+          },
+          {
+            "rule": "2.14 W1",
+            "quote": "The rescue went through.",
+            "severity": "major",
+            "problem": "The line does not say the miners were rescued; the other miners must not be mentioned again, but the text sets no clear outcome.",
+            "fix": "State plainly that Kade was taken aboard."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "took a place with the crew",
+            "severity": "minor",
+            "problem": "Vague phrase.",
+            "fix": "Say Kade joined the crew."
+          }
+        ],
+        "reason": "Awkward ship-name usage (W6) and the vague opening weaken the result, though no numbers appear (G6). It should say plainly that Kade joined and that the storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E1.B.result",
+        "scores": {
+          "world": 19,
+          "voice": 23,
+          "form": 19,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Crew in suits worked the rig's frame with cutters and drills",
+            "severity": "minor",
+            "problem": "Cutters and the frame are tools and parts the GDD doesn't name, though generic gear is allowed.",
+            "fix": "Keep to generic tools and omit the frame."
+          },
+          {
+            "rule": "2.14 G6",
+            "quote": "ore came back aboard in loads",
+            "severity": "minor",
+            "problem": "Loads is vague but gives no number, so it is fine; the concern is mild.",
+            "fix": "Say ore came aboard."
+          }
+        ],
+        "reason": "The line fits the choice and uses no numbers (G6). Cutters and the rig's frame go slightly beyond the GDD (W8), and it lacks a crew-voiced tone."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "May an event refer to Wayfarer without an article, given W6 says use Wayfarer or the ship?",
+        "whyItMatters": "Writers use the bare name in ways that read as broken English."
+      },
+      {
+        "question": "Can passed and aborted hazard lines mention the shuttle trip at all?",
+        "whyItMatters": "Another hazard may follow, so the line should avoid implying the trip ends."
+      }
+    ]
+  }
+}

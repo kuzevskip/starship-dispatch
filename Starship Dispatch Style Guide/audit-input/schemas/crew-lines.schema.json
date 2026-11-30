@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "starship-dispatch/crew-lines.schema.json",
+  "title": "Starship Dispatch crew lines",
+  "description": "Content file read by the game's content loader. Placeholders such as {crewmate} are filled in by the game.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "game",
+    "contentType",
+    "schemaVersion",
+    "gddVersion",
+    "generatedAt",
+    "generator",
+    "placeholders",
+    "lines"
+  ],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "provenance",
+        "loreVerified",
+        "sources"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "enum": [
+            "ai-generated",
+            "gdd-fixed",
+            "default-template"
+          ]
+        },
+        "loreVerified": {
+          "type": "boolean"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "game": {
+      "const": "Starship Dispatch"
+    },
+    "contentType": {
+      "const": "crewLines"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "gddVersion": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "generator": {
+      "type": "string"
+    },
+    "placeholders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "speakerId",
+          "kind",
+          "action",
+          "memoryType",
+          "tone",
+          "text",
+          "provenance",
+          "loreVerified",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "speakerId": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "action",
+              "memory",
+              "refusal",
+              "backstory"
+            ]
+          },
+          "action": {
+            "enum": [
+              "push_deeper",
+              "proceed",
+              "abort",
+              null
+            ]
+          },
+          "memoryType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tone": {
+            "enum": [
+              "blunt",
+              "wry",
+              "anxious",
+              "warm",
+              "haunted"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provenance": {
+            "enum": [
+              "ai-generated",
+              "gdd-fixed",
+              "default-template"
+            ]
+          },
+          "loreVerified": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

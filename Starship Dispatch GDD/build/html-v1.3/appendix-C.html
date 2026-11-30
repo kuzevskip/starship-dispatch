@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Starship Dispatch — GDD v1.3 — Appendix C — Schedule (7 Weeks)</title><style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-left { content: "Starship Dispatch · Game Design Document v1.3"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --accent: #2f5d9f; --ink: #1f2430; --muted: #5b6577; --line: #d5dbe5; --soft: #f5f7fb; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); background: #fff; margin: 0; }
+h1, h2, h3, h4 { color: #16233b; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+h2 { font-size: 19pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4pt; margin: 0 0 12pt; break-before: page; page-break-before: always; }
+h3 { font-size: 12.5pt; margin: 18pt 0 6pt; }
+p { margin: 0 0 7pt; }
+p:has(+ table), p:has(+ ul), p:has(+ ol), p:has(+ pre), p:has(+ blockquote), p:has(+ .figure) { break-after: avoid; page-break-after: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 2pt 0; }
+ul, ol { break-inside: avoid; page-break-inside: avoid; }
+li > ul, li > ol { margin: 2pt 0; }
+strong { color: #111a2e; }
+hr { display: none; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 11pt; font-size: 8.4pt; line-height: 1.36; }
+th, td { border: 1px solid var(--line); padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eaf0f8; color: #16233b; font-weight: 700; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+table.long { break-inside: auto; page-break-inside: auto; }
+thead { display: table-header-group; }
+table:not(:has(thead)) th, table:not(:has(thead)) td { padding: 3pt 6pt; }
+table:not(:has(thead)) td:first-child { width: 22%; }
+blockquote { margin: 8pt 0 10pt; padding: 7pt 11pt; background: var(--soft); border-left: 3px solid var(--accent); color: #27324a; break-inside: avoid; }
+blockquote p:last-child { margin-bottom: 0; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; background: #f1f3f7; padding: 0 1.5pt; border-radius: 3px; }
+pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 6px; padding: 7pt 10pt; font-size: 7.6pt; line-height: 1.32; white-space: pre-wrap; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 10pt; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.figure { margin: 8pt 0 10pt; break-inside: avoid; }
+.figure svg { width: 100%; height: auto; display: block; }
+
+.cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; page-break-after: always; }
+.cover .eyebrow { font-size: 10pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-top: 30mm; }
+.cover h1 { font-size: 40pt; margin: 6pt 0 4pt; color: #101a2f; border: none; }
+.cover .subtitle { font-size: 16pt; color: var(--muted); margin-bottom: 14pt; }
+.cover .meta { font-size: 10.5pt; color: var(--ink); border-top: 2px solid var(--accent); padding-top: 9pt; display: inline-block; }
+.cover .note { font-size: 10pt; color: var(--muted); margin-top: 8pt; }
+.cover .contents h4 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 6pt; }
+.cover .contents ol, .cover .contents ul { font-size: 10.5pt; margin-bottom: 10pt; }
+.cover .contents .small { font-size: 9pt; color: var(--muted); }
+
+.appx-head { border-bottom: 2px solid var(--accent); padding-bottom: 8pt; margin-bottom: 14pt; }
+.appx-head .eyebrow { font-size: 9pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.appx-head h1 { font-size: 22pt; margin: 4pt 0 0; }
+.appx-head .meta { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+</style></head><body>
+<header class="appx-head">
+  <div class="eyebrow">Starship Dispatch · Game Design Document v1.3</div>
+  <h1>Appendix C — Schedule (7 Weeks)</h1>
+  <div class="meta">Appendix to the Starship Dispatch Game Design Document · November 2026</div>
+</header><p><strong>Capacity:</strong> 1 developer, 6 build weeks after this document, about 15 hours per week (about 90 hours in total). The development agents write most of the code; these hours cover reviewing their work, setup, deployment, playtests and debugging.</p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Work</th>
+<th>Agent used</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 ✔</td>
+<td>GDD v0.1</td>
+<td>—</td>
+<td>Submitted</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Shared rules module + tests (Appendix A); Bridge, Scan, Dispatch, Report and Crew screens with sped-up timers; tutorial and Okafor's backstory</td>
+<td>Builder</td>
+<td><strong>Sectors 1–2 playable with the rules version</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Slice test</strong> (start of week) with 3–5 players on the rules version; then Ktor + SQLite backend, AI pipeline (4.6) with call logging, Crew Agent behind the AI switch</td>
+<td>Builder</td>
+<td>Slice test results (4.7); Crew Agent votes in the game</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Paired prompt tests; tune the Crew Agent; escalation decision if needed</td>
+<td>Evaluator, Builder</td>
+<td><strong>Crew Agent passes all tests</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sectors 3–5 and events E3–E6; balance simulation and tuning. Recruits (with E1–E2) and upgrades only if the week is on schedule</td>
+<td>Builder, Balance Simulator</td>
+<td>Simulator targets met</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Backend deployed to a small cloud VM; APK shared with testers; "shuttle home" and "returning early" notifications; full playtest with 5 people; final prompt test pass</td>
+<td>Builder, Evaluator, Balance Simulator</td>
+<td>Feature complete; playtest done</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Fixes from the playtest; buffer; final submission</td>
+<td>Builder</td>
+<td>Submitted</td>
+</tr>
+</tbody>
+</table>
+<p><strong>If behind schedule, cut in this order</strong> (each frees time in Weeks 2–5). At 15 hours a week, cuts 1 and 2 are expected unless the earlier weeks go well:</p>
+<ol>
+<li>Recruits and their 2 events (Kade, Mira)</li>
+<li>Upgrades</li>
+<li>Sector 5 (the run ends at the 3→4 jump)</li>
+<li>The Bonded state</li>
+<li>Events E4–E6</li>
+</ol>
+<p><strong>Minimum shippable build</strong> (also in 1.5): Sectors 1–3, the 4 starting crew, the rules version plus the Crew Agent behind the AI switch, the tutorial, and the Crew Log.</p>
+<p><strong>Never cut:</strong> the Crew Agent, the memory system and memory-aware fallback rules, the Crew Log, the AI pipeline checks and logging, the prompt tests, the ship-time storm, win/loss, and the basic "shuttle home" notification.</p>
+</body></html>

@@ -1,0 +1,292 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:collapsing_shaft.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Collapsing shaft: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew turned back at the collapsing shaft, and the shuttle returned with what they had already collected."
+      },
+      {
+        "lineId": "hazard:drill_failure.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Drill failure: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew freed the jammed bit and got the drill turning again. They got past the drill failure and collected this hazard's share."
+      },
+      {
+        "lineId": "hazard:drill_failure.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "failed",
+          "job": "Mission report line for the Drill failure: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The drill failed. {crewmate} was hurt, the hazard's share was lost, and the shuttle returned with what it already carried."
+      },
+      {
+        "lineId": "hazard:drill_failure.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Drill failure",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Drill failure: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew left the stalled drill and returned to the shuttle, keeping what they had already collected."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Burrowing predators",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "aborted",
+          "job": "Mission report line for the Burrowing predators: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew backed away from the rippling ground and returned to the shuttle, keeping what they had already collected."
+      },
+      {
+        "lineId": "hazard:swarm_nest.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Swarm nest",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "passed",
+          "job": "Mission report line for the Swarm nest: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew got past the swarm nest and collected this hazard's share."
+      },
+      {
+        "lineId": "hazard:swarm_nest.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Swarm nest",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Swarm nest: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The nest reacted. {crewmate} was hurt, this hazard's share was lost, and the crew returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:territorial_beast.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "passed",
+          "job": "Mission report line for the Territorial beast: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew got past the territorial beast and collected this hazard's share."
+      },
+      {
+        "lineId": "hazard:radiation_spike.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Radiation spike: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew got past the radiation spike and collected this hazard's share."
+      },
+      {
+        "lineId": "hazard:radiation_spike.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "aborted",
+          "job": "Mission report line for the Radiation spike: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew turned back at the radiation spike and returned to the shuttle, keeping what they had already collected."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:collapsing_shaft.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Neutral past-tense report. It says they turned back and the shuttle returned with what was already collected, which matches the abort rule (2.9, A.2). No violations."
+      },
+      {
+        "lineId": "hazard:drill_failure.passed",
+        "scores": {
+          "world": 20,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "freed the jammed bit and got the drill turning again",
+            "severity": "minor",
+            "problem": "This invents a specific cause and action (a jammed bit freed) that the GDD does not establish.",
+            "fix": "Use generic outcome wording, such as the crew got past the drill failure, without the invented jam and repair."
+          }
+        ],
+        "reason": "The passed line stays open for a following hazard and is neutral in tone. The jammed-bit detail is invented specificity (W8), though sensory detail about an existing hazard is allowed. The last sentence also restates the first."
+      },
+      {
+        "lineId": "hazard:drill_failure.failed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "The line is past tense and plain. It says the injury, loses only this hazard's share, and the shuttle returns with what it already carried, as 2.9 and A.3 require. The placeholder is used correctly."
+      },
+      {
+        "lineId": "hazard:drill_failure.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "The line gives a plain past-tense report of turning back and keeping what was collected. The drill is generic work gear (G5). No violations."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.aborted",
+        "scores": {
+          "world": 23,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "rippling ground",
+            "severity": "minor",
+            "problem": "The sensory detail adds a description of how the predators appear that the GDD does not establish, though it is plausible for an existing hazard.",
+            "fix": "Keep the sensory detail minimal or tie it directly to burrowing, or drop it."
+          }
+        ],
+        "reason": "The line is a neutral past-tense abort report that matches the slot. The rippling-ground image is minor illustrative detail within W8 limits."
+      },
+      {
+        "lineId": "hazard:swarm_nest.passed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Neutral past-tense line that does not end the mission, so another hazard can follow. No violations."
+      },
+      {
+        "lineId": "hazard:swarm_nest.failed",
+        "scores": {
+          "world": 22,
+          "voice": 25,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "The nest reacted.",
+            "severity": "minor",
+            "problem": "It is vague and implies an intent or cause for the failure that the report does not state, and it does not say the crew failed the hazard.",
+            "fix": "State plainly that the crew failed to get past the swarm nest."
+          }
+        ],
+        "reason": "The outcome fields are all present: injury, share lost, and the crew returning. The opening sentence is vague (G1) and does not clearly state failure, which weakens the player's read of what happened."
+      },
+      {
+        "lineId": "hazard:territorial_beast.passed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "The line is a neutral past-tense report that leaves room for a following hazard. No violations."
+      },
+      {
+        "lineId": "hazard:radiation_spike.passed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "A neutral past-tense report that leaves room for a following hazard. No violations."
+      },
+      {
+        "lineId": "hazard:radiation_spike.aborted",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "A plain past-tense report of turning back, returning, and keeping the collected cargo, matching the abort rule (2.9). No violations."
+      }
+    ],
+    "openQuestions": []
+  }
+}

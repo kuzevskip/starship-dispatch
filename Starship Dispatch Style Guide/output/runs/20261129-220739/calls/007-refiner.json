@@ -1,0 +1,474 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 3 of 3, the last before this line is escalated to the developer: you may rewrite the sentence, but keep its job, placeholders, person and limit.",
+    "lines": [
+      {
+        "lineId": "event:E1.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A distress beacon pulses on the long-range board, reporting stranded miners. The signal is thin and steady, and every minute spent answering it is a minute the storm gains.",
+        "score": 67,
+        "reason": "The beacon and stranded miners are GDD-supported and the present tense fits. The closing clause on storm timing breaks G6's framing and overstates the cost; reword it as the storm's arrival moving sooner.\n",
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "",
+            "severity": "major",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out)."
+          },
+          {
+            "rule": "2.14 G6",
+            "quote": "every minute spent answering it is a minute the storm gains",
+            "severity": "minor",
+            "problem": "Describes storm timing as the storm gaining, not the storm's arrival moving sooner, and implies a per-minute cost the GDD does not state (choice A costs 2h, C nothing).",
+            "fix": "Say that answering the signal moves the storm's arrival sooner."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "A distress beacon pulses on the long-range board. Stranded miners wait beside their wrecked rig. The ship can answer the call, salvage the rig, or hold its course.",
+            "score": 64
+          },
+          {
+            "text": "A distress beacon sounds in Sector 2. It signals from stranded miners and a wrecked rig. Wayfarer can rescue them, salvage the rig, or ignore the call.",
+            "score": 63
+          }
+        ]
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Rescue them",
+          "effects": "Kade joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Rescue them' (past tense, no numbers)."
+        },
+        "text": "The miners climbed aboard, worn and quiet. Kade joined the crew, and the storm's arrival moved sooner.",
+        "score": 67,
+        "reason": "W1 is broken: the line has the other miners climb aboard, but only Kade joins and no passenger system exists. Remove the miners and state that Kade joined and the storm's arrival moved sooner (W1, W8).\n",
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "",
+            "severity": "major",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out)."
+          },
+          {
+            "rule": "2.14 W1",
+            "quote": "The miners climbed aboard, worn and quiet.",
+            "severity": "major",
+            "problem": "Brings the other miners aboard, but only Kade joins; after rescue the other miners must not be mentioned and no passengers exist.",
+            "fix": "Drop the miners boarding and say only that Kade joined the crew."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "worn and quiet",
+            "severity": "minor",
+            "problem": "Invents a demeanor for the miners, which are people with no established state.",
+            "fix": "Remove the description of the miners."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The miners were taken aboard. Kade joined the crew, and the storm's arrival moved sooner.",
+            "score": 64
+          },
+          {
+            "text": "Kade joined the crew, and the storm's arrival moved sooner.",
+            "score": 65
+          }
+        ]
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The beacon's pulse faded behind the ship, and the crew held their course. Nothing changed.",
+        "score": 74,
+        "reason": "The line states plainly that the crew ignored the beacon and nothing changed, in past tense with no numbers. It leaves the miners' fate unstated, as C5 requires.\n",
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "",
+            "severity": "major",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out)."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew ignored the beacon and moved on. The ship held its course.",
+            "score": 68
+          },
+          {
+            "text": "The crew left the beacon unanswered. The storm's arrival stayed where it was.",
+            "score": 68
+          }
+        ]
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Search the wreck",
+          "effects": "Mira joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Search the wreck' (past tense, no numbers)."
+        },
+        "text": "The crew searched the dark, silent wreck of the medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+        "score": 73,
+        "reason": "The line does the slot's job: the search happened, Mira joined, and the storm's arrival moved sooner. 'Dark, silent' is a small unsupported embellishment under W8; otherwise it is clean and assigns no cause to the wreck.\n",
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "",
+            "severity": "major",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out)."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "dark, silent wreck",
+            "severity": "minor",
+            "problem": "Sensory detail (dark, silent) is plausible for a wreck but is not established; mild embellishment.",
+            "fix": "Use only established detail, such as the wrecked medical frigate."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew searched the wreck. Mira joined the crew, and the storm's arrival moved sooner.",
+            "score": 72
+          },
+          {
+            "text": "The crew searched the wrecked medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+            "score": 70
+          }
+        ]
+      },
+      {
+        "lineId": "event:E2.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the wrecked frigate dark and silent behind them. Nothing was gained or lost.",
+        "score": 72,
+        "reason": "The line shows the crew leaving the wreck and nothing changing, which is true to the Ignore effect. The state of the wreck is a mild embellishment (W8), and the repeated 'dark and silent' makes the line too close to E2.A.\n",
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "",
+            "severity": "major",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out)."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "dark and silent",
+            "severity": "minor",
+            "problem": "Asserts the wreck's state (dark, silent), which the GDD doesn't give.",
+            "fix": "Drop the adjectives or keep them to the wreck itself."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew left the frigate where it lay. The ship turned away, and the wreck fell behind.",
+            "score": 67
+          },
+          {
+            "text": "The crew left the wrecked frigate alone.",
+            "score": 67
+          }
+        ]
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Restart it",
+          "effects": "+60 fuel · A random crew member is injured",
+          "job": "The result line after the player chose 'Restart it' (past tense, no numbers)."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The refinery roared back to life and fuel came through. {crewmate} was injured in the restart.",
+        "score": 64,
+        "reason": "The outcome matches E4 A (fuel gained, a crew member injured), uses {crewmate}, and has no numbers. The line should not tie the injury to the restart mechanism beyond the choice itself (W8), so say plainly that {crewmate} was injured.\n",
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "",
+            "severity": "major",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out)."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "roared back to life",
+            "severity": "minor",
+            "problem": "Mechanical sound detail for the refinery is plausible but not established.",
+            "fix": "State that the refinery restarted without extra sound detail."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "was injured in the restart",
+            "severity": "major",
+            "problem": "Names a cause (the restart) for the injury beyond what the GDD says; E4 states only that a random crew member is injured.",
+            "fix": "State that {crewmate} was injured without a cause."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The refinery restarted. {crewmate} was injured in the restart, and the crew carried fuel back to the ship.",
+            "score": 60
+          },
+          {
+            "text": "The refinery restarted. A crew member was injured, and the crew carried fuel back to Wayfarer.",
+            "score": 50
+          }
+        ]
+      },
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the worn refinery, and the ore came away in heavy pieces.",
+        "score": 69,
+        "reason": "The line states plainly what happened: the crew stripped the refinery and got ore, in past tense without numbers. The detail about heavy pieces is a mild invention under W8.\n",
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "",
+            "severity": "major",
+            "problem": "The line named the ship Wayfarer before it was refined; keep the name (W6 allows 'Wayfarer', only 'the Wayfarer' is ruled out)."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "the ore came away in heavy pieces",
+            "severity": "minor",
+            "problem": "Invents a physical detail about how the ore was recovered that the GDD doesn't give.",
+            "fix": "Say the crew stripped the refinery and came away with ore."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew stripped the derelict refinery and brought the ore aboard the ship.",
+            "score": 69
+          },
+          {
+            "text": "The crew stripped the worn derelict refinery down to its ore and carried it back to Wayfarer.",
+            "score": 79
+          }
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "event:E1.intro",
+        "text": "A distress beacon pulses on the long-range board, reporting stranded miners. The signal is thin and steady. Answering it will move the storm's arrival sooner.",
+        "changed": "Replaced the clause about the storm gaining each minute with a statement that answering moves the storm's arrival sooner (G6); Wayfarer was not named, so W6 is satisfied."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "text": "Kade joined the crew, and the storm's arrival moved sooner.",
+        "changed": "Removed the miners boarding and their demeanor so only Kade's joining is stated (W1, W8); no ship name is used (W6)."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "text": "The beacon's pulse faded behind the ship, and the crew held their course. Nothing changed.",
+        "changed": "Kept the line as is, since the only violation (W6) quotes no words and the ship is not named; no change needed."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "text": "The crew searched the wrecked medical frigate. Mira joined the crew, and the storm's arrival moved sooner.",
+        "changed": "Removed the unsupported 'dark, silent' detail so the wreck is described only as the wrecked medical frigate (W8)."
+      },
+      {
+        "lineId": "event:E2.C.result",
+        "text": "The crew left the wrecked frigate behind them. Nothing was gained or lost.",
+        "changed": "Removed 'dark and silent' as an unsupported wreck description (W8), which also separates the line from E2.A."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "text": "The refinery restarted and fuel came through. {crewmate} was injured.",
+        "changed": "Removed the 'roared back to life' sound detail and the injury's cause 'in the restart' (W8); {crewmate} stays once."
+      },
+      {
+        "lineId": "event:E4.B.result",
+        "text": "The crew stripped the derelict refinery and came away with ore.",
+        "changed": "Removed the invented 'heavy pieces' detail and the 'worn' description, keeping only the stripping and the ore (W8)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 1 of 3: make the smallest edit that fixes every listed violation. Keep everything else word for word.",
+    "lines": [
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Kade recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Not taking that angle again. {crewmate} didn't make it.",
+        "otherLinesInThisSlot": [
+          "I won't push us into another loss. Not after {crewmate}.",
+          "Turn us around. I won't lose anyone else the way I lost {crewmate}.",
+          "{crewmate} died on a push I voted for. The math changed.",
+          "We pushed, and {crewmate} died. Captain, please, let's turn back."
+        ],
+        "score": 83,
+        "reason": "Haunted tone and the placeholder are right for a memory quote. 'That angle' hints at a tactic the GDD does not establish and weakens the link to a death after the speaker's own decision (A.7). The line is reused across speakers, so it is not distinct.",
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "Not taking that angle again.",
+            "severity": "minor",
+            "problem": "'That angle' implies a tactic or cause of the death that the GDD does not name, and it does not say the push was the player's own decision.",
+            "fix": "State that the speaker pushed and {crewmate} died, with no tactic."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "Not taking that angle again. {crewmate} didn't make it.",
+            "severity": "minor",
+            "problem": "The line is also used verbatim for Mira, so it is not distinct and loses the speaker's personal voice.",
+            "fix": "Write a line specific to Kade."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Collapsing shaft: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ],
+        "score": 71,
+        "reason": "The passed line sends the crew back up and out, which could contradict a following hazard (2.9, A.8). It also adds a descent/return tactic and closing walls (W8).",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them",
+            "severity": "major",
+            "problem": "Says the crew went back up and brought the cargo out, implying the mission has ended, though another hazard may follow.",
+            "fix": "Describe getting past the shaft and collecting cargo without ending the trip."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "back up again before the walls closed in",
+            "severity": "minor",
+            "problem": "Adds a descent-and-return tactic and walls closing in, which the GDD does not name.",
+            "fix": "Keep to what the shaft itself does, like groaning and shifting."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:burrowing_predators.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Burrowing predators",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Burrowing predators: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ],
+        "score": 81,
+        "reason": "Correctly states a hurt crewmate and that the crew left with what they already had. The line is vague and ominous ('something seized') rather than a concrete observation of burrowing predators, and it adds a collapse event (W8, T2).",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "something seized {crewmate}",
+            "severity": "minor",
+            "problem": "Invents a mechanism (the predators seizing a crewmate) and 'something' is vague about the hazard.",
+            "fix": "Say what the predators did in plain terms, such as the ground collapsing under {crewmate}."
+          },
+          {
+            "rule": "2.14 T2",
+            "quote": "something seized {crewmate}, who was hurt",
+            "severity": "minor",
+            "problem": "The injury is stated vaguely, with an ominous 'something' rather than plainly.",
+            "fix": "State the injury plainly, such as '{crewmate} was hurt'."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "The earth gave way",
+            "severity": "minor",
+            "problem": "Collapse of the ground is a terrain event not named for burrowing predators.",
+            "fix": "Describe the burrowing creatures breaking the surface instead."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:territorial_beast.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Territorial beast",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Territorial beast: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ],
+        "score": 84,
+        "reason": "The line fits the failed slot, names {crewmate} and keeps the shuttle return. However, 'without warning' implies the crew's perception (G1), and 'knocked down' adds an injury mechanism (W9). Neither is serious, but both are avoidable.",
+        "violations": [
+          {
+            "rule": "2.14 W9",
+            "quote": "knocked down and hurt",
+            "severity": "minor",
+            "problem": "The injury is stated plainly, but 'knocked down' adds a specific mechanism for the injury that the GDD doesn't specify.",
+            "fix": "State the injury plainly as hurt by the beast without describing how."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "without warning",
+            "severity": "minor",
+            "problem": "Implies the crew's expectations or awareness, a thought not supplied by the state.",
+            "fix": "Drop 'without warning' and describe the charge directly."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Fuel vent eruption",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Fuel vent eruption: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ],
+        "score": 84,
+        "reason": "The line fits the slot and does not send the crew home. It adds an invented tactic (waiting out jets, a pressure cycle), which W8 and G1 disallow. Pressure is a mechanism the GDD never names.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "waited out the first jets, crossed while the vents quieted",
+            "severity": "minor",
+            "problem": "Describes a timing tactic (waiting, crossing during a lull) the GDD doesn't name.",
+            "fix": "Describe the jets and vents themselves without a crew tactic."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "before pressure built again",
+            "severity": "minor",
+            "problem": "Invents a pressure mechanism and uses mechanics-flavored narration.",
+            "fix": "Drop the pressure cycle or describe only what the vents look and sound like."
+          },
+          {
+            "rule": "A.8",
+            "quote": "took the cargo",
+            "severity": "minor",
+            "problem": "Reads as if the whole planet's cargo was collected, though only this hazard's share is taken and another hazard may follow.",
+            "fix": "Describe getting past the vents without implying the mission or the cargo is complete."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Rich deep vein: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back."
+        ],
+        "score": 88,
+        "reason": "The line has the crew return to the shuttle after passing, which contradicts A.8 since another hazard may follow. It is otherwise specific to the vein and cleanly written.",
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "returned to the shuttle",
+            "severity": "major",
+            "problem": "A passed line can't send the crew home, because another hazard may follow on the same planet.",
+            "fix": "End on the vein being cut and loaded without returning to the shuttle."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ],
+        "score": 86,
+        "reason": "The line says the haul was lost, which contradicts 2.9 and the slot job: only this hazard's share is lost. 'Went deeper' is also a mechanic implying a push, though a failure can follow any vote. The injury is stated plainly.",
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "the haul was lost",
+            "severity": "major",
+            "problem": "Implies the whole haul was lost, but only this hazard's share is lost and the shuttle keeps what it already had.",
+            "fix": "Say this hazard's share was lost, or that the shuttle came home with what it already had."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ],
+        "score": 83,
+        "reason": "The cargo-lost wording contradicts 2.9, since only this share is lost and earlier cargo stays. The falling plating is an invented mechanism (W8), and the line reads as mechanics-speak (G1).",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "falling plating",
+            "severity": "major",
+            "problem": "Falling plating and the pod shifting add objects and a mechanism the GDD doesn't name.",
+            "fix": "Describe the failure without inventing a mechanism, e.g. say only that the pod gave way."
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the cargo was lost",
+            "severity": "major",
+            "problem": "This implies the whole haul was lost; only this hazard's share is lost and earlier cargo is kept.",
+            "fix": "Say the crew left with what they already had, or that this share was lost."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "dug deeper into it",
+            "severity": "minor",
+            "problem": "This is mechanics wording echoing the push action, and it implies a tactic.",
+            "fix": "Use plain physical description of the pod."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "setup",
+          "job": "Mission report line for the Storm-tracking beacon: what the crew find (present tense)"
+        },
+        "text": "A storm-tracking beacon stands on a ridge, its lamp blinking. Its antenna turns slowly, and a faint tone repeats from the casing.",
+        "otherLinesInThisSlot": [
+          "Dust sifts from the tunnel ceiling and loose rock clatters down the walls. The passage ahead is half buried in fresh rubble.",
+          "The vertical shaft groans. Timber supports bow inward, and the ladder rungs shake as grit streams down the walls.",
+          "The drill shudders, then grinds to a stop. A burning smell rises from the housing and the bit is jammed in the rock.",
+          "The ground ripples underfoot. Loose soil heaves in lines, and fresh mounds break the surface closer to the crew.",
+          "A papery mound clings to the rock ahead. A dark cloud hangs over it, and a steady drone fills the air.",
+          "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing.",
+          "The hand counters crackle and climb. A pale shimmer hangs over the ground, and the suit alarms begin to chirp.",
+          "Yellow clouds roll in low over the ground. Rain hisses where it lands, and pitted rock steams around the crew.",
+          "The ground trembles and the vents begin to whistle. Heat shimmers above the cracks as a sharp reek of fuel spreads.",
+          "The tunnel opens onto a thick band of bright mineral running deeper into the rock. The seam glitters under the lamps.",
+          "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded."
+        ],
+        "score": 83,
+        "reason": "The setup is evocative and in present tense, but the ridge, lamp, antenna and casing are invented details (W8). It also says nothing to show this is a storm-tracking beacon beyond its name.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "stands on a ridge, its lamp blinking",
+            "severity": "minor",
+            "problem": "The ridge and the lamp are terrain and objects the GDD doesn't name.",
+            "fix": "Describe the beacon's own look and sound without adding a ridge or lamp."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "Its antenna turns slowly, and a faint tone repeats from the casing.",
+            "severity": "minor",
+            "problem": "The antenna and casing are mechanisms the GDD doesn't name for the beacon.",
+            "fix": "Keep to the beacon's blinking and tone as the hazard itself."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "passed",
+          "job": "Mission report line for the Storm-tracking beacon: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back.",
+        "otherLinesInThisSlot": [
+          "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "The crew pried the pod open, hauled out its contents and carried them to the shuttle."
+        ],
+        "score": 85,
+        "reason": "Walking back implies the mission is ending, which a passed line cannot do because another hazard may follow (A.8). The dish is an invented part (W8). It also says nothing of the beacon's storm-tracking nature.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The beacon's dish kept turning as the crew worked at its base.",
+            "severity": "minor",
+            "problem": "The dish and working at its base are invented parts and tactics.",
+            "fix": "Describe the beacon without adding a dish or a tactic."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "walked back",
+            "severity": "major",
+            "problem": "Sends the crew back, but another hazard may follow a passed one.",
+            "fix": "End on the cargo being loaded, with no return."
+          }
+        ],
+        "previousAttempts": []
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "text": "I voted to push, and {crewmate} died. I'm done pushing blind, Captain.",
+        "changed": "Replaced 'that angle' with a plain statement that Kade voted to push and {crewmate} died, and gave it Kade's own voice (A.7, T3)."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "text": "The crew got past the groaning shaft as it shifted around them, and loaded this stretch's share of the cargo.",
+        "changed": "Removed the back-up-and-out return and the closing walls, so the trip is not ended and no tactic is added (2.9, W8)."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.failed",
+        "text": "The predators broke through the surface and {crewmate} was hurt. The crew turned back with only what they already had.",
+        "changed": "Replaced 'something seized' and the ground giving way with burrowing creatures breaking the surface, and stated the injury plainly (W8, T2)."
+      },
+      {
+        "lineId": "hazard:territorial_beast.failed",
+        "text": "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+        "changed": "Dropped 'without warning' and 'knocked down' so no perception or injury mechanism is added (G1, W9)."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.passed",
+        "text": "The vents roared and threw jets of hot vapor, and the crew got past them and loaded this stretch's share.",
+        "changed": "Removed the waiting/crossing tactic and the pressure cycle; now describes the vents themselves and only this hazard's share (W8, G1, A.8)."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.passed",
+        "text": "The crew cut into the glittering vein and loaded what they took from it.",
+        "changed": "Removed 'returned to the shuttle' so the passed line doesn't end the trip (A.8)."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "text": "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+        "changed": "Replaced 'the haul was lost' with the crew leaving with what they already had, and removed the 'went deeper' push wording (2.9)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "text": "The pod gave way. {crewmate} was hurt, and the crew left with what they already had.",
+        "changed": "Removed falling plating and 'dug deeper', and replaced 'the cargo was lost' with the crew keeping what they already had (W8, 2.9, G1)."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.setup",
+        "text": "A storm-tracking beacon blinks in the dark. A faint tone repeats from it, steady and patient.",
+        "changed": "Removed the invented ridge, lamp, antenna and casing; kept only the beacon's blinking and tone (W8)."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.passed",
+        "text": "The beacon kept blinking and its tone kept repeating as the crew got past it and loaded the cargo.",
+        "changed": "Removed the dish and base tactic and the 'walked back' return, ending on the cargo being loaded (W8, G1)."
+      }
+    ]
+  }
+}

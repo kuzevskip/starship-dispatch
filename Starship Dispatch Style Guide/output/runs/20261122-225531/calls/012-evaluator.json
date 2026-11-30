@@ -1,0 +1,517 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E3.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Ride the current",
+          "effects": "−40 fuel · The storm arrives 2h later",
+          "job": "The result line after the player chose 'Ride the current' (past tense, no numbers)."
+        },
+        "text": "Static crawled across the instruments as Wayfarer took the current. It cost fuel, and the storm's arrival moved later."
+      },
+      {
+        "lineId": "event:E3.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Stay on course",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Stay on course' (past tense, no numbers)."
+        },
+        "text": "The helm held course and the ion current passed by. Wayfarer's drive stayed even."
+      },
+      {
+        "lineId": "event:E4.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A derelict refinery drifts ahead, silent, with rust along its gantries and its control hatch ajar. The crew decide whether to bring it back to life, tear it down, or pass."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Restart it",
+          "effects": "+60 fuel · A random crew member is injured",
+          "job": "The result line after the player chose 'Restart it' (past tense, no numbers)."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Pumps shuddered and caught, and the refinery ran. {crewmate} was hurt in the restart, and the crew carried fuel back to Wayfarer."
+      },
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the refinery with cutters and drills, hauling ore back to Wayfarer in loads."
+      },
+      {
+        "lineId": "event:E4.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the refinery untouched. Wayfarer moved on and the dark structure fell behind."
+      },
+      {
+        "lineId": "event:E5.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E5",
+          "title": "Passing freighter",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Trade 60 ore for 40 fuel",
+              "effects": "+40 fuel · −60 ore"
+            },
+            {
+              "key": "B",
+              "label": "Trade 40 fuel for 80 ore",
+              "effects": "−40 fuel · +80 ore"
+            },
+            {
+              "key": "C",
+              "label": "Decline",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A freighter passes close to Wayfarer, its hull patched and its drive loud, and signals an offer to trade. The crew can swap ore for fuel, fuel for ore, or decline."
+      },
+      {
+        "lineId": "event:E5.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E5",
+          "title": "Passing freighter",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Trade 60 ore for 40 fuel",
+              "effects": "+40 fuel · −60 ore"
+            },
+            {
+              "key": "B",
+              "label": "Trade 40 fuel for 80 ore",
+              "effects": "−40 fuel · +80 ore"
+            },
+            {
+              "key": "C",
+              "label": "Decline",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Trade 60 ore for 40 fuel",
+          "effects": "+40 fuel · −60 ore",
+          "job": "The result line after the player chose 'Trade 60 ore for 40 fuel' (past tense, no numbers)."
+        },
+        "text": "The crew traded ore across to the freighter and took fuel in return. The freighter pulled away afterward."
+      },
+      {
+        "lineId": "event:E5.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E5",
+          "title": "Passing freighter",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Trade 60 ore for 40 fuel",
+              "effects": "+40 fuel · −60 ore"
+            },
+            {
+              "key": "B",
+              "label": "Trade 40 fuel for 80 ore",
+              "effects": "−40 fuel · +80 ore"
+            },
+            {
+              "key": "C",
+              "label": "Decline",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Trade 40 fuel for 80 ore",
+          "effects": "−40 fuel · +80 ore",
+          "job": "The result line after the player chose 'Trade 40 fuel for 80 ore' (past tense, no numbers)."
+        },
+        "text": "The crew traded fuel across to the freighter and took ore in return. The freighter's drive roared as it departed."
+      },
+      {
+        "lineId": "event:E5.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E5",
+          "title": "Passing freighter",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Trade 60 ore for 40 fuel",
+              "effects": "+40 fuel · −60 ore"
+            },
+            {
+              "key": "B",
+              "label": "Trade 40 fuel for 80 ore",
+              "effects": "−40 fuel · +80 ore"
+            },
+            {
+              "key": "C",
+              "label": "Decline",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Decline",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Decline' (past tense, no numbers)."
+        },
+        "text": "The crew declined the trade. The freighter slid past and shrank from view."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E3.A.result",
+        "scores": {
+          "world": 17,
+          "voice": 24,
+          "form": 18,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W6",
+            "quote": "as Wayfarer took the current",
+            "severity": "major",
+            "problem": "Ship name is used without being a plain reference like 'Wayfarer' standing alone only if grammatical; here 'Wayfarer' is fine but the sentence is otherwise acceptable, yet 'Static crawled across the instruments' is invented sensory detail that adds a cause/effect not in the GDD.",
+            "fix": "Remove the invented static detail or tie sensory detail strictly to the ship's drive noise."
+          },
+          {
+            "rule": "2.14 G6",
+            "quote": "the storm's arrival moved later",
+            "severity": "minor",
+            "problem": "Phrasing is clumsy but acceptable; it describes timing correctly, though 'moved later' is vague.",
+            "fix": "Use 'the storm's arrival moved later' with clearer subject, e.g. 'the storm's arrival slipped later'."
+          }
+        ],
+        "reason": "The line correctly avoids numbers and frames the storm timing as arrival moving later (G6). The 'Static crawled across the instruments' detail is invented ship-instrument sensory detail with no GDD basis (W8), and 'It cost fuel' is fine. Tighten the sensory detail to existing ship noise or drives (W7/W8)."
+      },
+      {
+        "lineId": "event:E3.B.result",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 23,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The helm held course and the ion current passed by.",
+            "severity": "minor",
+            "problem": "'The helm' implies a ship station not named in the GDD, and the current 'passing by' is invented outcome detail.",
+            "fix": "Say the ship stayed on course without naming a helm."
+          }
+        ],
+        "reason": "The line says nothing false about the effects (no effect) and avoids numbers (G6). 'The helm' edges toward an unnamed room or station (W8), and the drive staying even is harmless sensory detail. Minor tweak only."
+      },
+      {
+        "lineId": "event:E4.intro",
+        "scores": {
+          "world": 17,
+          "voice": 23,
+          "form": 22,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "with rust along its gantries and its control hatch ajar",
+            "severity": "minor",
+            "problem": "Invented physical detail of the refinery (control hatch ajar) could imply prior human presence or events; it hints at a cause for the derelict.",
+            "fix": "Keep description to generic worn industrial detail without implying how it was left."
+          },
+          {
+            "rule": "2.14 C5",
+            "quote": "silent",
+            "severity": "minor",
+            "problem": "'Silent' echoes the storm-captured ships going silent (W2) and may suggest a cause for the derelict.",
+            "fix": "Use a neutral descriptor like 'dark' or 'idle'."
+          },
+          {
+            "rule": "2.14 G2",
+            "quote": "The crew decide whether to bring it back to life, tear it down, or pass.",
+            "severity": "minor",
+            "problem": "Frames the crew's decision as narration of choices, and 'bring it back to life' is figurative; also the injury risk of restart isn't signaled.",
+            "fix": "State the options plainly in operational terms."
+          }
+        ],
+        "reason": "The intro is present tense and in character, but invented detail like the hatch ajar and 'silent' leans toward implying a cause or history for the derelict (W8, C5). Keep the description to generic worn gear and plain options."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "scores": {
+          "world": 21,
+          "voice": 23,
+          "form": 22,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Pumps shuddered and caught, and the refinery ran.",
+            "severity": "minor",
+            "problem": "Pump behavior is invented mechanism detail, though plausible worn industrial tech.",
+            "fix": "Keep to the restart succeeding without specific mechanisms."
+          }
+        ],
+        "reason": "The line states the restart, the injury via the supplied {crewmate} placeholder and the fuel gain without numbers, matching E4A. Pump detail is slight invented sensory flavor (W8) but within worn-tech tone. Acceptable with minor trimming."
+      },
+      {
+        "lineId": "event:E4.B.result",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 23,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 G4",
+            "quote": "hauling ore back to Wayfarer in loads",
+            "severity": "minor",
+            "problem": "'Cutters' and 'in loads' add tools not in the GDD list; the generic gear allowance covers tools and drills, so 'cutters' is borderline.",
+            "fix": "Use 'tools and drills' only."
+          }
+        ],
+        "reason": "The result conveys stripping for ore with no numbers (G6), past tense. 'Cutters' is a small invented tool; use generic tools. Otherwise clean."
+      },
+      {
+        "lineId": "event:E4.C.result",
+        "scores": {
+          "world": 23,
+          "voice": 25,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Plain past-tense report, no numbers, correctly shows nothing happened. The ship name is used without 'the' (W6)."
+      },
+      {
+        "lineId": "event:E5.intro",
+        "scores": {
+          "world": 21,
+          "voice": 23,
+          "form": 22,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 W4",
+            "quote": "signals an offer to trade",
+            "severity": "minor",
+            "problem": "Implies communication from the freighter crew, which is human so allowed, but 'signals an offer' is slightly invented behavior.",
+            "fix": "State only that the freighter is offering a trade."
+          }
+        ],
+        "reason": "The intro is present tense and lays out the three choices clearly. The freighter is human-built (W4) with worn tech (W7), fitting. Only a minor invention in 'signals an offer'."
+      },
+      {
+        "lineId": "event:E5.A.result",
+        "scores": {
+          "world": 22,
+          "voice": 24,
+          "form": 23,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "Past tense, no numbers, and it shows ore going out and fuel coming in matching choice A. The freighter pulling away is mild sensory detail within W8 limits."
+      },
+      {
+        "lineId": "event:E5.B.result",
+        "scores": {
+          "world": 22,
+          "voice": 24,
+          "form": 23,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "Correctly reports the fuel-for-ore trade with no numbers (G6), past tense. The freighter drive noise matches 'noisy drives' (W7)."
+      },
+      {
+        "lineId": "event:E5.C.result",
+        "scores": {
+          "world": 23,
+          "voice": 25,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Plain past-tense declination with no numbers and no invented facts. Clearly signals no effect, fitting choice C."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Does a ship or ion-current event line count as 'naming a room' if it refers to the helm or instruments?",
+        "whyItMatters": "W8 forbids adding rooms beyond those the GDD names, and the GDD names none besides the Medbay, Shuttle Bay and Fuel Refinery."
+      },
+      {
+        "question": "Is 'cutters' acceptable as generic work gear in event text?",
+        "whyItMatters": "G5 lists suits, lamps, tools, drills and the shuttle for hazard text, but event text has no stated gear list."
+      }
+    ]
+  }
+}

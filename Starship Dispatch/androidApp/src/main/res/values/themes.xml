@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's window theme, after the splash. Compose draws everything; this only sets the window color. -->
+    <style name="Theme.StarshipDispatch" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/steel_900</item>
+    </style>
+
+    <!-- Splash (GDD v1.5, 2.3): the title mark on steel grey, via the system splash API. -->
+    <style name="Theme.StarshipDispatch.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/steel_900</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_title_mark</item>
+        <item name="postSplashScreenTheme">@style/Theme.StarshipDispatch</item>
+    </style>
+</resources>

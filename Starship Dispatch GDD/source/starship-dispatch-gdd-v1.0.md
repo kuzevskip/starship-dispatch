@@ -1,0 +1,1048 @@
+# Starship Dispatch — Game Design Document
+
+**Version 1.0** · Final capstone version · Revises v0.1 using an agent stress test and instructor feedback (Section 5)
+
+---
+
+## 1. Executive Summary
+
+Starship Dispatch is a **mobile idle crew-management RPG**. You command a spaceship fleeing a deadly storm and send small crews down to planets on timed missions to bring back fuel, but the crew decide for themselves what to do when things go wrong. Reach the fifth sector before the storm catches you to win. You lose if the storm reaches you or your whole crew dies.
+
+### 1.1 Core Experience
+
+**What the player does:** The player sends small crews on timed planet missions to gather fuel and outrun a storm, choosing who goes together, who leads, and what order they get.
+
+**The moment that makes it worth playing:** A shuttle returns, and the report shows a crew member **acting against their usual personality because of something that happened to them earlier**, and saying why.
+
+> Okafor is Reckless and pushes deeper whenever he can. In Sector 3, his push got Reyes killed. Now, in Sector 4, facing a territorial beast, Vasquez votes to push deeper, but Okafor, who leads the shuttle, votes **Abort** and protects Vasquez: *"Not losing another one. Not like Reyes."* The shuttle comes home early and empty-handed, and the report marks his vote: *acted against type — remembers Reyes.*
+
+This is the game's single AI-driven key moment. Every run starts with Okafor already carrying one loss, so the player sees this kind of moment in the first five minutes (2.2).
+
+**The agent behind it:** the **Crew Agent**, which decides what one crew member does at a hazard, in character and shaped by their memories.
+
+Every other part of the design, and the whole Technical Strategy (Section 4), exists to make this moment work.
+
+### 1.2 At a Glance
+
+| | |
+|---|---|
+| **Title** | Starship Dispatch |
+| **Genre** | Idle crew-management RPG |
+| **Platform** | Android (built so iOS can be added later) |
+| **Controls** | Taps only: every action is a button or a choice from a list. The player never types text |
+| **Session length** | 3–10 minutes, as often as the player likes |
+| **Run length** | Up to about 18 hours of ship time (1–3 days of real time, depending on how often the player plays) |
+| **Win** | Reach Sector 5 (Haven) |
+| **Lose** | The void storm enters the ship's sector, or every crew member is dead |
+| **Core loop** | Scan → Dispatch → Wait → Collect → Upgrade → Jump (2.1) |
+| **AI agents** | 4 types (4.2). **In the game:** the Crew Agent, which decides what one crew member does when a mission goes wrong. **For development:** Builder, Evaluator and Balance Simulator |
+| **AI model and cost** | Claude Haiku 5.5 · about 1 cent per run (4.3) |
+| **Built with** | Kotlin Multiplatform + Compose Multiplatform (app), Ktor + SQLite (backend), Claude API (4.5) |
+| **Team and time** | 1 developer, 6 build weeks, about 15 hours per week (Appendix C) |
+
+### 1.3 Core Idea
+
+Each crew member has a fixed personality trait, a memory of what has happened to them, and feelings toward their crewmates. When a mission goes wrong, **they decide for themselves**: push deeper, proceed, abort, or protect a crewmate. That changes what the mission brings back, who gets hurt, and **how long the shuttle is away**. The storm only moves while shuttles are out, so time on a planet is time the storm gains, but the player can put the game down at any time without falling behind.
+
+The player never controls a mission. Their power is **choosing who goes together, who leads, and what order to give them**. The skill the game tests is learning each crew member, and noticing when they change.
+
+### 1.4 With and Without AI
+
+The crew can be run by rules or by AI agents. Rules decide what each crew member **can** do in both versions. Everything else in the game is the same.
+
+| | Without AI | With AI |
+|---|---|---|
+| **Crew decisions** | Trait rules, plus one fixed reaction for each type of strong memory | Weighs trait, memories, relationships, the order, the cargo so far and the ship's situation together |
+| **Strong memories** | Always trigger the same reaction when they apply | May or may not change the decision, depending on the situation; when they do, the crew member says why |
+| **Learning the crew** | The player learns a rule table | The player learns people: consistent, but responsive to context |
+| **Quotes in reports** | Fixed line per action and memory type: *"Not again."* | In character, naming the specific memory: *"Not like Reyes."* |
+| **Hazards, outcomes, memories, relationships** | Rules | Same rules |
+
+The rules set the limits of what a crew member can do. The AI decides what they actually do in a specific situation, and explains it in their own voice.
+
+### 1.5 Capstone Scope
+
+**In this build:**
+- The Crew Agent, with memory-aware fallback rules
+- Okafor's backstory memory and a 2-mission tutorial
+- Relationships, Captain's Orders, voting and a player-chosen leader
+- Ship-time storm, planet depletion, Deep Scan, Rest and recall
+- 5 sectors, 2 planet types, 12 hazards and 6 sector events
+- 4 starting crew plus 2 recruits, and 3 upgrades (recruits and upgrades are the first cuts if time runs short)
+- Template reports with the crew's quotes, and an end-of-run Crew Log
+
+**Not in this build** (wishlist, Appendix E):
+- Rift Expansion (alternate route)
+- Narrator agent
+- Void Crystals (special resource)
+- Level 2 upgrades
+- Real-time storm mode
+- Carry-over between runs
+- iOS release and player accounts
+
+The development schedule, cut list and minimum build are in **Appendix C**.
+
+### 1.6 Technical Approach in Brief
+
+- **One agent in the game, rules in charge.** The Crew Agent (Claude Haiku 5.5) chooses among the actions the rules allow. A Kotlin rules engine decides outcomes, cargo and time (3.2, 4.5).
+- **Four agent types in total.** One in the game and three development agents, each with a defined input, output format and done criterion (4.2).
+- **Players never wait.** All of a mission's AI calls start at launch and finish within seconds. Results are revealed when the shuttle returns, 10–90 minutes later (4.4).
+- **It never breaks.** Every reply is checked before use. If the AI is unavailable, memory-aware fallback rules keep each character consistent (3.5, 4.6).
+- **About 1 cent per run,** with a daily per-player cap so costs can't run away (4.3).
+- **Tested early.** A playable slice is tested with real players, and paired prompt tests check that memories, not randomness, change decisions (4.7).
+
+---
+
+## 2. Game Mechanics
+
+### 2.1 Core Loop
+
+1. **Scan:** Arrive in a sector and see 4 planets. A Deep Scan reveals more, at a cost in ship time.
+2. **Dispatch:** Choose 1–3 crew, a leader and an order, then launch a shuttle.
+3. **Wait:** The mission runs for 10–90 minutes, or shorter or longer depending on what the crew decide.
+4. **Collect:** Read the mission report and receive rewards.
+5. **Upgrade:** Spend ore on the ship.
+6. **Jump:** When every shuttle is home, spend fuel to move to the next sector.
+
+Steps 2–5 repeat until the player has enough fuel to jump. **The void storm advances 1 sector for every 4 hours of ship time.** Ship time only runs while shuttles are out (2.10).
+
+### 2.2 Player Experience
+
+**First session (5 minutes): the tutorial.**
+The player meets the 4 crew and flies two short scripted missions while the storm waits:
+1. Okafor leads Reyes to a 1★ fuel planet with **"Bring it home"**. Okafor pushes deeper; they bring back 30 fuel instead of 20, a little late. *Lesson: the crew make their own choices, and choices cost time.*
+2. Okafor leads Lin to a 1★ ore planet. At a cave-in, Reckless Okafor votes **Abort**: *"Not again. Not like Tomas."* The report marks *acted against type — remembers Tomas*, and the Crew screen shows his backstory: he lost his last Pilot, Tomas, at a cave-in. *Lesson: the crew remember, and memories change them.*
+
+**Typical session (Sector 2).**
+
+> Storm: arrives in 2h 40m of ship time. Fuel: 110 / 150 to jump.
+>
+> A shuttle returned early. At an acid storm, Lin voted Abort (*"This is madness."*) but Okafor led and pushed deeper (*"Deeper. We need this."*). They didn't get past it: no ore, and Lin is injured for 2 hours. The report shows **Lin → Okafor: Distrust**. They won't fly together until it eases.
+>
+> The player needs 40 fuel. They send Reyes and Vasquez to a 2★ fuel planet with "Bring it home" and must pick a leader. Vasquez (Greedy) only pushes on rich planets, so he would play it safe. Reyes (Loyal) follows the order and pushes for the extra fuel. The player makes Reyes leader, accepting the risk for a chance at 60 fuel, and buys the Medbay so Lin heals in 1 hour.
+
+**The moment Okafor changes (Sectors 3–4).**
+
+> Okafor's memory of Tomas fades after Sector 2, and in Sector 3 he's his old self again. He leads Reyes to a 4★ ore planet and pushes deeper at a swarm nest. They don't get past it, and Reyes is killed. The report gives the loss its own line: *Reyes was killed at the swarm nest. Okafor will remember this.*
+>
+> In Sector 4, the player sends Okafor and Vasquez to a 4★ fuel planet with "Bring it home", expecting both to push. Partway through, the alert appears: *"Shuttle 1 is returning early."* At a territorial beast, Vasquez voted Push deeper, but Okafor led, voted **Abort** and protected Vasquez: *"Not losing another one. Not like Reyes."* The shuttle came back after 15 minutes with no fuel and no one hurt. Vasquez is **shielded** (+1 toward Okafor), and because they turned back at the first hazard, the planet is still there. The player now has to decide who finishes it, and whether Okafor should lead again.
+
+**What the player thinks about between sessions:**
+*"Who can fly with Okafor now, and should he lead? Do I let Vasquez lead that 4★ ore run? Is a Deep Scan worth an hour of storm? Should I recall shuttle 2 and jump now?"*
+
+### 2.3 What the Player Sees
+
+| Screen | What's on it | What the player does |
+|---|---|---|
+| **Bridge** (home) | Storm bar ("arrives in 2h 40m of ship time"; *"Storm holding: no shuttles out"* when idle), fuel ("110 / 150 to jump"), ore, shuttle slots with countdowns and **Recall** buttons, **Rest** and **Jump** buttons (both need every shuttle home; Rest shows its storm cost). The alert *"Shuttle 2 is returning early"* appears when a crew turns back | Checks status, recalls shuttles, rests, jumps |
+| **Scan** | Planet cards: resource, danger ★, planned duration, first hazard icon; visited planets greyed out. **Deep Scan** button (shows "+1h storm") | Picks a planet, or scans for more |
+| **Dispatch** | Crew portraits with trait icons; injured crew greyed out with a timer; crew in Distrust can't be selected together, and one says why (*Lin: "I'm not flying with him."*). **Leader** picker (highest rank by default). Safety % for the first hazard, assuming the leader's usual action, plus a risk label on 4–5★ planets (*"2 hazards · crew can die"*). 3 order buttons. A warning if the mission could outlast the storm. **Launch** | Picks crew, leader and order; launches |
+| **Mission Report** | Each hazard with every crew member's vote and one-line quote; the leader's decision; tags: **Disobeyed**, **Acted against type — remembers [name]**, **Shielded**; cargo, time away, injuries, deaths, relationship changes; a line when a strong memory forms (*"Okafor will remember this."*) | Learns how the crew behaved |
+| **Crew** | Portrait, class, trait, rank, relationships (Bonded, Strained, Distrust), and *"What Lin remembers"* (5 memory lines; strong memories highlighted with when they fade) | Studies the crew before choosing |
+
+### 2.4 Player Actions
+
+| Action | Outcome | Decision it creates |
+|---|---|---|
+| **Scan / Deep Scan** | 4 planets per sector; each Deep Scan adds 2 more and moves the storm 1 hour (only with every shuttle home) | Is another option worth an hour of storm? |
+| **Dispatch** | Launches a shuttle with 1–3 crew, a leader and an order | Who goes, who leads, what to prioritize |
+| **Collect** | Applies the report's cargo, injuries, memories and relationship changes | What did the crew show about themselves? |
+| **Recall** | The shuttle turns back as if the crew had aborted at their next hazard (A.9) | Cut a mission short to save time |
+| **Rest** | Ship time jumps to the next injured crew member's recovery (only with every shuttle home) | Heal now, at a cost in storm time? |
+| **Choose an event option** | Applies the option's listed effects (A.10) | Resources vs. storm time vs. crew |
+| **Upgrade** | Buys one of 3 modules with ore | Which advantage first? |
+| **Jump** | Spends fuel and moves to the next sector (needs every shuttle home) | Leave now, or gather more first? |
+
+Every action is a button or a choice from a list; **the player never types text**. This keeps the game quick to play one-handed, and it means nothing the player does can change what an AI agent is told (4.5).
+
+Any action that would (or, for a launch, could) let the storm reach the ship asks for confirmation first: *"This ends the run."*
+
+### 2.5 Planets
+
+| Danger | Planned duration | Fuel | Ore | Hazards |
+|---|---|---|---|---|
+| 1★ | 10 min | 20 | 30 | 1 |
+| 2★ | 20 min | 40 | 60 | 1 |
+| 3★ | 40 min | 90 | 135 | 2 |
+| 4★ | 60 min | 150 | 225 | 2 |
+| 5★ | 90 min | 240 | 360 | 2 |
+
+- Rewards per minute rise with danger, so the risky planets are worth considering.
+- **Danger by sector:** Sector 1: 1–3★ (no deaths possible) · Sector 2: 2–4★ · Sectors 3–4: 3–5★.
+- Each planet offers fuel or ore and **can be visited once**. A planet whose mission was aborted at its first hazard stays available.
+- The planet card shows the **first hazard's category**. The second hazard on 3–5★ planets is revealed in the report.
+- Each sector always offers enough fuel to progress, and its hazards are chosen to test the crew's memories and relationships (A.6).
+
+### 2.6 Crew
+
+**Starting crew:**
+
+| Name | Class | Trait | Rank |
+|---|---|---|---|
+| Reyes | Pilot | Loyal | 2 |
+| Okafor | Soldier | Reckless | 3 |
+| Lin | Medic | Cautious | 1 |
+| Vasquez | Engineer | Greedy | 2 |
+
+**Recruits** (one sector event each; maximum crew: 6): **Kade**, Pilot, Reckless, Rank 1 · **Mira**, Medic, Loyal, Rank 2.
+
+**Classes:**
+
+| Class | Strength |
+|---|---|
+| Pilot | Counters Environmental hazards. A shuttle without a Pilot is more dangerous. |
+| Soldier | Counters Fauna hazards |
+| Engineer | Counters Structural hazards; +20% ore |
+| Medic | Halves the chance that an injured crew member dies |
+
+**Traits** never change:
+
+| Trait | How they tend to act |
+|---|---|
+| Reckless | Pushes deeper; ignores "Nobody gets hurt" |
+| Cautious | Aborts on dangerous planets or when a crewmate is lying injured on the ship |
+| Greedy | Pushes deeper only when the prize is big: 3★+ planets and Opportunity hazards |
+| Loyal | Follows the captain's order; protects friends |
+
+**Leader:** The player picks the leader of each shuttle. The leader decides when the crew disagree, and a higher-ranked leader makes the shuttle safer (A.1). So choosing a leader is a trade-off: experienced Okafor makes the mission safer but pushes deeper; Lin aborts more often but adds little safety. Other votes still matter: each crew member decides whether to protect someone, and being overruled on a call that then fails hurts how they feel about the leader.
+
+**Relationships:** The player sees four states: **Bonded** (safer together), neutral, **Strained** (one bad experience), and **Distrust** (they refuse to fly together). Shared success and protection build trust; overruled calls that go wrong and injuries caused by a crewmate's push damage it. Bad feelings ease with time and with each jump (A.4).
+
+**Memory:** Each crew member remembers their **5 most recent important events**, shown on the Crew screen. Most memories only nudge how a crew member acts. **Strong memories**, such as a crewmate dying after their decision, can make a crew member act against their personality, but only in situations the memory applies to, and only through the end of the next sector after it formed. A reversal is a chapter in a character's story, not a permanent personality change.
+
+**Backstory:** Every run, Okafor starts with one strong memory: *"Tomas died at a cave-in. I pushed us deeper."* It applies at Structural hazards and fades after Sector 2.
+
+### 2.7 Hazards
+
+| Category | Hazards | Countered by |
+|---|---|---|
+| Structural | Cave-in, collapsing shaft, drill failure | Engineer |
+| Fauna | Burrowing predators, swarm nest, territorial beast | Soldier |
+| Environmental | Radiation spike, acid storm, fuel vent eruption | Pilot |
+| Opportunity | Rich deep vein, derelict cargo pod, storm-tracking beacon | No one |
+
+**Opportunity hazards test greed.** Proceeding passes without a safety check. Pushing deeper triggers a normal safety check and doubles the share if passed. Getting past the **storm-tracking beacon** (any action but Abort) also delays the storm by half the planet's planned duration.
+
+### 2.8 Captain's Orders
+
+| Order | Meaning |
+|---|---|
+| **Bring it home** | Cargo comes first |
+| **Nobody gets hurt** | Safety comes first |
+| **Your call** | The crew decide freely |
+
+If the leader's decision goes against the order (aborting under "Bring it home", pushing under "Nobody gets hurt"), the report marks the leader **Disobeyed**. If a strong memory drove that decision, the report shows **Acted against type — remembers [name]** instead.
+
+### 2.9 What Happens on a Mission
+
+A shuttle carries **1–3 crew**. The player doesn't watch the mission; they launch it and read what happened when it returns.
+
+**Cargo is earned hazard by hazard.** A planet's reward is split evenly between its hazards. The crew collect a hazard's share only by getting past it.
+
+At each hazard, every crew member votes for one action, and **the leader's vote is what happens**:
+
+| Action | Cargo | Risk | Time |
+|---|---|---|---|
+| **Push deeper** | This hazard's share ×1.5, if they get past it | Safety −10% | This part of the trip takes 25% longer |
+| **Proceed** | This hazard's share, if they get past it | Normal | Normal |
+| **Abort** | Nothing more; keep what's already collected | No risk | The shuttle turns back; this part takes half the time |
+| **Protect a crewmate** *(optional, alongside any vote)* | — | If someone is injured, the protector takes it instead. If the leader aborts while protecting someone, that crewmate is **shielded** | — |
+
+- If a hazard goes badly, its share is lost, one crew member is **injured** (out for 2 hours of ship time), and the shuttle comes home with what it already had.
+- On 4–5★ planets, an injured crew member can **die**.
+- **Solo flights:** the crew member leads themselves, can't protect anyone, and flies at −10% safety. Their relationships don't change.
+- **When results take effect:** The game works out the whole mission at launch but keeps it sealed. Cargo, injuries, deaths, memories and relationship changes take effect **when the shuttle returns**. If the crew turn back early, the Bridge countdown changes at the moment they turn around.
+
+Exact numbers are in Appendix A.
+
+### 2.10 Void Storm, Ship Time and Jumping
+
+**The storm homes in on energy signatures:** shuttle drives, scan pulses and Medbay cycles. A powered-down ship is hard to find. So the game measures time in **ship time**, which:
+- **runs only while at least one shuttle is out.** With no shuttles out, the storm holds, and so do injury timers;
+- jumps forward **1 hour per Deep Scan**, and to the next recovery when the player **Rests**. Both need every shuttle home and move the storm by the same amount.
+
+Several shuttles out at once share the same ship time, so the Shuttle Bay upgrade gets more done before the storm arrives.
+
+**The storm:**
+- starts **1.5 sectors behind** the ship and advances **1 sector for every 4 hours** of ship time. The ship must leave Sector 4 within 18 hours of ship time.
+- doesn't move during the 2-mission tutorial.
+- **Away from the game:** missions finish in real time while the app is closed, and ship time only runs while they're out. The game can only be lost while the player is away if they confirmed a launch after the storm warning.
+
+**Jumping:**
+
+| Jump | 1→2 | 2→3 | 3→4 | 4→5 |
+|---|---|---|---|---|
+| Fuel cost | 125 | 150 | 175 | 200 |
+
+The full run needs **650 fuel**. Every shuttle must be home to jump; any shuttle can be recalled (A.9).
+
+### 2.11 Sector Events
+
+On arrival in Sectors 2, 3 and 4, the player gets one event from a pool of 6 (listed in A.10). Each has 2–3 choices with their effects shown before choosing. If the crew is down to 3 or fewer, a recruit event is drawn while a recruit is still available. If the storm is 1 sector away or closer, the event that buys storm time is drawn. Options the player can't afford, or that would let the storm reach the ship, aren't offered.
+
+> **Distress beacon: stranded miners.**
+> A) Rescue them: **Kade joins the crew**; the storm arrives **2h sooner**
+> B) Salvage their wrecked rig: **+80 ore**; the storm arrives **1h sooner**
+> C) Ignore it: nothing happens
+
+### 2.12 Upgrades
+
+| Module | Effect | Cost |
+|---|---|---|
+| Shuttle Bay | 3 shuttles at once (start: 2) | 100 ore |
+| Fuel Refinery | +20% fuel from missions | 80 ore |
+| Medbay | Injuries heal in 1 hour instead of 2 | 80 ore |
+
+The player starts with no fuel or ore and can usually afford the first upgrade in Sector 1, so the decision is **which to buy first**.
+
+### 2.13 End of Run
+
+- **Win:** ship time taken, crew alive, crew lost, and a **Crew Log** showing each crew member's strongest memory, such as *"Lin: hurt at the acid storm because Okafor pushed deeper."*
+- **Loss:** the cause (storm or crew lost), the Crew Log, and a **New Run** button.
+
+---
+
+## 3. AI Architecture
+
+The game has **one AI agent**, the Crew Agent, which creates the game's defining moment (1.1). Everything else is done by rules, because rules can do it reliably.
+
+**Rules decide** what each crew member is allowed to do, whether a hazard is survived, what it pays, how long the mission takes, which hazards appear, and what gets remembered. **The Crew Agent decides** which allowed action a crew member takes, and what they say about it. It never changes numbers directly.
+
+### 3.1 The Agent and the Rules
+
+| | Role | What the player sees |
+|---|---|---|
+| **Crew Agent** | Decides what one crew member does when a mission goes wrong, in character and shaped by their memories. One agent type, called once per crew member at each hazard | Each crew member's vote and quote in every report, and its effect on cargo, injuries and return time |
+
+**Done by rules, not agents:**
+
+| System | Why rules |
+|---|---|
+| Allowed actions | Keeps crew in character unless a strong memory applies (3.2) |
+| Hazard selection and planet generation | Simple checks on structured data (A.6) |
+| Sector events | 6 written events are enough for 3 events per run (A.10) |
+| Memory creation and fading | The Crew Agent depends on memories, so they must be reliable and testable (3.3) |
+| Cargo, time and reports | Fixed formulas (A.8) and report templates |
+
+### 3.2 Crew Agent
+
+**Role:** Decides what one crew member does when a mission goes wrong, in character and shaped by their memories.
+
+**Rules set the options; the agent chooses.** For every vote, the rules give the Crew Agent a list of **allowed actions**:
+- **Normally,** only the actions that fit the crew member's trait (A.5). A Reckless crew member can push deeper or proceed, but not abort.
+- **When a strong memory applies,** it adds exactly the action it justifies. The agent decides whether the memory changes this decision; if it does, the quote must name what they remember.
+
+So **out-of-character choices can only come from memories**, never from random AI inconsistency.
+
+| Strong memory | Applies when | Adds the action |
+|---|---|---|
+| A crewmate died after my decision (also Okafor's backstory) | A hazard of the same category, with a crewmate aboard | **Abort**, and protecting others |
+| I disobeyed an order and a crewmate was hurt | The order is "Bring it home" or "Nobody gets hurt" | **The action the order calls for** |
+
+Normal memories (being overruled, injured, shielded, a big haul) only shape quotes and lean a choice within the trait's allowed actions.
+
+**What the AI adds:** A rule can make a Reckless character abort after causing a death, and the version without AI does exactly that (3.5). The Crew Agent adds judgment and voice: it weighs memories, relationships, the order, the cargo collected and the fuel situation together; it decides whether a memory really matters in this moment; and it explains its choice in character.
+
+**Why each crew member gets their own call:** Each crew member decides **without seeing the others' votes**, so disagreements come from their own trait and memories. The leader's vote decides the action, and the results change relationships, which in turn decide who can fly together.
+
+### 3.3 Crew Memory (Rules)
+
+The rules record memories when a shuttle returns. **Memories follow the decision that was actually carried out**, not just a crew member's own vote:
+
+| Who | Gets |
+|---|---|
+| The leader, and anyone who voted for the action taken | Responsibility for its result (e.g. a strong memory if a crewmate died after a push) |
+| Anyone whose vote was overruled | "Overruled by [leader]" (normal); if the call then hurt them, "Hurt by [leader]'s push" (normal) |
+| A crewmate who was protected or shielded | "Protected by [name]" (normal) |
+
+- Each memory is structured data (type, strength, sector, hazard and category, crewmate). The Crew screen shows it as a line: *"Reyes died at the swarm nest. I pushed us deeper."* The Crew Agent receives the structured version (Appendix B).
+- **Fading:** a strong memory stays strong through the end of the sector after the one where it formed, then becomes normal.
+- Each crew member keeps 5 memories, strong ones kept first. All types are in A.7.
+
+### 3.4 How the Parts Fit Together
+
+1. **Player** scans a new sector. **Rules** choose each planet's hazards, planting situations where strong memories apply.
+2. **Player** picks crew, a leader and an order, then launches.
+3. For each hazard, **rules** work out each crew member's allowed actions, and the **Crew Agent** votes for each of them, without them seeing each other's votes.
+4. **Rules** apply the leader's decision, check whether the hazard is survived, and calculate cargo and time. Step 3 repeats for the next hazard if the mission continues.
+5. **Rules** seal the outcome until the shuttle's return time.
+6. When the shuttle returns, **rules** apply cargo, injuries, memories and relationship changes, and build the report from templates and the crew's quotes.
+7. **Player** reads the report.
+
+The new memories from step 6 feed into steps 1 and 3 for every mission after this one.
+
+### 3.5 The Game Without the AI Layer
+
+The version without AI (1.4) replaces the Crew Agent with rules: the trait's usual choice, plus one fixed reaction for each strong memory when it applies (A.5), with a fixed quote per action and memory type.
+
+Because the fallback rules also react to strong memories, **a crew member's story stays consistent during an AI outage.** A traumatized Okafor doesn't suddenly turn Reckless again because the AI is unavailable. This version is used three ways:
+1. It's the first playable build, and the build used for the slice test (4.7).
+2. It's the engine of the Balance Simulator (4.8).
+3. It takes over if the AI is unavailable. Those missions show a **"Comms static"** icon.
+
+**How the AI layer is attached:** Crew decisions sit behind one interface, `CrewDecider`, with two implementations: the rules version and the Crew Agent. Both return the same data type and receive the same allowed actions, so the rules engine works identically with either. A single configuration setting turns the AI on or off, and every agent call is wrapped so any failure falls back to the rules for that decision only.
+
+---
+
+## 4. Technical Strategy
+
+### 4.1 Built Around One Moment
+
+The technical plan is designed around making the game's defining moment (1.1) work: **a crew member acts against their personality because of a memory, and says why.** These conditions must all be true:
+
+| For this moment to work… | How | How we test it |
+|---|---|---|
+| Crew act **in character** unless a memory applies | Only in-character actions are allowed unless a strong memory applies (3.2) | Guaranteed by the allowed-action list; variation within in-character choices measured (4.7) |
+| A strong memory **changes the decision** | Structured memories with an "applies now" flag in the input (Appendix B) | Paired tests with and without the memory (4.7) |
+| The quote **names the memory** | The prompt requires it when a memory changed the vote | Checked in the paired tests (4.7) |
+| It happens **early and often enough**, but stays a surprise | Okafor's backstory; hazards planted where memories apply; memories fade after the next sector | First change by the end of Sector 2 in ≥80% of runs; 2–5 per run (4.8) |
+| Players **notice and understand** it | "Acted against type" tag; a report line when a strong memory forms; the Crew Log | Playable slice test with players (4.7) |
+| It **never breaks the game** | Stop-reason check, structured output, reply checking, memory-aware fallback (4.6) | ≥98% of decisions made by AI (4.4) |
+| The player **never waits** | Calls start at launch; one 30-second deadline per mission (4.4) | Report ready before the shuttle returns |
+| It's **affordable** | Haiku 5.5 with thinking off; a daily attempt budget (4.2, 4.3) | About $0.01 per run (4.3) |
+
+### 4.2 Agents
+
+**There are 4 agent types: 1 runs in the game, 3 help build it.** The Crew Agent is a single agent type, called once for each crew member at each hazard. Planning is done by the developer, not by an agent.
+
+| Agent | Input | Output and format | Done when |
+|---|---|---|---|
+| **Crew Agent** (in the game, Claude Haiku 5.5) | One crew member's situation at one hazard: the input contract in B.1 | **JSON**, schema in B.3: `action` (one of the allowed actions for this call), `protect` (a crewmate's name or `null`), `reason` (in-character quote, ≤ 80 characters) | The reply passes the stage 6–7 checks (4.6) within the mission's 30-second deadline |
+| **Builder** (development, Claude Code) | One task from the week's checklist, plus the GDD sections it cites | **Kotlin source and unit tests (kotlin.test)**, committed as one Git commit per task, titled with the section it implements (e.g. *"A.9 Recall keeps resolved hazards"*) | All tests pass and the developer has reviewed the diff |
+| **Evaluator** (development, Claude Code) | A Crew Agent prompt version and the 20 test scenarios (`eval/scenarios.json`) | **`eval/results-vN.json`** (one record per call: scenario ID, with or without memory, action, quote, stop reason, pass) and **`eval/report-vN.md`** (one row per test: pass mark, result, pass/fail) | All 4 pass marks in 4.7 are met, or the report lists each failing scenario |
+| **Balance Simulator** (development, Claude Code) | The rules module and the tuning values file (`balance/values.json`) | **`balance/runs-<date>.csv`** (one row per run: result, cause, sectors reached, crew alive, deaths, memory-driven changes, downtime %) and **`balance/summary-<date>.md`** (each 4.8 metric against its target, plus up to 3 proposed value changes) | Every 4.8 target is met, or the summary proposes a change for each miss |
+
+**The developer stays in control:** they review every Builder commit, approve every prompt change after reading the Evaluator's report, and approve every tuning change the Balance Simulator proposes. Development agents run under the developer's Claude Code plan, not the game's API budget. **When each is used:** Builder in Weeks 2–7, Evaluator in Weeks 4 and 6, Balance Simulator in Weeks 5–6 (Appendix C).
+
+**Crew Agent call settings:**
+
+| Setting | Value | Why |
+|---|---|---|
+| Model | `claude-haiku-5-5` | Fastest and cheapest; the decision is short and well defined |
+| Thinking | Off (Haiku 5.5 allows this at effort `high` or below) | Thinking tokens are billed as output and add latency |
+| Output | Structured output; the action list in the schema is built for each call from the allowed actions | The model can only choose actions the rules allow |
+| Stop reason | Checked before parsing | Refusals and `max_tokens` cut-offs are exceptions to structured output; Haiku 5.5 has no server-side refusal fallback, so the fallback rules are the safety net |
+| `max_tokens` | 150 | A reply is about 80 tokens; a small cap limits cost |
+| Timeout | 6 s per call, within the mission's 30-second deadline and shared retry budget | Keeps a whole mission under 30 s |
+
+**If the Crew Agent fails the tests in 4.7:** (1) improve the prompt; (2) turn on adaptive thinking at `low` effort on Haiku 5.5, estimated at +200 output tokens per call; (3) switch to `claude-sonnet-5-5` at `low` effort, at about 20× the cost per run (4.3).
+
+### 4.3 Token Budget and Cost
+
+**What the capstone actually costs:**
+
+| Activity | Volume | Haiku 5.5 | If escalated to Sonnet 5.5 |
+|---|---|---|---|
+| Prompt test passes (4.7) | 15 passes × 280 calls | $0.50 ($0.25 with the Batch API) | $10.08 ($5.04 with the Batch API) |
+| Simulated AI runs | 3 runs × 3 tuning rounds | $0.09 | $1.73 |
+| Full playtest | 5 testers × 2 runs | $0.10 | $1.92 |
+| **Total** | about 5.0M tokens | **under $1** | **under $15** |
+
+The slice test runs on the rules version, so it uses no API calls.
+
+**Per call and per run** (Anthropic list prices, October 2026: Haiku 5.5 $0.10 input / $0.50 output per million tokens; Sonnet 5.5 $2.00 / $10.00):
+
+| Call | Input tokens | Output tokens | Cost per call | Calls per run | Cost per run |
+|---|---|---|---|---|---|
+| Crew Agent vote | 800 | 80 | $0.00012 | ~80 | **≈ $0.01** |
+
+- About 70,000 tokens per run, or 3,500 per mission (about 4 votes).
+- Escalation step 2 (thinking at `low`): about $0.018 per run (~2×). Step 3 (Sonnet 5.5): about $0.19 per run (~20×).
+
+**Illustrative only: AI cost if the game were released.** This is not part of the capstone. Assumptions: list prices above; API cost only (no hosting); each active player plays the equivalent of **1 full run per day**, an upper bound, since a run lasts 1–3 days.
+
+| Monthly AI cost (USD) | Haiku 5.5 (the plan) | Sonnet 5.5 (only if escalation step 3) |
+|---|---|---|
+| Per active player | $0.29 | $5.76 |
+| 1,000 active players | $288 | $5,760 |
+| 10,000 active players | $2,880 | $57,600 |
+
+The daily attempt budget caps any single player at about **$0.79 per month** on Haiku, however much they play. On Haiku the AI costs about 1 cent per player per day, which is why Haiku is the target and the prompt test results (4.7) are the main cost decision.
+
+**Cost controls:**
+- **Small prompts:** a 1,000-token cap per call and exactly 5 structured memories per crew member.
+- **Cheapest model that passes the tests:** Haiku 5.5 with thinking off; escalate only if 4.7 requires it.
+- **Daily attempt budget:** 150 API attempts per player per day, **retries included** (a normal run uses about 80). Above it, the fallback rules take over.
+- **Shared retry budget:** at most 2 retries per mission.
+- **Batch API** for test passes that don't need instant results (half price).
+- **No AI where rules work:** allowed actions, hazards, events, memories, cargo, time and reports are all rules.
+
+**Checking projections against reality:** the `agent_calls` log (4.6) records real token use for every attempt. After each test round, actual tokens per run are compared with this section, and the budget is updated if they differ by more than 20%.
+
+### 4.4 Technical Requirements and Constraints
+
+**Requirements:**
+
+| Area | Requirement |
+|---|---|
+| Device | Android 8.0 (API 26) or newer; internet connection to launch missions |
+| Backend | One Ktor server on a small cloud virtual machine, SQLite, HTTPS |
+| Distribution | Debug APK shared with testers through a direct download link |
+| AI | Claude API account; the API key is stored only on the backend |
+| Data | No personal data is collected; nothing that identifies a player is sent to Claude |
+
+**Constraints:**
+
+| Constraint | Limit or target | Design response |
+|---|---|---|
+| **Development capacity** | 1 developer, 6 build weeks, about 15 hours per week (about 90 hours in total) | Rules-first build; the slice test early in Week 3; recruits and upgrades built only if Week 5 is on schedule; a defined minimum build (Appendix C) |
+| **API rate limits** | Set by the account's usage tier. Capstone peak: about 30 requests per minute (5 playtesters launching at once) | Backend queue; votes for one hazard sent together; confirm the account's real limits before AI integration begins |
+| **Context window** | Model limit: 1M tokens. Our cap: **1,000 input tokens per call** (average about 800) | Every call is stateless, so nothing builds up; 5 memories per crew member; a test measures prompt size with the API's token-counting endpoint |
+| **Processing latency** | **One 30-second deadline per mission**; 6 s per call; **2 retries shared by the whole mission**. Worst case: 2 hazards × (6 s + 6 s retry) = 24 s | All calls start at launch; the shortest mission is 10 minutes; no "speed up" button; votes unfinished at the deadline use the fallback rules |
+| **Output size** | `max_tokens` 150; quote ≤ 80 characters | Short replies keep cost and latency low and fit the report screen |
+| **Refusals and cut-offs** | No usable vote | The stop reason is checked before parsing; it counts as a failed attempt |
+| **Availability** | ≥98% of crew decisions made by AI | Retries within the shared budget, then memory-aware fallback with the "Comms static" icon |
+| **Cost** | 150 API attempts per player per day, retries included: at most about $0.026 per player per day | Attempts counted from the call log; above the budget, the fallback rules take over |
+
+**Constraints that became features:**
+- **Latency → missions are timers.** The AI has minutes to think, and results are revealed when the shuttle returns. The *"returning early"* alert turns a technical event into a story beat.
+- **Context cap → crew remember only 5 things,** strong memories first, so they remember what matters.
+- **Cost and capacity → one agent in the game, everything else rules.** This is what led to building the game around a single defining moment.
+
+### 4.5 System Architecture
+
+| Part | Technology | Responsibility |
+|---|---|---|
+| **Mobile app** | Kotlin Multiplatform + Compose Multiplatform (Android build) | Screens, countdown timers, local notifications. Holds no API key and doesn't decide outcomes |
+| **Backend** | Ktor (Kotlin) + SQLite, single server | Rules engine (final say), ship time, run state, memories, relationships, all Claude API calls, reply checking, call logging |
+| **Shared module** | Kotlin + kotlinx.serialization | Data models and JSON contracts used by app and backend; rules engine; safety formula (the app only previews safety %) |
+| **AI** | Claude API via the official Anthropic Java SDK (called from Kotlin) | The Crew Agent |
+
+Starship Dispatch doesn't use Unity or Unreal. Its "game engine" is the **Kotlin rules engine** plus the **Compose client** that renders the game state; the AI pipeline (4.6) delivers typed game objects into that engine.
+
+- Players are identified by an anonymous device ID, which is never sent to Claude. There are no accounts.
+- **The player never types text,** so nothing the player does can manipulate an agent's prompt.
+
+### 4.6 AI Pipeline: From Game State to Game Engine
+
+Every mission follows the same path. Each stage has a fixed input and output format, and every failure is detected and recorded rather than ignored.
+
+| # | Stage | Input → Output | If it fails |
+|---|---|---|---|
+| 1 | **Trigger:** player taps Launch | Tap → `LaunchRequest` JSON (`planetId`, `crewIds`, `leaderId`, `order`) | App shows "No connection"; nothing is launched |
+| 2 | **Load state** | SQLite rows → `CrewContext` per crew member (applied state only; sealed results of other missions aren't visible) | Server error logged; launch rejected |
+| 3 | **Prepare the vote** (rules) | `CrewContext` + hazard → allowed actions and which memories apply | Unit-tested |
+| 4 | **Build prompt** | Input contract (B.1) → API request: fixed system prompt, crew state as compact JSON, output schema whose action list is the allowed actions | Prompt size checked against the 1,000-token cap |
+| 5 | **AI node:** Claude Haiku 5.5 | Request → response | Timeout, API error, refusal or cut-off → retry if the shared budget and deadline allow, otherwise fallback rules |
+| 6 | **Check stop reason, then parse** | Normal finish required; text → `CrewVoteDto` | Refusal, cut-off or parse error → counts as a failed attempt |
+| 7 | **Check** | `CrewVoteDto` → `CrewVote`: protected crewmate aboard, quote ≤ 80 characters, profanity filter | Counts as a failed attempt |
+| 8 | **Resolve** (rules) | All `CrewVote`s → hazard result (leader's decision, safety check, cargo, injury, time). Stages 3–8 repeat for the next hazard | Deterministic code with a seeded random generator, so failures reproduce in tests |
+| 9 | **Seal** | Mission result → saved as pending, with the return time and the turn-back time (if early) | Transaction rolled back; mission retried |
+| 10 | **Apply at return** | Pending result → cargo, injuries, deaths, memories and relationship changes become active; `MissionReport` built with its tags and memory lines | Template fallback always exists |
+| 11 | **Client** | `MissionReport` JSON → Compose screens | Report cached; shown when the app reconnects |
+
+**Data at each end of the AI node** (full contract and examples in Appendix B):
+
+**In** (B.1, B.2): the crew member, their memories (with which apply now), who's aboard and how they feel about them, the planet and hazard, the mission so far, the order, the ship's situation, and the allowed actions.
+
+**Out** (B.4):
+
+```json
+{
+  "action": "abort",
+  "protect": "Vasquez",
+  "reason": "Not losing another one. Not like Reyes."
+}
+```
+
+When the stop reason shows a normal finish, structured output guarantees valid JSON with an allowed action. Stage 7 checks what a schema can't, such as whether Vasquez is actually aboard.
+
+**Recall:** each hazard is decided at the end of its part of the trip. A recall turns the shuttle back as if the crew had aborted at their next hazard: hazards already decided keep all their results (cargo, injuries, deaths, memories), and the rest of the sealed result is discarded.
+
+**Keeping the pipeline from breaking silently:**
+- **One source of truth for every JSON format:** the shared module defines `LaunchRequest`, `CrewVoteDto` and `MissionReport` once; a format change that breaks either side fails the build, not the game.
+- **Contract tests:** recorded replies (valid, invalid, refused, cut off) run through stages 6–8 in unit tests.
+- **Every API attempt is logged** in an `agent_calls` table: mission ID, stage reached, stop reason, latency, input and output tokens, result (`ok`, `retried`, `fallback`).
+- **Failures are visible to the player:** a fallback decision shows the "Comms static" icon.
+
+### 4.7 Prompt Evaluation and Player Testing
+
+Because allowed actions keep crew in character unless a memory applies, the Evaluator measures two things **separately**: ordinary variation in AI choices, and changes caused by memories. Each prompt is run 10 times.
+
+| Test | What it checks | Pass mark |
+|---|---|---|
+| **Consistency:** 12 scenarios, no strong memory (3 per trait) | The same situation gets the same choice | Most common choice in ≥8 of 10 runs, and it is the trait's usual action |
+| **Paired memory tests:** 8 scenarios, each with and without an applying strong memory (including Okafor's backstory) | The memory changes the decision | Without: usual choice in ≥8 of 10 runs. With: the memory's action in ≥7 of 10 runs |
+| **Explanation:** the same 8 paired scenarios | A memory-driven vote's quote names the crewmate or hazard | ≥7 of 10 changed votes |
+| **Reliability:** all 280 calls | Normal stop reason; reply passes stage 7 | ≥98% |
+
+**Playable slice test (Week 3, rules version):** 4 crew, Sectors 1–2 with sped-up timers, Okafor's backstory memory, and the Crew Log. Because the rules version reproduces the reversal every time, this tests whether players **notice** the change, can **explain why** it happened, and **change their next dispatch** because of it, separately from the AI. Target: at least 3 of 5 testers say yes to each.
+
+**Full playtest (Week 6, with the Crew Agent):** asked "What was the most memorable moment?", at least 3 of 5 testers name a crew member's decision. Testers are also asked whether choosing the leader changed how they played.
+
+### 4.8 Balance Simulation
+
+The Balance Simulator plays 1,000 runs with the rules version, so it costs nothing in API calls. It reports:
+
+| Metric | Target |
+|---|---|
+| Win rate (simple-strategy bot) | 40–60% |
+| Ship time with at least one crew combination able to fly | ≥90% |
+| Downtime (no one able to fly; waiting or resting) | ≤10% of ship time |
+| Crew alive at the end of a run (average) | ≥3 |
+| First memory-driven change by the end of Sector 2 | ≥80% of runs |
+| Memory-driven changes per run | 2–5 |
+| Storm within 1 sector at the final jump | 40–60% of wins |
+
+The fallback rules always act on an applying memory, so the simulator's memory-driven counts are an **upper bound**; the paired prompt tests (4.7) measure how often the AI acts on one. If a target is missed, the first values to tune are base safety, injury duration, the chance of death, the storm's head start, and how fast bad feelings ease (Appendix A). All values in this document are starting points for this process.
+
+---
+
+## 5. What Changed and Why
+
+Version 1.0 revises v0.1 using three sources:
+
+| Source | What it contributed |
+|---|---|
+| **Agent stress test** | Six Claude subagents (Exploit Hunter, Narrative Consistency, Pacing & Flow, the Explorer, the Casual Player, Scope & Clarity Auditor) reviewed v0.1 as submitted: 60 findings, merged into 36 issues and triaged by the author (Appendix D) |
+| **Instructor feedback on v0.1** | "Surface the dev agents more and frame the scale projections so they can't be misread." |
+| **Author's decisions** | What to cut, what to bring into scope, and which findings to reject |
+
+**Main changes:**
+
+| # | Change | Why | Source |
+|---|---|---|---|
+| 1 | **7 agent types → 4**, each with input, output format and done criterion (4.2). Narrator agent removed; planning done by the developer | The "5+ agent types" red flag; development agents were described by role, not output | Scope Auditor, instructor |
+| 2 | Development agents get their own place in 4.2, the At a Glance table and the schedule | They were hard to find | Instructor, Scope Auditor |
+| 3 | The cost section leads with the real capstone cost; release projections are labelled illustrative, with assumptions stated first | The projections could be read as a launch plan | Instructor, Scope Auditor |
+| 4 | **Cut from the design** and moved to a short wishlist (Appendix E): Rift Expansion, Narrator, Level 2 upgrades | Scope creep; "cut the wishes" | Scope Auditor, author |
+| 5 | Schedule rebalanced: slice test early in Week 3 on the rules version; capacity, hosting and distribution stated; earlier cuts; a minimum build (Appendix C) | Weeks 2–3 held about three weeks of work | Scope Auditor |
+| 6 | Memories follow the decision actually carried out; each strong memory adds only its own action; one fading rule | Overruled crew learned the opposite lesson; an exploit created an "obedient" leader | Explorer, Narrative, Exploit Hunter |
+| 7 | Protecting by aborting now **shields** the crewmate (+1 trust) | The defining moment slowly turned the crew against Okafor | Narrative, Explorer, Casual Player |
+| 8 | Okafor's **backstory memory**, shown in the tutorial's second mission | The defining moment appeared in about 1 in 5 runs, mostly on day 2 | Pacing, Exploit Hunter, Casual Player |
+| 9 | Reports mark **"acted against type"** and show **"will remember this"** when a strong memory forms | The moment read as disobedience and a failed mission | Casual Player |
+| 10 | Exact rules for crew size and solo flights, recall timing, Rest and Deep Scan, Opportunity hazards, all 6 events, danger by sector, hazard repeats | Undefined outcomes and softlocks | Explorer, Exploit Hunter, Scope Auditor |
+| 11 | **The player chooses the shuttle leader** | Okafor always led and Lin never could, so orders and votes rarely mattered | Pacing, Narrative |
+| 12 | Starting values retuned: safety 70%, rewards rise with danger, bad feelings ease over time, the storm starts closer, cheaper single-level upgrades | Failure was the default, low-star planets dominated, relationships only went down | Pacing, Exploit Hunter |
+| 13 | Errors fixed: the Sector 3 scene contradicted the rules; Appendix B used the wrong jump cost; the v0.1 PDF's core-loop text pointed to the wrong section | Consistency | Narrative, author |
+
+**Not changed, with reasons:**
+- **Carry-over between runs** (Casual Player): meta-progression is beyond a 6-week solo build, and every run already ends with the Crew Log.
+- **Onboarding tips and a guided post-jump flow** (Casual Player): UI polish for the build phase, not design specification.
+- **Exact balance numbers** (Pacing, Exploit Hunter): set by the Balance Simulator (4.8); this document gives starting values.
+
+---
+
+## Appendix A — Rules Reference
+
+### A.1 Safety Check
+
+```
+Safety = 70%
+       + 20% if a crew member who counters the hazard is aboard
+       + 5% × leader's Rank
+       + 5% if a Bonded pair is aboard
+       − 8% × danger stars (+1 star if no Pilot is aboard)
+       − 10% if the crew push deeper
+       − 10% on a solo flight
+Limited to 10%–95%. Opportunity hazards: no check when proceeding.
+```
+
+**Examples:**
+- Okafor (leader, Rank 3) and Lin, 3★ ore planet, acid storm (Environmental), no Pilot: 70 + 0 + 15 − 24 − 8 = **53%**; pushing deeper: **43%**.
+- Okafor (leader) and Vasquez, 4★ fuel planet, territorial beast (Fauna, Okafor counters it), no Pilot: 70 + 20 + 15 − 32 − 8 = **65%**; pushing deeper: **55%**.
+- Okafor (leader) and Reyes, 4★, Fauna hazard: **73%** per hazard, about 53% to pass both; pushing at both: 63% each, about 40%.
+
+### A.2 Actions and Decisions
+
+| Action | Cargo | Safety | Mission | Time for this part of the trip |
+|---|---|---|---|---|
+| Push deeper | Share ×1.5 if passed (×2 at an Opportunity hazard) | −10% | Continues | ×1.25 |
+| Proceed | Share if passed | — | Continues | ×1 |
+| Abort | Nothing more; keep what's collected | No check | Ends now | ×0.5 |
+| Protect *(personal, with any vote)* | — | — | If someone is injured, the protector takes it instead | — |
+
+- **Crew size:** 1–3 per shuttle. **Leader:** chosen by the player; the leader's vote is the decision.
+- **Protect:** a crew member can't protect themselves; if several protect the same person, the highest rank does. If the leader aborts while protecting a crewmate, that crewmate is **shielded**.
+- **Solo flight:** the crew member leads, can't protect, flies at −10% safety, and their relationships don't change.
+- **Disobeyed:** the leader's decision goes against the order (Abort under "Bring it home", Push deeper under "Nobody gets hurt"). If a strong memory added that action, the tag is **Acted against type** instead, and no disobedience memory forms.
+
+### A.3 Failure, Injury and Death
+
+- **Failed check:** the share is lost; one crew member is injured (at random unless protected); the mission ends and the shuttle returns with what was collected before this hazard.
+- **Injury:** 2 hours of ship time, 1 hour with the Medbay. Recovery starts when the shuttle returns.
+- **Death (4–5★ only):** 25% chance that the injured crew member dies, 12.5% with a Medic aboard.
+
+### A.4 Relationships
+
+Each crew member has a score from −3 to +3 toward every other crew member, starting at 0. Changes apply when the shuttle returns.
+
+| Event | Change |
+|---|---|
+| Mission together with at least one hazard passed and no injury | +1 |
+| Protected by them (they took my injury) | +2 toward them |
+| Shielded by them (they aborted to protect me) | +1 toward them |
+| Overruled by the leader, and the leader's call then failed | −1 toward the leader (at most once per mission) |
+| Injured after the crew pushed deeper and I voted otherwise | −1 toward the leader |
+| Every 3 hours of ship time | Negative scores move 1 step toward 0 |
+| Each jump | All scores move 1 step toward 0 |
+
+States: **Bonded** (both scores +2 or higher) · **Strained** (either score −1) · **Distrust** (either score −2 or lower: they refuse to fly together).
+
+### A.5 Crew Rules: Allowed Actions and Fallback Votes
+
+| Trait | Allowed actions | Usual choice (fallback vote) |
+|---|---|---|
+| Reckless | Push deeper, Proceed | Push deeper |
+| Cautious | Proceed, Abort | Abort on 3★+ planets or while a crewmate is injured on the ship; otherwise Proceed |
+| Greedy | Push deeper, Proceed | Push deeper on 3★+ planets and at Opportunity hazards; otherwise Proceed |
+| Loyal | "Bring it home": Push deeper, Proceed · "Nobody gets hurt": Proceed, Abort · "Your call": all three | Push deeper · Abort on 3★+, otherwise Proceed · Proceed. Protects any Bonded crewmate aboard |
+
+**Strong memories add one action when they apply** (A.7). Without AI, the fallback vote then becomes:
+
+| Strong memory | Adds | Fallback vote |
+|---|---|---|
+| `CREWMATE_DIED_AFTER_MY_DECISION` | Abort | Abort, and protect the lowest-ranked crewmate aboard |
+| `MY_DISOBEDIENCE_HURT_CREWMATE` | The order's action | Push deeper under "Bring it home"; Abort under "Nobody gets hurt" |
+
+### A.6 Planets and Hazard Selection
+
+- **Danger by sector:** Sector 1: 1–3★ · Sector 2: 2–4★ · Sectors 3–4: 3–5★.
+- **Fuel guarantee:** each sector's first 4 planets include at least 2 fuel planets whose combined listed fuel is at least 1.5× the next jump cost. Each Deep Scan reveals 2 planets, at least one of them fuel.
+- **Hazards:** any of the 12 can appear at any danger level; danger changes the safety check, not the hazard list. When choosing hazards for a sector or a Deep Scan:
+  1. No hazard repeats in a sector until all 12 have appeared there.
+  2. For each strong memory a living crew member holds, at least one planet has a hazard of that memory's category.
+  3. If any crew member is injured or in a Distrust pair, at least one planet's first hazard is countered by that crew member's class.
+  4. All other hazards are random.
+
+### A.7 Memory Types
+
+| Type | Strength | Recorded for | Applies when (strong only) |
+|---|---|---|---|
+| `CREWMATE_DIED_AFTER_MY_DECISION` | Strong | The leader and everyone who voted Push deeper, when the crew pushed and a crewmate died. Also Okafor's backstory (Tomas, Structural) | A hazard of the same category, with a crewmate aboard |
+| `MY_DISOBEDIENCE_HURT_CREWMATE` | Strong | The leader, when they were marked Disobeyed and a crewmate was injured | The order is "Bring it home" or "Nobody gets hurt" |
+| `HURT_BY_CREWMATE_PUSH` | Normal | A crew member injured after the crew pushed when they voted otherwise | — |
+| `OVERRULED_BY` | Normal | Every voter whose vote differed from the decision | — |
+| `INJURED_AT_HAZARD` | Normal | A crew member injured in any other case | — |
+| `PROTECTED_BY` | Normal | A crew member who was protected or shielded | — |
+| `BIG_HAUL` | Normal | Everyone aboard, when the mission brought back at least 1.5× a 4–5★ planet's listed share | — |
+
+- **Fading:** a strong memory stays strong through the end of the sector after the one where it formed (Okafor's backstory: through Sector 2), then becomes normal.
+- **Limit:** 5 memories per crew member. When the list is full, the oldest normal memory is removed; if all 5 are strong, the oldest strong one is.
+
+### A.8 Cargo and Mission Return Time
+
+```
+Share per hazard = listed reward ÷ number of hazards (rounded down)
+Cargo            = sum of shares passed (×1.5 when pushed; ×2 when pushed at an Opportunity hazard)
+Time per hazard  = planned duration ÷ number of hazards
+Return time      = sum of the time for each hazard reached (×1.25 if pushed, ×0.5 if aborted)
+```
+
+The mission ends after an Abort, a failed check, or the last hazard.
+
+| Planet | What happened | Cargo | Return time |
+|---|---|---|---|
+| 4★ fuel (150, 60 min) | Aborted at the first hazard (planet stays available) | 0 | 30 × 0.5 = **15 min** |
+| 3★ ore (135, 40 min) | Pushed deeper at the first hazard and failed | 0 | 20 × 1.25 = **25 min** |
+| 3★ fuel (90, 40 min) | Proceeded past both hazards | 45 + 45 = **90** | **40 min** |
+| 3★ fuel (90, 40 min) | Pushed deeper past both hazards | 67 + 67 = **134** | 25 + 25 = **50 min** |
+| 2★ ore (60, 20 min), Opportunity hazard | Pushed deeper and passed | **120** | **25 min** |
+
+The Bridge countdown changes to the real return time at the moment the crew turn back, not at launch.
+
+### A.9 Ship Time, Tutorial, Recall and Jumping
+
+- **Ship time** runs while at least one shuttle is out. Deep Scan (+1 hour) and Rest (to the next recovery) advance it instantly and are available only with every shuttle home; Rest only when someone is injured.
+- **Confirmation:** Rest or Deep Scan that would let the storm reach the ship, and a launch whose longest possible return time (every hazard pushed) is later than the storm's arrival, ask for confirmation first. Event options that would let the storm reach the ship aren't offered (every event has a safe option).
+- **Tutorial:** two scripted missions on two fixed 1★ planets outside Sector 1's four, 2 minutes each, with fixed outcomes (2.2). Deep Scan, Rest, Recall and upgrades are locked, and the storm doesn't move, until both missions are collected.
+- **Recall:** each hazard is decided at the end of its part of the trip. A recall turns the shuttle back as if the crew had aborted at their next hazard: decided hazards keep all their results, and the rest of the sealed result is discarded.
+- **Jump:** needs every shuttle home and enough fuel. Leftover fuel and ore carry over; unvisited planets are left behind.
+
+### A.10 Sector Events
+
+Three per run (on arrival in Sectors 2, 3 and 4), no repeats. Options the player can't afford, or that would let the storm reach the ship, aren't offered.
+
+| # | Event | Drawn when | Choices |
+|---|---|---|---|
+| E1 | **Distress beacon:** stranded miners | Kade hasn't joined | A) Rescue them: Kade joins; storm 2h sooner · B) Salvage their wrecked rig: +80 ore; storm 1h sooner · C) Ignore |
+| E2 | **Medical frigate wreck** | Mira hasn't joined | A) Search the wreck: Mira joins; storm 2h sooner · B) Take its supplies: all injured crew recover now · C) Ignore |
+| E3 | **Ion current** | Always drawn when the storm is 1 sector away or closer | A) Ride the current: storm 2h later; −40 fuel · B) Stay on course |
+| E4 | **Derelict refinery** | — | A) Restart it: +60 fuel; a random crew member is injured · B) Strip it: +60 ore · C) Ignore |
+| E5 | **Passing freighter** | — | A) Trade 60 ore for 40 fuel · B) Trade 40 fuel for 80 ore · C) Decline |
+| E6 | **Old grudge** | Two crew have a score of −1 or lower toward each other | A) Hold a hearing: both scores +1; storm 1h sooner · B) Let it go |
+
+**Priority:** if the crew is down to 3 or fewer, E1 or E2 is drawn while a recruit is available; if the storm is 1 sector away or closer, E3 is drawn; otherwise random.
+
+---
+
+## Appendix B — AI Pipeline Data
+
+### B.1 Crew Agent Input Contract
+
+| Field | Contents | Why the agent needs it |
+|---|---|---|
+| `crewMember` | Name, class, trait, rank | Who they are |
+| `isLeader` | Whether their vote decides | A leader's choice carries more weight |
+| `memories` | All 5: type, strength, whether it applies now, sector, hazard and category, crewmate, when a strong memory fades | Their history |
+| `aboard` | Each crewmate: name, class, trait, rank, and this crew member's relationship score toward them | Who they're with; whether to protect someone |
+| `planet` | Resource type, danger, planned duration | Greed and risk |
+| `hazard` | Name, category, number (1 of 2), whether a counter class is aboard | The situation |
+| `missionSoFar` | Cargo collected, earlier hazards and their results | What has already happened |
+| `order` | The Captain's Order | Obedience |
+| `ship` | Fuel, fuel needed for the next jump, storm distance in ship hours, crew injured on the ship | Urgency; a Cautious crew member's trigger |
+| `allowedActions` | The actions the rules allow for this vote | Limits the choice; also builds the output schema |
+
+### B.2 Example Input (Stage 4)
+
+```json
+{
+  "crewMember": {
+    "name": "Okafor",
+    "class": "Soldier",
+    "trait": "Reckless",
+    "rank": 3
+  },
+  "isLeader": true,
+  "memories": [
+    {
+      "type": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "strength": "strong",
+      "appliesNow": true,
+      "sector": 3,
+      "hazard": "Swarm nest",
+      "category": "Fauna",
+      "crewmate": "Reyes",
+      "strongThroughSector": 4
+    },
+    {
+      "type": "CREWMATE_DIED_AFTER_MY_DECISION",
+      "strength": "normal",
+      "appliesNow": false,
+      "sector": 0,
+      "hazard": "Cave-in",
+      "category": "Structural",
+      "crewmate": "Tomas"
+    }
+  ],
+  "aboard": [
+    {
+      "name": "Vasquez",
+      "class": "Engineer",
+      "trait": "Greedy",
+      "rank": 2,
+      "myRelationship": 1
+    }
+  ],
+  "planet": {
+    "resource": "fuel",
+    "danger": 4,
+    "plannedMinutes": 60
+  },
+  "hazard": {
+    "name": "Territorial beast",
+    "category": "Fauna",
+    "number": 1,
+    "of": 2,
+    "counterAboard": true
+  },
+  "missionSoFar": {
+    "cargo": 0,
+    "earlierHazards": []
+  },
+  "order": "BRING_IT_HOME",
+  "ship": {
+    "fuel": 120,
+    "fuelNeededToJump": 200,
+    "stormShipHours": 2.5,
+    "injuredOnShip": []
+  },
+  "allowedActions": ["push_deeper", "proceed", "abort"]
+}
+```
+
+Okafor is Reckless, so normally only `push_deeper` and `proceed` are allowed. His memory of Reyes applies (a Fauna hazard with a crewmate aboard), so it adds `abort`. His backstory memory of Tomas has faded to normal.
+
+### B.3 Output Schema (Stage 4)
+
+Enforced by the API's structured output. The `action` list is built for each call from `allowedActions`.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": ["push_deeper", "proceed", "abort"]
+    },
+    "protect": {
+      "type": ["string", "null"]
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": ["action", "protect", "reason"],
+  "additionalProperties": false
+}
+```
+
+### B.4 Crew Agent Reply (Stage 5)
+
+```json
+{
+  "action": "abort",
+  "protect": "Vasquez",
+  "reason": "Not losing another one. Not like Reyes."
+}
+```
+
+### B.5 Mission Report Sent to the App (Stage 11, Abbreviated)
+
+```json
+{
+  "missionId": "m-0412",
+  "returnedEarly": true,
+  "minutesAway": 15,
+  "hazards": [
+    {
+      "name": "Territorial beast",
+      "votes": [
+        {
+          "crew": "Vasquez",
+          "action": "push_deeper",
+          "quote": "We need every drop."
+        },
+        {
+          "crew": "Okafor",
+          "action": "abort",
+          "protect": "Vasquez",
+          "quote": "Not losing another one. Not like Reyes."
+        }
+      ],
+      "decision": "abort",
+      "decidedBy": "Okafor",
+      "tags": [
+        {
+          "crew": "Okafor",
+          "tag": "ACTED_AGAINST_TYPE",
+          "memoryOf": "Reyes"
+        },
+        {
+          "crew": "Vasquez",
+          "tag": "SHIELDED"
+        }
+      ]
+    }
+  ],
+  "cargo": {
+    "fuel": 0
+  },
+  "planetStillAvailable": true,
+  "relationshipChanges": [
+    {
+      "from": "Vasquez",
+      "to": "Okafor",
+      "change": 1
+    }
+  ],
+  "newStrongMemories": [],
+  "usedFallback": false
+}
+```
+
+---
+
+## Appendix C — Schedule (7 Weeks)
+
+**Capacity:** 1 developer, 6 build weeks after this document, about 15 hours per week (about 90 hours in total). The development agents write most of the code; these hours cover reviewing their work, setup, deployment, playtests and debugging.
+
+| Week | Work | Agent used | Milestone |
+|---|---|---|---|
+| 1 ✔ | GDD v0.1 | — | Submitted |
+| 2 | Shared rules module + tests (Appendix A); Bridge, Scan, Dispatch, Report and Crew screens with sped-up timers; tutorial and Okafor's backstory | Builder | **Sectors 1–2 playable with the rules version** |
+| 3 | **Slice test** (start of week) with 3–5 players on the rules version; then Ktor + SQLite backend, AI pipeline (4.6) with call logging, Crew Agent behind the AI switch | Builder | Slice test results (4.7); Crew Agent votes in the game |
+| 4 | Paired prompt tests; tune the Crew Agent; escalation decision if needed | Evaluator, Builder | **Crew Agent passes all tests** |
+| 5 | Sectors 3–5 and events E3–E6; balance simulation and tuning. Recruits (with E1–E2) and upgrades only if the week is on schedule | Builder, Balance Simulator | Simulator targets met |
+| 6 | Backend deployed to a small cloud VM; APK shared with testers; "shuttle home" and "returning early" notifications; full playtest with 5 people; final prompt test pass | Builder, Evaluator, Balance Simulator | Feature complete; playtest done |
+| 7 | Fixes from the playtest; buffer; final submission | Builder | Submitted |
+
+**If behind schedule, cut in this order** (each frees time in Weeks 2–5). At 15 hours a week, cuts 1 and 2 are expected unless the earlier weeks go well:
+1. Recruits and their 2 events (Kade, Mira)
+2. Upgrades
+3. Sector 5 (the run ends at the 3→4 jump)
+4. The Bonded state
+5. Events E4–E6
+
+**Minimum submittable build:** Sectors 1–3, the 4 starting crew, the rules version plus the Crew Agent behind the AI switch, the tutorial, and the Crew Log.
+
+**Never cut:** the Crew Agent, the memory system and memory-aware fallback rules, the Crew Log, the AI pipeline checks and logging, the prompt tests, the ship-time storm, win/loss, and the basic "shuttle home" notification.
+
+---
+
+## Appendix D — Stress Test and Revision Log
+
+**Method:** Version 0.1, exactly as submitted, was reviewed by a crew of six Claude subagents run in parallel from Claude Code. Each read the whole document from one perspective and reported up to 10 findings in the same table format (ID, issue, section, who it affects, severity, suggested fix), plus the design choices it found strong. The author merged duplicates and decided on each issue. The six raw reports are kept with the project files.
+
+| Agent | Perspective | Findings |
+|---|---|---|
+| Exploit Hunter | The optimizer: rules that can be gamed or broken | 10 (5 High) |
+| Narrative Consistency | Contradictions between fiction, motivation and mechanics | 10 (3 High) |
+| Pacing & Flow | Challenge escalation, rewards, downtime, frustration | 10 (3 High) |
+| The Explorer | Synthetic player: edge cases and undefined outcomes | 10 (3 High) |
+| The Casual Player | Synthetic player: confusion, overload, missed moments | 10 (6 High) |
+| Scope & Clarity Auditor | Course stress areas: scope creep, agent output formats, missing mechanics | 10 (6 High) |
+
+**Result:** 60 findings (26 High, 29 Medium, 5 Low) → **36 issues**: 30 accepted, 3 partly accepted, 3 rejected. The "world but no game loop" red flag was not triggered; the "5+ agent types" and "agents described by role" red flags were, and are fixed (Section 5, changes 1–2).
+
+| ID | Issue | Decision | Where |
+|---|---|---|---|
+| T1 | 7 agent types (red flag) | Accepted: 4 types | 4.2 |
+| T2 | Agents described by role, not output format | Accepted | 4.2 |
+| T3 | Development agents hard to find | Accepted | 1.2, 4.2, C |
+| T4 | Scale projections misreadable | Accepted | 4.3 |
+| T5 | Weeks 2–3 overloaded; slice test ordering | Accepted | C, 4.7 |
+| T6 | Cut list frees no time; no capacity, hosting or minimum build | Accepted | 4.4, C |
+| T7 | Guilt memories and Disobeyed from own vote | Accepted | 3.3, A.2, A.7 |
+| T8 | Protect does nothing on Abort; protected crewmate lost trust | Accepted: "shielded" | 2.9, A.2, A.4 |
+| T9 | Strong memory unlocked every action | Accepted | 3.2, A.5 |
+| T10 | Fading described three ways; reversal too late to fade | Accepted | 2.6, 3.3, A.7 |
+| T11 | HURT_BY_CREWMATE_PUSH cancelled itself | Accepted: now a normal memory | A.7 |
+| T12 | Hazard selection planted the wrong trigger | Accepted | A.6, A.7 |
+| T13 | Defining moment rare and late | Accepted: Okafor's backstory | 2.2, 2.6 |
+| T14 | Moment read as disobedience | Accepted | 2.3, 2.8 |
+| T15 | Moment felt like a penalty | Accepted: planet stays available | 2.5, A.8 |
+| T16 | Crew size and solo flights undefined | Accepted | 2.9, A.2 |
+| T17 | Softlocks (no legal crew; hazards run out) | Accepted | A.4, A.6 |
+| T18 | Rest and Deep Scan while shuttles are out | Accepted | 2.10, A.9 |
+| T19 | Recall could erase a decided hazard | Accepted | 4.6, A.9 |
+| T20 | Tutorial gaps | Accepted | 2.2, A.9 |
+| T21 | Only 1 of 6 events written | Accepted | A.10 |
+| T22 | Small rule gaps (Loyal default, Cautious trigger, Opportunity hazards, danger by sector) | Accepted | 2.7, A.5, A.6 |
+| T23 | Failure the default; early deaths decide runs | Accepted | A.1, A.6, A.10 |
+| T24 | Low-star planets dominate | Accepted | 2.5 |
+| T25 | Relationships spiral down; permanent Bonded pairs | Accepted | A.4 |
+| T26 | Storm pressure weak and late | Partly: starting values; final from simulator | 2.10, 4.8 |
+| T27 | Level 2 upgrades and late ore are dead content | Partly: one level, cheaper; ore trade in E5 | 2.12, A.10 |
+| T28 | Rank fixes the leader | Accepted: player chooses | 2.6, A.2 |
+| T29 | Nothing carries over after a lost run | Rejected: beyond a 6-week solo build | Section 5 |
+| T30 | Safety % unclear; death risk hidden | Accepted | 2.3 |
+| T31 | Too much to track; timers look frozen | Partly: relationship states and timer labels; tips left to the build | 2.3, 2.6 |
+| T32 | Jump sessions run long | Rejected: UI polish for the build phase | Section 5 |
+| T33 | Greedy plays like Reckless | Accepted | 2.6, A.5 |
+| T34 | No in-world reason for the storm waiting | Accepted | 2.10 |
+| T35 | Errors in examples | Accepted | 2.2, B.2 |
+| T36 | Rift details undefined | Rejected: the Rift moved to the wishlist | E |
+
+**What the crew found strong** (kept unchanged): ship time protects casual players and blocks idle tricks; the rules-first design keeps crew behaviour learnable and gives a playable build, an outage fallback and a simulator engine; the Crew Agent was already specified with an input contract, a per-call schema and numeric pass marks; Okafor's arc is supported by the rules; results revealed on return, with the "returning early" alert, turn waiting into anticipation.
+
+---
+
+## Appendix E — Wishlist (Not in This Build)
+
+Ideas cut from the design or never brought into it. They are recorded here so they aren't lost; none of them is part of the capstone build or its schedule.
+
+| Idea | What it would add | Why it's not in this build | Origin |
+|---|---|---|---|
+| **Rift Expansion** | An alternate route from Sector 3 that the storm can't follow: 4 deadly fuel planets, temporary alien conditions that visibly change crew behaviour (Void Insomnia, Spore Euphoria, Xeno-Dread), and temporal hazards. The pressure shifts from time to resources | A second win path to build and balance; too large for 6 weeks | v0.1 stretch goal |
+| **Narrator agent** | Rewrites each mission report as a short story around the crew's quotes | A second in-game agent type; templates plus the crew's quotes already deliver the key moment | v0.1 planned extension |
+| **Void Crystals** | A rare resource earned only by pushing deeper on 3★+ planets, spent on one-time prototype modules (Storm Anchor, Stasis Pod, Med Drone, Long-Range Scanner) | A new economy to balance | Author's idea |
+| **Level 2 upgrades** | A second, stronger level for each module | The stress test found it unaffordable until the last sector | v0.1 |
+| **Real-time storm mode** | A harder mode where the storm moves on the real clock | The main game promises casual players never lose while away | Design discussion |
+| **Carry-over between runs** | An archive of past Crew Logs, or a small starting bonus after a lost run | Meta-progression beyond a 6-week solo build | Stress test (Casual Player) |
+| **Alien conditions on the main route** | Visible, temporary behaviour changes from dangerous Fauna hazards | Depends on the Rift systems | Author's idea |
+| **Crew vote on taking the Rift** | Route choice becomes a crew decision | Needs the Rift | Author's idea |
+| **Keepsakes** | Personal items the player can give a crew member to ease a strong memory | Would let players cancel the key moment on purpose | Author's idea |
+| **Déjà vu, false memories, time loops** | Sci-fi twists on the memory system | Would weaken the reliable memories the Crew Agent depends on | Author's idea |
+| **AI-written sector events** | Events tailored to the crew's history | 6 written events are enough, and it would add an agent | Early drafts |
+| **Content and platform growth** | iOS release, Survivor planets, Social hazards, rank progression, Legacy bonuses, player accounts | Content volume, not core design | Early drafts |

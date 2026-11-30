@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "starship-dispatch/hazard-text.schema.json",
+  "title": "Starship Dispatch hazard text",
+  "description": "Content file read by the game's content loader. Placeholders such as {crewmate} are filled in by the game.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "game",
+    "contentType",
+    "schemaVersion",
+    "gddVersion",
+    "generatedAt",
+    "generator",
+    "placeholders",
+    "hazards"
+  ],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "provenance",
+        "loreVerified",
+        "sources"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "enum": [
+            "ai-generated",
+            "gdd-fixed",
+            "default-template"
+          ]
+        },
+        "loreVerified": {
+          "type": "boolean"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "game": {
+      "const": "Starship Dispatch"
+    },
+    "contentType": {
+      "const": "hazardText"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "gddVersion": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "generator": {
+      "type": "string"
+    },
+    "placeholders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "hazards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "category",
+          "counteredBy",
+          "setup",
+          "passed",
+          "failed",
+          "aborted"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "Structural",
+              "Fauna",
+              "Environmental",
+              "Opportunity"
+            ]
+          },
+          "counteredBy": {
+            "type": "string"
+          },
+          "setup": {
+            "$ref": "#/$defs/text"
+          },
+          "passed": {
+            "$ref": "#/$defs/text"
+          },
+          "failed": {
+            "$ref": "#/$defs/text"
+          },
+          "aborted": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    }
+  }
+}

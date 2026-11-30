@@ -1,0 +1,64 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the derelict refinery and brought the ore aboard the ship."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E4.B.result",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 25,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "stripped the derelict refinery and brought the ore aboard the ship",
+            "severity": "minor",
+            "problem": "The line only restates the choice label and effect in bare terms; it gives the player nothing specific to picture about the refinery or the stripping work.",
+            "fix": "Add allowed sensory detail about the worn, industrial refinery or the tools used, without naming new objects, causes or mechanisms."
+          }
+        ],
+        "reason": "The line is true to E4 choice B, in past tense with no numbers (G6) and a neutral report voice (G1). It is stripped to its bare outcome, so it reads as a restatement of the label 'Strip it' and the effect; add allowed sensory detail about the refinery or the work (W8, 4.9) to give fit more specificity."
+      }
+    ],
+    "openQuestions": []
+  }
+}

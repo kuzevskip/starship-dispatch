@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rank 3: 3 small ships (GDD 2.6); not stars, which mean planet danger -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M4,4L7.6,19L4,16L0.4,19ZM12,4L15.6,19L12,16L8.4,19ZM20,4L23.6,19L20,16L16.4,19Z"/>
+</vector>
+

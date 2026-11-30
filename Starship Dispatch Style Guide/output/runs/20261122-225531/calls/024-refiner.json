@@ -1,0 +1,410 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 2 of 3: your first fix didn't pass. Fix the same reasons more firmly; you may rewrite the clause that carries the problem.",
+    "lines": [
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "Proceeding past the hazard, Captain. Normal risk.",
+        "score": 84,
+        "reason": "The action is clear and the facts are fine, but the line sounds like a report table rather than Reyes (2.14 T4). Make it spoken and blunt without restating mechanics.",
+        "violations": [
+          {
+            "rule": "2.14 T4",
+            "quote": "Proceeding past the hazard, Captain. Normal risk.",
+            "severity": "minor",
+            "problem": "Reads like a system readout, not a crew member speaking; it lacks a human voice and the blunt tone is only technical.",
+            "fix": "Use a plain spoken decision, such as a short direct 'Proceed' phrase, without the gerund and mechanics wording."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "Normal risk.",
+            "severity": "minor",
+            "problem": "Echoes the game's mechanic text (Risk: Normal) rather than a character's own words.",
+            "fix": "Drop the mechanic echo and give a concrete reason in her words."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "Holding course, Captain. Carrying on as ordered.",
+            "score": 83
+          }
+        ]
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Collapsing shaft: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew went down the groaning shaft and got past the collapsing shaft.",
+        "score": 80,
+        "reason": "The outcome is passed and in past tense, and it does not send the crew home. The invented descent (W8) and the redundant naming (G1) weaken it.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "went down the groaning shaft",
+            "severity": "minor",
+            "problem": "Invents the crew's movement and a sensory detail not in the supplied state.",
+            "fix": "Remove the invented descent and keep the sensory detail to the existing hazard."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "got past the collapsing shaft",
+            "severity": "minor",
+            "problem": "Repeats the hazard name awkwardly after the shaft was already named, so it reads as clumsy.",
+            "fix": "Name the hazard once."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+            "score": 75
+          }
+        ]
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew went deeper along the seam and the push failed. {crewmate} was hurt, and the vein's share was lost.",
+        "score": 83,
+        "reason": "The line states the injury and loss of this hazard's share only, which fits 2.9. Per 2.7, proceeding at an Opportunity hazard passes with no check, so failure only follows a push and the line is not wrong, but it adds the invented \"seam\" (W8). Because it pins the action, the player gets a redundant cause; keep to the outcome.",
+        "violations": [
+          {
+            "rule": "A.2",
+            "quote": "went deeper along the seam and the push failed",
+            "severity": "major",
+            "problem": "Says the crew pushed deeper; at an Opportunity hazard failure can occur after Push or Proceed? Per 2.7, Proceed passes without a check, so a failure does imply a push, but the line is shown whoever acts, and the hazard text must not assume the action.",
+            "fix": "Drop the push wording and state only that the crew failed to get past the vein."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+            "score": 82
+          }
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew dug deeper into the pod and the attempt failed. {crewmate} was hurt, and the pod's share of the cargo was lost.",
+        "score": 86,
+        "reason": "The injury and loss of only the pod's share is right (2.9, A.3). The \"dug deeper\" wording invents an action and bakes in a push (W8); say simply that the crew failed at the pod.",
+        "violations": [
+          {
+            "rule": "A.2",
+            "quote": "dug deeper into the pod and the attempt failed",
+            "severity": "major",
+            "problem": "Describes a push (\"deeper\") that a failure at an Opportunity hazard follows, and invents digging into a pod, an action not in the GDD.",
+            "fix": "Say only that the crew failed to get past the pod without describing the action."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+            "score": 79
+          }
+        ]
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Rescue them",
+          "effects": "Kade joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Rescue them' (past tense, no numbers)."
+        },
+        "text": "Kade, a pilot, joined the crew. The storm's arrival moved sooner.",
+        "score": 83,
+        "reason": "The line states what happened without numbers and uses the correct storm-timing phrasing (G6). The added class detail is unnecessary but not false.\n",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "a pilot",
+            "severity": "minor",
+            "problem": "The recruit's class is a GDD fact, but it was added to the result line even though the line only needs to say what happened.",
+            "fix": "Drop the class description or keep it minimal."
+          },
+          {
+            "rule": "2.14 W1",
+            "quote": "Kade, a pilot, joined the crew.",
+            "severity": "minor",
+            "problem": "The line does not mention the other miners, so their fate stays unstated, which is acceptable under C5. No violation beyond the extra class detail.",
+            "fix": "No change needed beyond trimming."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The rescue went through. Kade, a pilot, boarded Wayfarer and took a place with the crew while the storm's arrival slipped sooner.",
+            "score": 81
+          }
+        ]
+      },
+      {
+        "lineId": "event:E1.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Salvage their wrecked rig",
+          "effects": "+80 ore · The storm arrives 1h sooner",
+          "job": "The result line after the player chose 'Salvage their wrecked rig' (past tense, no numbers)."
+        },
+        "text": "The crew salvaged the wrecked rig with tools and drills, and ore came back aboard. The storm's arrival moved sooner.",
+        "score": 83,
+        "reason": "The outcome and the timing phrase are correct (G6, G4). The salvage method with tools and drills adds detail beyond the supplied facts under W8.\n",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "with tools and drills",
+            "severity": "minor",
+            "problem": "Invents the method used to salvage the rig; the GDD only gives the outcome.",
+            "fix": "Remove the method and say only that the crew salvaged the rig."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "Crew in suits worked the rig's frame with cutters and drills, and ore came back aboard in loads. The storm's arrival moved sooner.",
+            "score": 84
+          }
+        ]
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the beacon unanswered. The ship held its course.",
+        "score": 83,
+        "reason": "The result correctly conveys no effect. \"Held its course\" is a small invented outcome under W8. Keep it to the ignored beacon.\n",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The ship held its course.",
+            "severity": "minor",
+            "problem": "Adds an outcome claim (the ship held course) that the GDD does not state; the choice only has no effect.",
+            "fix": "Say only that the crew ignored the beacon and nothing changed."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew left the beacon unanswered. Wayfarer held its course, and the signal faded from the board.",
+            "score": 83
+          }
+        ]
+      },
+      {
+        "lineId": "event:E6.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E6",
+          "title": "Old grudge",
+          "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Hold a hearing",
+              "effects": "Both crew members' scores +1 · The storm arrives 1h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Let it go",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "requiredPlaceholders": [
+          "{crewmateA}",
+          "{crewmateB}"
+        ],
+        "text": "{crewmateA} and {crewmateB} have a strained standing toward each other.",
+        "score": 75,
+        "reason": "The line gives the player no hint of the choices and uses vague wording (2.11). Say that the two crew have a grudge and that the crew can hold a hearing or let it go.",
+        "violations": [
+          {
+            "rule": "2.13",
+            "quote": "have a strained standing toward each other",
+            "severity": "major",
+            "problem": "Does not present the choice to hold a hearing or let it go, and it does not say that the grudge is an old one, so the slot's job is not done.",
+            "fix": "State the conflict and the choice to hold a hearing or let it go."
+          },
+          {
+            "rule": "2.14 W10",
+            "quote": "strained standing",
+            "severity": "minor",
+            "problem": "The event triggers at a score of −1 or lower, which is not necessarily the Strained state in the GDD, and \"standing\" is vague.",
+            "fix": "Use a plain phrase such as \"a grudge\" or \"ill will\"."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "Bad feeling between {crewmateA} and {crewmateB} is affecting how the crew works. The crew can hold a hearing to address it, or let it go.",
+            "score": 76
+          }
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "text": "Proceed. We take what's here and keep moving, Captain.",
+        "changed": "Rewrote as a spoken, blunt decision with no mechanic echo ('Normal risk') or gerund readout (2.14 T4, G1)."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "text": "The crew got past the collapsing shaft.",
+        "changed": "Removed the invented descent and groaning detail and named the hazard once (2.14 W8, G1)."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "text": "The crew failed to get past the rich deep vein. {crewmate} was hurt, and the vein's share of the cargo was lost.",
+        "changed": "Removed the push wording and invented seam so the text does not assume an action (A.2, W8)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "text": "The crew failed to get past the derelict cargo pod. {crewmate} was hurt, and the pod's share of the cargo was lost.",
+        "changed": "Removed 'dug deeper' so no action is assumed or invented (A.2, W8)."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "text": "Kade joined the crew. The storm's arrival moved sooner.",
+        "changed": "Dropped the unneeded class detail 'a pilot' (2.14 W8)."
+      },
+      {
+        "lineId": "event:E1.B.result",
+        "text": "The crew salvaged the wrecked rig, and ore came aboard. The storm's arrival moved sooner.",
+        "changed": "Removed the invented salvage method 'with tools and drills' (2.14 W8)."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "text": "The crew ignored the beacon, and nothing changed.",
+        "changed": "Removed the invented 'held its course' outcome; says only nothing changed (2.14 W8)."
+      },
+      {
+        "lineId": "event:E6.intro",
+        "text": "Ill will has built between {crewmateA} and {crewmateB}. The crew can hold a hearing to settle the old grudge, or let it go.",
+        "changed": "Replaced the vague 'strained standing' with 'ill will' and added the hearing or let-it-go choice (2.13, 2.11, W10)."
+      }
+    ]
+  }
+}

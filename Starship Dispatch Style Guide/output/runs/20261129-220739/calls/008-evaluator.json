@@ -1,0 +1,387 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E1.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A distress beacon pulses on the long-range board, reporting stranded miners. The signal is thin and steady. Answering it will move the storm's arrival sooner."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Rescue them",
+          "effects": "Kade joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Rescue them' (past tense, no numbers)."
+        },
+        "text": "Kade joined the crew, and the storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The beacon's pulse faded behind the ship, and the crew held their course. Nothing changed."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Search the wreck",
+          "effects": "Mira joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Search the wreck' (past tense, no numbers)."
+        },
+        "text": "The crew searched the wrecked medical frigate. Mira joined the crew, and the storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E2.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E2",
+          "title": "Medical frigate wreck",
+          "drawnWhen": "Mira hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Search the wreck",
+              "effects": "Mira joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Take its supplies",
+              "effects": "All injured crew recover now"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the wrecked frigate behind them. Nothing was gained or lost."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Restart it",
+          "effects": "+60 fuel · A random crew member is injured",
+          "job": "The result line after the player chose 'Restart it' (past tense, no numbers)."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The refinery restarted and fuel came through. {crewmate} was injured."
+      },
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the derelict refinery and came away with ore."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E1.intro",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 19,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 G6",
+            "quote": "Answering it will move the storm's arrival sooner.",
+            "severity": "minor",
+            "problem": "The intro is stating effects that the game already shows beside the choices, and it reads as an interface note rather than a report of the situation.",
+            "fix": "Drop the effect sentence and use the space for sensory detail about the beacon or the stranded miners."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "The signal is thin and steady.",
+            "severity": "minor",
+            "problem": "Little scene detail; the line barely sets up the event, and it does not name the miners' state beyond 'stranded'.",
+            "fix": "Add one allowed sensory detail about the beacon's signal without inventing causes or people."
+          }
+        ],
+        "reason": "World is clean: no cause for the stranding and no invented people. The final sentence restates mechanics the game shows beside the choices (G6 spirit, G1), which weakens fit. Replace it with beacon detail."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 25,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "Kade joined the crew",
+            "severity": "minor",
+            "problem": "The result says nothing about the rescue itself, so it reads as a bare effect restatement.",
+            "fix": "Mention the miners being brought aboard, without inventing details or the fate of the others."
+          }
+        ],
+        "reason": "Accurate and number-free, with storm timing correctly phrased as the arrival moving sooner (G6). It is a flat restatement of the effects; a little rescue detail would help fit. Don't mention the other miners' fate (W1, C5)."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 25,
+          "fit": 20
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "behind the ship",
+            "severity": "minor",
+            "problem": "Places the beacon's position relative to the ship, which the GDD does not establish, and it implies the pulse fading with distance.",
+            "fix": "Say the beacon went unanswered without spatial detail."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "and the crew held their course",
+            "severity": "minor",
+            "problem": "Invents a course and a crew tactic; the GDD has no course-holding mechanic.",
+            "fix": "Say the crew moved on."
+          }
+        ],
+        "reason": "The line invents a minor spatial detail and a course-holding action (W8). 'Nothing changed' is accurate to the effects. Also avoid implying the fate of the miners (C5, E1)."
+      },
+      {
+        "lineId": "event:E2.A.result",
+        "scores": {
+          "world": 19,
+          "voice": 22,
+          "form": 25,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 C4",
+            "quote": "wrecked medical frigate",
+            "severity": "minor",
+            "problem": "It is allowed that the frigate was wrecked, but the line leaves the wreck's cause out, which is fine; the minor issue is that 'searched' is only just supported as a mechanism.",
+            "fix": "Keep the wreck unexplained and keep it to the choice's label."
+          }
+        ],
+        "reason": "Largely faithful: it names no cause for the wreck (C4) and uses the 'storm's arrival moved sooner' phrasing (G6). It does not explain how Mira, a medic from the wreck, joined, but that is acceptable. Fit is solid, though plain."
+      },
+      {
+        "lineId": "event:E2.C.result",
+        "scores": {
+          "world": 21,
+          "voice": 23,
+          "form": 25,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "left the wrecked frigate behind them",
+            "severity": "minor",
+            "problem": "Adds a spatial action (leaving the wreck behind) that the GDD does not establish, though it is mild.",
+            "fix": "State that the crew passed the wreck by."
+          }
+        ],
+        "reason": "The line is true to the Ignore effect and leaves the wreck's cause out (C4, C5). The 'behind them' staging is slight invention (W8). 'Nothing was gained or lost' makes the outcome clear."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The refinery restarted and fuel came through.",
+            "severity": "minor",
+            "problem": "'Came through' is vague about how fuel was obtained and adds a loose mechanism not in the GDD; the restart is a supplied choice, so this is minor.",
+            "fix": "State that the crew restarted the refinery and took on fuel."
+          }
+        ],
+        "reason": "Correct use of {crewmate} for the random injury, which is the allowed E4 refinery injury (W9). It plainly states the injury (T2) and avoids numbers (G6). The fuel clause is slightly vague but acceptable."
+      },
+      {
+        "lineId": "event:E4.B.result",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 25,
+          "fit": 22
+        },
+        "violations": [],
+        "reason": "Faithful to Strip it: ore gained, no numbers (G6), no invented cause for the refinery being derelict (C5). It is plain and a bit generic; one more concrete detail about the refinery would help fit slightly, but nothing breaks a rule."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "May an event intro restate the storm-timing effect of a choice, or must effects appear only beside the choices?",
+        "whyItMatters": "E1's intro mentions the storm's arrival sooner, which duplicates the effect display. The guide only restricts numbers in result lines."
+      }
+    ]
+  }
+}

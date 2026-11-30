@@ -1,0 +1,78 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 2 of 3: your first fix didn't pass. Fix the same reasons more firmly; you may rewrite the clause that carries the problem.",
+    "lines": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The vein glittered in the lamplight, but the cut failed. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried.",
+          "The beacon pulsed on, out of reach. {crewmate} was hurt, and the crew left with what they already had."
+        ],
+        "score": 84,
+        "reason": "Gives no invented cause for the failure and states the injury plainly, so it largely follows W8 for Opportunity failures. \"The cut failed\" suggests a cutting mechanism and the ending frame is shared with the beacon line. Tighten to the hazard's own look and vary the wording (W8, fit)..",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "the cut failed",
+            "severity": "minor",
+            "problem": "\"the cut\" implies a cutting tactic or mechanism the GDD does not name for the rich deep vein.",
+            "fix": "Say the vein stayed out of reach, or that it went wrong, without naming a cutting action."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "in the lamplight",
+            "severity": "minor",
+            "problem": "Lamplight is a lamp detail not tied to the hazard's own look or sound, but generic gear is allowed, so this only weakens the line.",
+            "fix": "Describe the vein itself (glittering ore) instead of the lighting."
+          },
+          {
+            "rule": "4.9",
+            "quote": "The vein glittered in the lamplight, but the cut failed.",
+            "severity": "minor",
+            "problem": "The frame closely echoes the pod and beacon lines in the slot (\"...left with what they already had\"), so it is not distinct from them.",
+            "fix": "Vary the closing clause while keeping the no-cause outcome."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.",
+            "score": 68
+          }
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "text": "The vein's bright ore stayed out of reach. {crewmate} was hurt, and the crew came home with the cargo already aboard.",
+        "changed": "Removed \"in the lamplight\" and \"the cut failed\", described the vein's own glittering ore instead, and varied the closing clause away from the pod and beacon lines (W8, 4.9)."
+      }
+    ]
+  }
+}

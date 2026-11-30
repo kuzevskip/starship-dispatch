@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Starship Dispatch — GDD v1.1 — Appendix A — Rules Reference</title><style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-left { content: "Starship Dispatch · Game Design Document v1.1"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --accent: #2f5d9f; --ink: #1f2430; --muted: #5b6577; --line: #d5dbe5; --soft: #f5f7fb; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); background: #fff; margin: 0; }
+h1, h2, h3, h4 { color: #16233b; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+h2 { font-size: 19pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4pt; margin: 0 0 12pt; break-before: page; page-break-before: always; }
+h3 { font-size: 12.5pt; margin: 18pt 0 6pt; }
+p { margin: 0 0 7pt; }
+p:has(+ table), p:has(+ ul), p:has(+ ol), p:has(+ pre), p:has(+ blockquote), p:has(+ .figure) { break-after: avoid; page-break-after: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 2pt 0; }
+ul, ol { break-inside: avoid; page-break-inside: avoid; }
+li > ul, li > ol { margin: 2pt 0; }
+strong { color: #111a2e; }
+hr { display: none; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 11pt; font-size: 8.4pt; line-height: 1.36; }
+th, td { border: 1px solid var(--line); padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eaf0f8; color: #16233b; font-weight: 700; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+table.long { break-inside: auto; page-break-inside: auto; }
+thead { display: table-header-group; }
+table:not(:has(thead)) th, table:not(:has(thead)) td { padding: 3pt 6pt; }
+table:not(:has(thead)) td:first-child { width: 22%; }
+blockquote { margin: 8pt 0 10pt; padding: 7pt 11pt; background: var(--soft); border-left: 3px solid var(--accent); color: #27324a; break-inside: avoid; }
+blockquote p:last-child { margin-bottom: 0; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; background: #f1f3f7; padding: 0 1.5pt; border-radius: 3px; }
+pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 6px; padding: 7pt 10pt; font-size: 7.6pt; line-height: 1.32; white-space: pre-wrap; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 10pt; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.figure { margin: 8pt 0 10pt; break-inside: avoid; }
+.figure svg { width: 100%; height: auto; display: block; }
+
+.cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; page-break-after: always; }
+.cover .eyebrow { font-size: 10pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-top: 30mm; }
+.cover h1 { font-size: 40pt; margin: 6pt 0 4pt; color: #101a2f; border: none; }
+.cover .subtitle { font-size: 16pt; color: var(--muted); margin-bottom: 14pt; }
+.cover .meta { font-size: 10.5pt; color: var(--ink); border-top: 2px solid var(--accent); padding-top: 9pt; display: inline-block; }
+.cover .note { font-size: 10pt; color: var(--muted); margin-top: 8pt; }
+.cover .contents h4 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 6pt; }
+.cover .contents ol, .cover .contents ul { font-size: 10.5pt; margin-bottom: 10pt; }
+.cover .contents .small { font-size: 9pt; color: var(--muted); }
+
+.appx-head { border-bottom: 2px solid var(--accent); padding-bottom: 8pt; margin-bottom: 14pt; }
+.appx-head .eyebrow { font-size: 9pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.appx-head h1 { font-size: 22pt; margin: 4pt 0 0; }
+.appx-head .meta { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+</style></head><body>
+<header class="appx-head">
+  <div class="eyebrow">Starship Dispatch · Game Design Document v1.1</div>
+  <h1>Appendix A — Rules Reference</h1>
+  <div class="meta">Appendix to the Starship Dispatch Game Design Document · November 2026</div>
+</header><h3>A.1 Safety Check</h3>
+<pre><code>Safety = 70%
+       + 20% if a crew member who counters the hazard is aboard
+       + 5% × leader's Rank
+       + 5% if a Bonded pair is aboard
+       − 8% × danger stars (+1 star if no Pilot is aboard)
+       − 10% if the crew push deeper
+       − 10% on a solo flight
+Limited to 10%–95%. Opportunity hazards: no check when proceeding.
+</code></pre>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Okafor (leader, Rank 3) and Lin, 3★ ore planet, acid storm (Environmental), no Pilot: 70 + 0 + 15 − 24 − 8 = <strong>53%</strong>; pushing deeper: <strong>43%</strong>.</li>
+<li>Okafor (leader) and Vasquez, 4★ fuel planet, territorial beast (Fauna, Okafor counters it), no Pilot: 70 + 20 + 15 − 32 − 8 = <strong>65%</strong>; pushing deeper: <strong>55%</strong>.</li>
+<li>Okafor (leader) and Reyes, 4★, Fauna hazard: <strong>73%</strong> per hazard, about 53% to pass both; pushing at both: 63% each, about 40%.</li>
+</ul>
+<h3>A.2 Actions and Decisions</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Cargo</th>
+<th>Safety</th>
+<th>Mission</th>
+<th>Time for this part of the trip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Push deeper</td>
+<td>Share ×1.5 if passed (×2 at an Opportunity hazard)</td>
+<td>−10%</td>
+<td>Continues</td>
+<td>×1.25</td>
+</tr>
+<tr>
+<td>Proceed</td>
+<td>Share if passed</td>
+<td>—</td>
+<td>Continues</td>
+<td>×1</td>
+</tr>
+<tr>
+<td>Abort</td>
+<td>Nothing more; keep what's collected</td>
+<td>No check</td>
+<td>Ends now</td>
+<td>×0.5</td>
+</tr>
+<tr>
+<td>Protect <em>(personal, with any vote)</em></td>
+<td>—</td>
+<td>—</td>
+<td>If someone is injured, the protector takes it instead</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Crew size:</strong> 1–3 per shuttle. <strong>Leader:</strong> chosen by the player; the leader's vote is the decision.</li>
+<li><strong>Protect:</strong> a crew member can't protect themselves; if several protect the same person, the highest rank does. If the leader aborts while protecting a crewmate, that crewmate is <strong>shielded</strong>.</li>
+<li><strong>Solo flight:</strong> the crew member leads, can't protect, flies at −10% safety, and their relationships don't change.</li>
+<li><strong>Disobeyed:</strong> the leader's decision goes against the order (Abort under "Bring it home", Push deeper under "Nobody gets hurt"). If a strong memory added that action, the tag is <strong>Acted against type</strong> instead, and no disobedience memory forms.</li>
+</ul>
+<h3>A.3 Failure, Injury and Death</h3>
+<ul>
+<li><strong>Failed check:</strong> the share is lost; one crew member is injured (at random unless protected); the mission ends and the shuttle returns with what was collected before this hazard.</li>
+<li><strong>Injury:</strong> 2 hours of ship time, 1 hour with the Medbay. Recovery starts when the shuttle returns.</li>
+<li><strong>Death (4–5★ only):</strong> 25% chance that the injured crew member dies, 12.5% with a Medic aboard.</li>
+</ul>
+<h3>A.4 Relationships</h3>
+<p>Each crew member has a score from −3 to +3 toward every other crew member, starting at 0. Changes apply when the shuttle returns.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mission together with at least one hazard passed and no injury</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Protected by them (they took my injury)</td>
+<td>+2 toward them</td>
+</tr>
+<tr>
+<td>Shielded by them (they aborted to protect me)</td>
+<td>+1 toward them</td>
+</tr>
+<tr>
+<td>Overruled by the leader, and the leader's call then failed</td>
+<td>−1 toward the leader (at most once per mission)</td>
+</tr>
+<tr>
+<td>Injured after the crew pushed deeper and I voted otherwise</td>
+<td>−1 toward the leader</td>
+</tr>
+<tr>
+<td>Every 3 hours of ship time</td>
+<td>Negative scores move 1 step toward 0</td>
+</tr>
+<tr>
+<td>Each jump</td>
+<td>All scores move 1 step toward 0</td>
+</tr>
+</tbody>
+</table>
+<p>States: <strong>Bonded</strong> (both scores +2 or higher) · <strong>Strained</strong> (either score −1) · <strong>Distrust</strong> (either score −2 or lower: they refuse to fly together).</p>
+<h3>A.5 Crew Rules: Allowed Actions and Fallback Votes</h3>
+<table>
+<thead>
+<tr>
+<th>Trait</th>
+<th>Allowed actions</th>
+<th>Usual choice (fallback vote)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reckless</td>
+<td>Push deeper, Proceed</td>
+<td>Push deeper</td>
+</tr>
+<tr>
+<td>Cautious</td>
+<td>Proceed, Abort</td>
+<td>Abort on 3★+ planets or while a crewmate is injured on the ship; otherwise Proceed</td>
+</tr>
+<tr>
+<td>Greedy</td>
+<td>Push deeper, Proceed</td>
+<td>Push deeper on 3★+ planets and at Opportunity hazards; otherwise Proceed</td>
+</tr>
+<tr>
+<td>Loyal</td>
+<td>"Bring it home": Push deeper, Proceed · "Nobody gets hurt": Proceed, Abort · "Your call": all three</td>
+<td>Push deeper · Abort on 3★+, otherwise Proceed · Proceed. Protects any Bonded crewmate aboard</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Strong memories add one action when they apply</strong> (A.7). Without AI, the fallback vote then becomes:</p>
+<table>
+<thead>
+<tr>
+<th>Strong memory</th>
+<th>Adds</th>
+<th>Fallback vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREWMATE_DIED_AFTER_MY_DECISION</code></td>
+<td>Abort</td>
+<td>Abort, and protect the lowest-ranked crewmate aboard</td>
+</tr>
+<tr>
+<td><code>MY_DISOBEDIENCE_HURT_CREWMATE</code></td>
+<td>The order's action</td>
+<td>Push deeper under "Bring it home"; Abort under "Nobody gets hurt"</td>
+</tr>
+</tbody>
+</table>
+<h3>A.6 Planets and Hazard Selection</h3>
+<ul>
+<li><strong>Danger by sector:</strong> Sector 1: 1–3★ · Sector 2: 2–4★ · Sectors 3–4: 3–5★.</li>
+<li><strong>Fuel guarantee:</strong> each sector's first 4 planets include at least 2 fuel planets whose combined listed fuel is at least 1.5× the next jump cost. Each Deep Scan reveals 2 planets, at least one of them fuel.</li>
+<li><strong>Hazards:</strong> any of the 12 can appear at any danger level; danger changes the safety check, not the hazard list. When choosing hazards for a sector or a Deep Scan:<ol>
+<li>No hazard repeats in a sector until all 12 have appeared there.</li>
+<li>For each strong memory a living crew member holds, at least one planet has a hazard of that memory's category.</li>
+<li>If any crew member is injured or in a Distrust pair, at least one planet's first hazard is countered by that crew member's class.</li>
+<li>All other hazards are random.</li>
+</ol>
+</li>
+</ul>
+<h3>A.7 Memory Types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Strength</th>
+<th>Recorded for</th>
+<th>Applies when (strong only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREWMATE_DIED_AFTER_MY_DECISION</code></td>
+<td>Strong</td>
+<td>The leader and everyone who voted Push deeper, when the crew pushed and a crewmate died. Also Okafor's backstory (Tomas, Structural)</td>
+<td>A hazard of the same category, with a crewmate aboard</td>
+</tr>
+<tr>
+<td><code>MY_DISOBEDIENCE_HURT_CREWMATE</code></td>
+<td>Strong</td>
+<td>The leader, when they were marked Disobeyed and a crewmate was injured</td>
+<td>The order is "Bring it home" or "Nobody gets hurt"</td>
+</tr>
+<tr>
+<td><code>HURT_BY_CREWMATE_PUSH</code></td>
+<td>Normal</td>
+<td>A crew member injured after the crew pushed when they voted otherwise</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>OVERRULED_BY</code></td>
+<td>Normal</td>
+<td>Every voter whose vote differed from the decision</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>INJURED_AT_HAZARD</code></td>
+<td>Normal</td>
+<td>A crew member injured in any other case</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>PROTECTED_BY</code></td>
+<td>Normal</td>
+<td>A crew member who was protected or shielded</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>BIG_HAUL</code></td>
+<td>Normal</td>
+<td>Everyone aboard, when the mission brought back at least 1.5× a 4–5★ planet's listed share</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Fading:</strong> a strong memory stays strong through the end of the sector after the one where it formed (Okafor's backstory: through Sector 2), then becomes normal.</li>
+<li><strong>Limit:</strong> 5 memories per crew member. When the list is full, the oldest normal memory is removed; if all 5 are strong, the oldest strong one is.</li>
+</ul>
+<h3>A.8 Cargo and Mission Return Time</h3>
+<pre><code>Share per hazard = listed reward ÷ number of hazards (rounded down)
+Cargo            = sum of shares passed (×1.5 when pushed; ×2 when pushed at an Opportunity hazard)
+Time per hazard  = planned duration ÷ number of hazards
+Return time      = sum of the time for each hazard reached (×1.25 if pushed, ×0.5 if aborted)
+</code></pre>
+<p>The mission ends after an Abort, a failed check, or the last hazard.</p>
+<table>
+<thead>
+<tr>
+<th>Planet</th>
+<th>What happened</th>
+<th>Cargo</th>
+<th>Return time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4★ fuel (150, 60 min)</td>
+<td>Aborted at the first hazard (planet stays available)</td>
+<td>0</td>
+<td>30 × 0.5 = <strong>15 min</strong></td>
+</tr>
+<tr>
+<td>3★ ore (135, 40 min)</td>
+<td>Pushed deeper at the first hazard and failed</td>
+<td>0</td>
+<td>20 × 1.25 = <strong>25 min</strong></td>
+</tr>
+<tr>
+<td>3★ fuel (90, 40 min)</td>
+<td>Proceeded past both hazards</td>
+<td>45 + 45 = <strong>90</strong></td>
+<td><strong>40 min</strong></td>
+</tr>
+<tr>
+<td>3★ fuel (90, 40 min)</td>
+<td>Pushed deeper past both hazards</td>
+<td>67 + 67 = <strong>134</strong></td>
+<td>25 + 25 = <strong>50 min</strong></td>
+</tr>
+<tr>
+<td>2★ ore (60, 20 min), Opportunity hazard</td>
+<td>Pushed deeper and passed</td>
+<td><strong>120</strong></td>
+<td><strong>25 min</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The Bridge countdown changes to the real return time at the moment the crew turn back, not at launch.</p>
+<h3>A.9 Ship Time, Tutorial, Recall and Jumping</h3>
+<ul>
+<li><strong>Ship time</strong> runs while at least one shuttle is out. Deep Scan (+1 hour) and Rest (to the next recovery) advance it instantly and are available only with every shuttle home; Rest only when someone is injured.</li>
+<li><strong>Confirmation:</strong> Rest or Deep Scan that would let the storm reach the ship, and a launch whose longest possible return time (every hazard pushed) is later than the storm's arrival, ask for confirmation first. Event options that would let the storm reach the ship aren't offered (every event has a safe option).</li>
+<li><strong>Tutorial:</strong> two scripted missions on two fixed 1★ planets outside Sector 1's four, 2 minutes each, with fixed outcomes (2.2). Deep Scan, Rest, Recall and upgrades are locked, and the storm doesn't move, until both missions are collected.</li>
+<li><strong>Recall:</strong> each hazard is decided at the end of its part of the trip. A recall turns the shuttle back as if the crew had aborted at their next hazard: decided hazards keep all their results, and the rest of the sealed result is discarded.</li>
+<li><strong>Jump:</strong> needs every shuttle home and enough fuel. Leftover fuel and ore carry over; unvisited planets are left behind.</li>
+</ul>
+<h3>A.10 Sector Events</h3>
+<p>Three per run (on arrival in Sectors 2, 3 and 4), no repeats. Options the player can't afford, or that would let the storm reach the ship, aren't offered.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Event</th>
+<th>Drawn when</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td><strong>Distress beacon:</strong> stranded miners</td>
+<td>Kade hasn't joined</td>
+<td>A) Rescue them: Kade joins; storm 2h sooner · B) Salvage their wrecked rig: +80 ore; storm 1h sooner · C) Ignore</td>
+</tr>
+<tr>
+<td>E2</td>
+<td><strong>Medical frigate wreck</strong></td>
+<td>Mira hasn't joined</td>
+<td>A) Search the wreck: Mira joins; storm 2h sooner · B) Take its supplies: all injured crew recover now · C) Ignore</td>
+</tr>
+<tr>
+<td>E3</td>
+<td><strong>Ion current</strong></td>
+<td>Always drawn when the storm is 1 sector away or closer</td>
+<td>A) Ride the current: storm 2h later; −40 fuel · B) Stay on course</td>
+</tr>
+<tr>
+<td>E4</td>
+<td><strong>Derelict refinery</strong></td>
+<td>—</td>
+<td>A) Restart it: +60 fuel; a random crew member is injured · B) Strip it: +60 ore · C) Ignore</td>
+</tr>
+<tr>
+<td>E5</td>
+<td><strong>Passing freighter</strong></td>
+<td>—</td>
+<td>A) Trade 60 ore for 40 fuel · B) Trade 40 fuel for 80 ore · C) Decline</td>
+</tr>
+<tr>
+<td>E6</td>
+<td><strong>Old grudge</strong></td>
+<td>Two crew have a score of −1 or lower toward each other</td>
+<td>A) Hold a hearing: both scores +1; storm 1h sooner · B) Let it go</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Priority:</strong> if the crew is down to 3 or fewer, E1 or E2 is drawn while a recruit is available; if the storm is 1 sector away or closer, E3 is drawn; otherwise random.</p>
+</body></html>

@@ -1,0 +1,62 @@
+[
+  {
+    "speakerId": "reyes",
+    "defaultTone": "blunt",
+    "speechStyle": "Short, steady, pilot-minded phrases. Notices heading, drift and flight conditions first. Defers to the Captain's order and says so plainly, then names who she is covering.",
+    "neverSays": [
+      "I don't care what the Captain ordered",
+      "Every crewmate for themselves",
+      "Let's burn it all"
+    ]
+  },
+  {
+    "speakerId": "okafor",
+    "defaultTone": "blunt",
+    "speechStyle": "Clipped, commanding fragments. Says go, not why. Notices the objective and what's left to take. Rarely hedges or asks. Sounds like a veteran soldier who treats caution as delay.",
+    "neverSays": [
+      "Maybe we should turn back",
+      "Let's play it safe",
+      "I'm not sure about this"
+    ]
+  },
+  {
+    "speakerId": "lin",
+    "defaultTone": "anxious",
+    "speechStyle": "Quick, worried, clinical phrasing. Notices injuries, odds and what could go wrong first. Questions risks aloud. Trails into short second thoughts, yet plainly states her objection.",
+    "neverSays": [
+      "Push deeper, no problem",
+      "Injuries are no big deal",
+      "Let's go for the big haul"
+    ]
+  },
+  {
+    "speakerId": "vasquez",
+    "defaultTone": "wry",
+    "speechStyle": "Dry, calculating, with engineer's eye for structures, wear and yield. Weighs worth against effort aloud. Understated quips about equipment or cost; keeps sentences compact.",
+    "neverSays": [
+      "Money means nothing to me",
+      "Leave the rich haul behind",
+      "Joking about injuries or death"
+    ]
+  },
+  {
+    "speakerId": "kade",
+    "defaultTone": "blunt",
+    "speechStyle": "Fast, loose, impatient, pilot-flavored. Talks in speed and routes, with short punchy bursts and few full sentences. Younger-sounding energy, less authority than Okafor, more restlessness.",
+    "neverSays": [
+      "Let's slow down and think",
+      "I'll wait for orders",
+      "Better safe than sorry"
+    ]
+  },
+  {
+    "speakerId": "mira",
+    "defaultTone": "warm",
+    "speechStyle": "Calm, practical, caring. Asks after people before cargo. Uses plain medical vocabulary and gentle, steady rhythm. Supports the Captain's call and offers concrete help, never speeches.",
+    "neverSays": [
+      "Leave them behind",
+      "Cargo matters more than people",
+      "Graphic descriptions of injuries"
+    ]
+  }
+]

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Starship Dispatch — GDD v1.4 — Appendix F — Feature Checklist</title><style>
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-left { content: "Starship Dispatch · Game Design Document v1.4"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8599; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --accent: #2f5d9f; --ink: #1f2430; --muted: #5b6577; --line: #d5dbe5; --soft: #f5f7fb; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--ink); background: #fff; margin: 0; }
+h1, h2, h3, h4 { color: #16233b; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+h2 { font-size: 19pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4pt; margin: 0 0 12pt; break-before: page; page-break-before: always; }
+h3 { font-size: 12.5pt; margin: 18pt 0 6pt; }
+p { margin: 0 0 7pt; }
+p:has(+ table), p:has(+ ul), p:has(+ ol), p:has(+ pre), p:has(+ blockquote), p:has(+ .figure) { break-after: avoid; page-break-after: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 2pt 0; }
+ul, ol { break-inside: avoid; page-break-inside: avoid; }
+li > ul, li > ol { margin: 2pt 0; }
+strong { color: #111a2e; }
+hr { display: none; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 11pt; font-size: 8.4pt; line-height: 1.36; }
+th, td { border: 1px solid var(--line); padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
+th { background: #eaf0f8; color: #16233b; font-weight: 700; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+table.long { break-inside: auto; page-break-inside: auto; }
+thead { display: table-header-group; }
+table:not(:has(thead)) th, table:not(:has(thead)) td { padding: 3pt 6pt; }
+table:not(:has(thead)) td:first-child { width: 22%; }
+blockquote { margin: 8pt 0 10pt; padding: 7pt 11pt; background: var(--soft); border-left: 3px solid var(--accent); color: #27324a; break-inside: avoid; }
+blockquote p:last-child { margin-bottom: 0; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; background: #f1f3f7; padding: 0 1.5pt; border-radius: 3px; }
+pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 6px; padding: 7pt 10pt; font-size: 7.6pt; line-height: 1.32; white-space: pre-wrap; break-inside: avoid; page-break-inside: avoid; margin: 6pt 0 10pt; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.figure { margin: 8pt 0 10pt; break-inside: avoid; }
+.figure svg { width: 100%; height: auto; display: block; }
+
+.cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; page-break-after: always; }
+.cover .eyebrow { font-size: 10pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-top: 30mm; }
+.cover h1 { font-size: 40pt; margin: 6pt 0 4pt; color: #101a2f; border: none; }
+.cover .subtitle { font-size: 16pt; color: var(--muted); margin-bottom: 14pt; }
+.cover .meta { font-size: 10.5pt; color: var(--ink); border-top: 2px solid var(--accent); padding-top: 9pt; display: inline-block; }
+.cover .note { font-size: 10pt; color: var(--muted); margin-top: 8pt; }
+.cover .contents h4 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 6pt; }
+.cover .contents ol, .cover .contents ul { font-size: 10.5pt; margin-bottom: 10pt; }
+.cover .contents .small { font-size: 9pt; color: var(--muted); }
+
+.appx-head { border-bottom: 2px solid var(--accent); padding-bottom: 8pt; margin-bottom: 14pt; }
+.appx-head .eyebrow { font-size: 9pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.appx-head h1 { font-size: 22pt; margin: 4pt 0 0; }
+.appx-head .meta { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+</style></head><body>
+<header class="appx-head">
+  <div class="eyebrow">Starship Dispatch · Game Design Document v1.4</div>
+  <h1>Appendix F — Feature Checklist</h1>
+  <div class="meta">Appendix to the Starship Dispatch Game Design Document · November 2026</div>
+</header><h3>F.1 How the Builder Uses This List</h3>
+<p>Every feature of this build (1.5) is one row. The Builder (4.2) compares the codebase with this list to find what's missing, then orders the work using each row's dependencies and tier. The list says only <strong>what</strong> must exist and how to check it; whether a feature is built is worked out from the code each time, never written here.</p>
+<ul>
+<li><strong>Module:</strong> <code>shared</code> (rules and JSON contracts), <code>server</code> (Ktor backend) or <code>app</code> (Compose client) (4.5). A row can only be built once its module exists.</li>
+<li><strong>Code:</strong> the main Kotlin types the feature adds. If they exist but their test doesn't pass, the feature is partly built.</li>
+<li><strong>Test:</strong> the <code>kotlin.test</code> class that must pass for the feature to count as done. <em>Developer check</em> means the developer confirms it by playing; the Builder can write it but not mark it done.</li>
+<li><strong>Tier</strong>, from most to least important (1.5, Appendix C):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Never cut</strong></td>
+<td>Listed under "never cut" in 1.5</td>
+</tr>
+<tr>
+<td><strong>Minimum</strong></td>
+<td>Part of the minimum shippable build</td>
+</tr>
+<tr>
+<td><strong>Full</strong></td>
+<td>In this build, but neither minimum nor on the cut list</td>
+</tr>
+<tr>
+<td><strong>Cut 5 … Cut 1</strong></td>
+<td>On the cut list; Cut 1 is cut first, so it's built last</td>
+</tr>
+</tbody>
+</table>
+<p>Where 1.5 doesn't name a feature directly, its tier follows from what depends on it:</p>
+<ul>
+<li><strong>Content loader (F23): Minimum.</strong> The rules version needs the fixed quotes (3.5).</li>
+<li><strong>JSON contracts and the vote check (F11, F12): Never cut.</strong> They are the AI pipeline checks.</li>
+<li><strong>Event drawing and E3 Ion current (F25): Full.</strong> E3 is neither in the minimum build nor on the cut list.</li>
+<li><strong>Bonded state (F07): Cut 4,</strong> its own row because the cut list names it.</li>
+</ul>
+<p>Prompt tests (Evaluator) and balance runs (Balance Simulator) are separate agents (4.2) and aren't listed here.</p>
+<h3>F.2 Shared Module: Rules and Contracts</h3>
+<table class="long">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>GDD</th>
+<th>Module</th>
+<th>Code</th>
+<th>Depends on</th>
+<th>Tier</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>Core data models: crew, classes, traits, hazards, planets, actions, orders, shuttle</td>
+<td>2.5–2.8, A.2</td>
+<td>shared</td>
+<td><code>CrewMember</code>, <code>Hazard</code>, <code>Planet</code>, <code>Shuttle</code></td>
+<td>—</td>
+<td>Minimum</td>
+<td><em>Types exist</em></td>
+</tr>
+<tr>
+<td>F02</td>
+<td>Safety check</td>
+<td>A.1</td>
+<td>shared</td>
+<td><code>SafetyCheck</code></td>
+<td>F01</td>
+<td>Minimum</td>
+<td><code>SafetyCheckTest</code></td>
+</tr>
+<tr>
+<td>F03</td>
+<td>The 12 hazards and their categories</td>
+<td>2.7</td>
+<td>shared</td>
+<td><code>Hazards</code></td>
+<td>F01</td>
+<td>Minimum</td>
+<td><code>HazardsTest</code></td>
+</tr>
+<tr>
+<td>F04</td>
+<td>Planet table: duration, fuel and ore by danger; danger range by sector</td>
+<td>2.5, A.6</td>
+<td>shared</td>
+<td><code>PlanetTable</code></td>
+<td>F01</td>
+<td>Minimum</td>
+<td><code>PlanetTableTest</code></td>
+</tr>
+<tr>
+<td>F05</td>
+<td>Cargo and return time, including the Engineer's +20% ore</td>
+<td>A.8, 2.6</td>
+<td>shared</td>
+<td><code>CargoAndTime</code></td>
+<td>F04</td>
+<td>Minimum</td>
+<td><code>CargoAndTimeTest</code></td>
+</tr>
+<tr>
+<td>F06</td>
+<td>Relationship scores, Strained and Distrust, easing with ship time and jumps</td>
+<td>A.4</td>
+<td>shared</td>
+<td><code>Relationships</code></td>
+<td>F01</td>
+<td>Minimum</td>
+<td><code>RelationshipsTest</code></td>
+</tr>
+<tr>
+<td>F07</td>
+<td>Bonded state: +5% safety, Loyal protects a Bonded crewmate</td>
+<td>A.1, A.4, A.5</td>
+<td>shared</td>
+<td><code>Relationships</code> (Bonded)</td>
+<td>F02, F06</td>
+<td>Cut 4</td>
+<td><code>BondedTest</code></td>
+</tr>
+<tr>
+<td>F08</td>
+<td>Memories: types, strength, when strong ones apply, fading, the 5-memory limit; Okafor's backstory</td>
+<td>A.7, 3.3, 2.6, B.1, B.2</td>
+<td>shared</td>
+<td><code>CrewMemory</code></td>
+<td>F01</td>
+<td>Never cut</td>
+<td><code>CrewMemoryTest</code></td>
+</tr>
+<tr>
+<td>F09</td>
+<td>Allowed actions and fallback votes, including the actions strong memories add</td>
+<td>A.5, 3.2</td>
+<td>shared</td>
+<td><code>CrewRules</code></td>
+<td>F01, F08</td>
+<td>Never cut</td>
+<td><code>CrewRulesTest</code></td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Crew decider interface and its rules version</td>
+<td>3.5</td>
+<td>shared</td>
+<td><code>CrewDecider</code>, <code>RulesCrewDecider</code></td>
+<td>F09</td>
+<td>Never cut</td>
+<td><code>RulesCrewDeciderTest</code></td>
+</tr>
+<tr>
+<td>F11</td>
+<td>JSON contracts: launch request, Crew Agent input and vote, mission report</td>
+<td>4.6, B.1–B.5</td>
+<td>shared</td>
+<td><code>LaunchRequest</code>, <code>CrewAgentInput</code>, <code>CrewVoteDto</code>, <code>MissionReport</code></td>
+<td>F01, F08</td>
+<td>Never cut</td>
+<td><code>ContractsTest</code></td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Vote check: protected crewmate aboard, quote ≤ 80 characters, profanity filter</td>
+<td>4.6 (stage 7)</td>
+<td>shared</td>
+<td><code>CrewVoteCheck</code></td>
+<td>F11</td>
+<td>Never cut</td>
+<td><code>CrewVoteCheckTest</code></td>
+</tr>
+<tr>
+<td>F13</td>
+<td>Hazard resolution: leader's decision, safety check, protect and shield, injury, death; seeded random</td>
+<td>A.2, A.3, 2.9</td>
+<td>shared</td>
+<td><code>HazardResolver</code></td>
+<td>F02, F05, F10</td>
+<td>Minimum</td>
+<td><code>HazardResolverTest</code></td>
+</tr>
+<tr>
+<td>F14</td>
+<td>Mission resolution: every hazard worked out at launch, sealed, with return and turn-back times</td>
+<td>2.9, A.8, 4.6 (stages 8–9)</td>
+<td>shared</td>
+<td><code>MissionResolver</code></td>
+<td>F13</td>
+<td>Minimum</td>
+<td><code>MissionResolverTest</code></td>
+</tr>
+<tr>
+<td>F15</td>
+<td>Results at return: cargo, injuries, deaths, memories, relationship changes; Disobeyed, Acted against type and Shielded tags</td>
+<td>3.3, A.2, A.4, A.7, 4.6 (stage 10)</td>
+<td>shared</td>
+<td><code>MissionReturn</code></td>
+<td>F06, F08, F14</td>
+<td>Never cut</td>
+<td><code>MissionReturnTest</code></td>
+</tr>
+<tr>
+<td>F16</td>
+<td>Ship time and the void storm</td>
+<td>2.10, A.9</td>
+<td>shared</td>
+<td><code>ShipClock</code></td>
+<td>F01</td>
+<td>Never cut</td>
+<td><code>ShipClockTest</code></td>
+</tr>
+<tr>
+<td>F17</td>
+<td>Jump: fuel costs, every shuttle home, leftovers carry over</td>
+<td>2.10, A.9</td>
+<td>shared</td>
+<td><code>Jump</code></td>
+<td>F16</td>
+<td>Minimum</td>
+<td><code>JumpTest</code></td>
+</tr>
+<tr>
+<td>F18</td>
+<td>Sector generation: planets, hazard selection, fuel guarantee</td>
+<td>A.6</td>
+<td>shared</td>
+<td><code>SectorGenerator</code></td>
+<td>F03, F04, F06, F08</td>
+<td>Minimum</td>
+<td><code>SectorGeneratorTest</code></td>
+</tr>
+<tr>
+<td>F19</td>
+<td>Deep Scan and Rest</td>
+<td>2.4, A.9</td>
+<td>shared</td>
+<td><code>DeepScan</code>, <code>Rest</code></td>
+<td>F16, F18</td>
+<td>Minimum</td>
+<td><code>DeepScanAndRestTest</code></td>
+</tr>
+<tr>
+<td>F20</td>
+<td>Recall</td>
+<td>A.9, 4.6</td>
+<td>shared</td>
+<td><code>Recall</code></td>
+<td>F14, F16</td>
+<td>Minimum</td>
+<td><code>RecallTest</code></td>
+</tr>
+<tr>
+<td>F21</td>
+<td>Storm warning: confirmation before a launch, Rest or Deep Scan that could end the run</td>
+<td>A.9, 2.4</td>
+<td>shared</td>
+<td><code>StormWarning</code></td>
+<td>F05, F16</td>
+<td>Minimum</td>
+<td><code>StormWarningTest</code></td>
+</tr>
+<tr>
+<td>F22</td>
+<td>Tutorial: two scripted missions with fixed outcomes; locks until both are collected</td>
+<td>2.2, A.9</td>
+<td>shared</td>
+<td><code>Tutorial</code></td>
+<td>F08, F14</td>
+<td>Minimum</td>
+<td><code>TutorialTest</code></td>
+</tr>
+<tr>
+<td>F23</td>
+<td>Content loader: crew lines, hazard text and sector events from the content tools' JSON</td>
+<td>4.9, 3.5</td>
+<td>shared</td>
+<td><code>ContentLoader</code></td>
+<td>F01</td>
+<td>Minimum</td>
+<td><code>ContentLoaderTest</code></td>
+</tr>
+<tr>
+<td>F24</td>
+<td>Win, loss and the Crew Log</td>
+<td>2.13</td>
+<td>shared</td>
+<td><code>RunEnd</code>, <code>CrewLog</code></td>
+<td>F08, F16, F17</td>
+<td>Never cut</td>
+<td><code>RunEndTest</code></td>
+</tr>
+<tr>
+<td>F25</td>
+<td>Sector events: drawing rules and E3 Ion current</td>
+<td>2.11, A.10</td>
+<td>shared</td>
+<td><code>SectorEvents</code></td>
+<td>F06, F16</td>
+<td>Full</td>
+<td><code>SectorEventsTest</code></td>
+</tr>
+<tr>
+<td>F26</td>
+<td>Events E4–E6</td>
+<td>A.10</td>
+<td>shared</td>
+<td><code>SectorEvents</code> (E4–E6)</td>
+<td>F25</td>
+<td>Cut 5</td>
+<td><code>EventsE4E6Test</code></td>
+</tr>
+<tr>
+<td>F27</td>
+<td>Sector 5 and the 4→5 jump</td>
+<td>2.10, A.6</td>
+<td>shared</td>
+<td><code>Jump</code>, <code>SectorGenerator</code> (Sector 5)</td>
+<td>F17, F18</td>
+<td>Cut 3</td>
+<td><code>SectorFiveTest</code></td>
+</tr>
+<tr>
+<td>F28</td>
+<td>Upgrades: Shuttle Bay, Fuel Refinery, Medbay</td>
+<td>2.12</td>
+<td>shared</td>
+<td><code>Upgrades</code></td>
+<td>F05, F16</td>
+<td>Cut 2</td>
+<td><code>UpgradesTest</code></td>
+</tr>
+<tr>
+<td>F29</td>
+<td>Recruits Kade and Mira, with events E1–E2</td>
+<td>2.6, A.10</td>
+<td>shared</td>
+<td><code>Recruits</code></td>
+<td>F25</td>
+<td>Cut 1</td>
+<td><code>RecruitsTest</code></td>
+</tr>
+</tbody>
+</table>
+<h3>F.3 Backend and App</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>GDD</th>
+<th>Module</th>
+<th>Code</th>
+<th>Depends on</th>
+<th>Tier</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F30</td>
+<td>Backend: Ktor server and SQLite run state</td>
+<td>4.5</td>
+<td>server</td>
+<td><code>Application</code>, <code>RunStore</code></td>
+<td>F11</td>
+<td>Minimum</td>
+<td><code>RunStoreTest</code></td>
+</tr>
+<tr>
+<td>F31</td>
+<td>Crew Agent client: Claude Haiku 5.5, structured output, stop reason checked, retries within the 30-second deadline</td>
+<td>3.2, 4.2, 4.6 (stages 4–6)</td>
+<td>server</td>
+<td><code>CrewAgent</code></td>
+<td>F10, F11, F12, F30</td>
+<td>Never cut</td>
+<td><code>CrewAgentContractTest</code> (recorded replies)</td>
+</tr>
+<tr>
+<td>F32</td>
+<td>Agent call logging (<code>agent_calls</code>)</td>
+<td>4.6</td>
+<td>server</td>
+<td><code>AgentCallLog</code></td>
+<td>F31</td>
+<td>Never cut</td>
+<td><code>AgentCallLogTest</code></td>
+</tr>
+<tr>
+<td>F33</td>
+<td>AI switch and per-decision fallback, with the "Comms static" icon</td>
+<td>3.5</td>
+<td>server</td>
+<td><code>CrewDeciderSwitch</code></td>
+<td>F10, F31</td>
+<td>Never cut</td>
+<td><code>CrewDeciderSwitchTest</code></td>
+</tr>
+<tr>
+<td>F34</td>
+<td>Screens: Bridge, Scan, Dispatch, Mission Report, Crew</td>
+<td>2.3</td>
+<td>app</td>
+<td><code>BridgeScreen</code>, <code>ScanScreen</code>, <code>DispatchScreen</code>, <code>ReportScreen</code>, <code>CrewScreen</code></td>
+<td>F11</td>
+<td>Minimum</td>
+<td><em>Developer check</em></td>
+</tr>
+<tr>
+<td>F35</td>
+<td>"Shuttle home" notification</td>
+<td>1.5, 4.5</td>
+<td>app</td>
+<td><code>ShuttleHomeNotifier</code></td>
+<td>F34</td>
+<td>Never cut</td>
+<td><em>Developer check</em></td>
+</tr>
+</tbody>
+</table>
+</body></html>

@@ -1,0 +1,4483 @@
+{
+  "status": "complete",
+  "run": "20261122-230413",
+  "model": "claude-sonnet-5-5",
+  "seconds": 114.69023323059082,
+  "cost": "$0.89",
+  "gddVersion": "1.3",
+  "lines": [
+    {
+      "lineId": "crew:reyes.action.push_deeper",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "You said bring it home, Captain. Taking us further in.",
+          "score": 87,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 22,
+            "form": 25,
+            "fit": 15
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "You said bring it home, Captain.",
+              "severity": "minor",
+              "problem": "Names the Captain's order, which varies per mission; this is an undecided question, but the line also does not show a push.",
+              "fix": "Express the push decision without relying on a specific order.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is clean on world and form, but it reads as procedural rather than pushing for more. Its frame also shares wording with other Push lines in the slot (fit)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:reyes.action.proceed",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Holding course, Captain. Carrying on as ordered.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Loyal, order-following Reyes proceeding is plausible and the line is plain. It is a little generic but fits the proceed slot and breaks no rule."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:reyes.action.abort",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Turning us back, Captain. This isn't worth the crew.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 25,
+            "fit": 18
+          },
+          "violations": [
+            {
+              "rule": "A.5",
+              "quote": "This isn't worth the crew.",
+              "severity": "minor",
+              "problem": "Loyal Reyes aborts only under Nobody gets hurt or on 3★+, and the line gives a safety rationale that clashes with the Bring it home framing; it is also close to other lines in the slot.",
+              "fix": "Make the reason concrete about the abort without an unsupported value judgment.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line clearly signals an abort and breaks no hard rule. The generic rationale overlaps other abort lines in the slot, so fit loses points."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:reyes.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "I won't push us into another loss. Not after {crewmate}.",
+          "score": 100,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 25,
+            "form": 25,
+            "fit": 25
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "The line is haunted, names the lost crewmate with a placeholder, shows the vote changing, and does not claim a specific hazard or pronoun. It fits the memory slot cleanly."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:reyes.refusal",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Captain, flying beside {crewmate} is more than I can do right now.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 22,
+            "form": 25,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "4.9",
+              "quote": "is more than I can do right now",
+              "severity": "minor",
+              "problem": "Vague phrasing does not make clear that Reyes refuses to fly with the crewmate.",
+              "fix": "State the refusal directly.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The refusal is polite but reads as soft and does not clearly say Reyes will not fly with {crewmate}. Fit suffers from that vagueness."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:okafor.action.push_deeper",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Push through. Keep moving.",
+          "score": 100,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 25,
+            "form": 25,
+            "fit": 25
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "This line is blunt and fits Reckless Okafor pushing deeper, in the style of the voice references. It does the job of the slot."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:okafor.action.proceed",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "On target. Continue. Try not to make it interesting.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 25,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 T2",
+              "quote": "Try not to make it interesting.",
+              "severity": "minor",
+              "problem": "The dry humor is about the mission, not gear or logistics.",
+              "fix": "Aim the wry remark at equipment or logistics.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The wry understatement is in character, but T2 limits humor to gear and logistics. Otherwise the line works."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:okafor.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Turn us around. I won't lose anyone else the way I lost {crewmate}.",
+          "score": 100,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 25,
+            "form": 25,
+            "fit": 25
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "The line is haunted, uses the placeholder, and explains the abort vote. It works for the memory type with no invention."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:okafor.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Captain's order stands. {crewmate} got hurt on my call.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 24,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "A.7",
+              "quote": "Captain's order stands.",
+              "severity": "minor",
+              "problem": "Reads as a statement about the current order rather than a recollection of disobeying; the earlier disobedience is only implied.",
+              "fix": "Make the remembered disobedience clearer.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The haunted tone and hurt crewmate are present, so the memory is recognizable. The disobedience itself is only implied, which weakens fit slightly."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:okafor.refusal",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "{crewmate} stays off my shuttle.",
+          "score": 100,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 25,
+            "form": 25,
+            "fit": 25
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "The line is blunt, clear and in character, and it states the refusal directly."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:okafor.backstory",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Not again. Not like Tomas.",
+          "score": 97,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 25,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 T4",
+              "quote": "Not again. Not like Tomas.",
+              "severity": "minor",
+              "problem": "The line is copied verbatim from the T4 voice reference, so it adds nothing new beyond the sample.",
+              "fix": "None needed if the reference is meant to ship as the backstory line; otherwise vary the wording.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "It matches Okafor's backstory (Tomas, Structural, abort) and is haunted, in first person, and under 80 characters. It is the exact T4 reference line, which is acceptable for this slot, so only a minor note applies."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:lin.action.proceed",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Okay, carrying on. Is everyone still standing?",
+          "score": 87,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 19,
+            "form": 25,
+            "fit": 18
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "Is everyone still standing?",
+              "severity": "minor",
+              "problem": "The question reads as a worried check-in, so the anxious tone carries little immediate risk and it fits Lin's proceed vote weakly.",
+              "fix": "Make the anxiety about a concrete risk while still voting to carry on.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T4",
+              "quote": "Okay, carrying on. Is everyone still standing?",
+              "severity": "minor",
+              "problem": "The frame and wording closely echo the sibling line 'Carrying on, Captain. Tell me if anyone's hurt.', so the two are not distinct.",
+              "fix": "Give this line a different frame from the other carrying-on lines.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is clean on world and form, and it reads as a Cautious Medic's proceed. It is weakly anxious and repeats the frame of 'Carrying on, Captain. Tell me if anyone's hurt.' (T3, T4), so it needs a more distinct anxious beat."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:lin.action.abort",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Turn back. Now. This is how people get hurt.",
+          "score": 97,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 24,
+            "form": 25,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "This is how people get hurt.",
+              "severity": "minor",
+              "problem": "It is slightly generic and does not name the immediate risk, but it still matches the abort vote and Lin's Cautious trait.",
+              "fix": "Optionally tie the warning to the situation more concretely.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "This is a clear abort, anxious and in Lin's Cautious voice, and it is distinct from the other abort lines. Only a minor note about generality."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:lin.refusal",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "I can't share a shuttle with {crewmate}. What if it goes wrong?",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "What if it goes wrong?",
+              "severity": "minor",
+              "problem": "The line is vague and states no reason beyond worry, though it still makes the refusal clear.",
+              "fix": "Make the refusal's anxiety a little more specific to distrust.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "It refuses to fly with {crewmate} in an anxious, Cautious voice and uses the placeholder correctly. It is a little vague about the distrust but does the refusal job."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:vasquez.action.push_deeper",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Bigger haul if we lean in. Worth the extra minutes.",
+          "score": 98,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 24,
+            "form": 25,
+            "fit": 24
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "Worth the extra minutes.",
+              "severity": "minor",
+              "problem": "The wry tone is faint; the logistics humor is mild.",
+              "fix": "Sharpen the dry understatement about time or gear.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits Greedy Vasquez, who pushes for a bigger haul, and it mentions logistics (the extra minutes) accurately without naming the order. It is distinct in its slot. The wry tone is slight but acceptable."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:vasquez.action.proceed",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Standard take. Nothing exciting, nothing broken.",
+          "score": 92,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 25,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 T4",
+              "quote": "Standard take. Nothing exciting, nothing broken.",
+              "severity": "minor",
+              "problem": "The line is generic and doesn't signal Greedy Vasquez's trait; it would fit any crew member, and it duplicates a line shown in Lin's proceed slot.",
+              "fix": "Add a Greedy flavor, such as weighing the prize, so the line belongs to Vasquez.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "It is acceptable wry gear-adjacent humor and the proceed vote is clear. It is identical to another line in the proceed pool and lacks Vasquez's Greedy trait (T4 distinctness)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:vasquez.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "{crewmate} died on a push I voted for. The math changed.",
+          "score": 90,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 22,
+            "form": 25,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "A.7",
+              "quote": "The math changed.",
+              "severity": "minor",
+              "problem": "The line does not say the vote is now to abort or protect; the change of action is only implied.",
+              "fix": "State the turning-back intent plainly.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T3",
+              "quote": "{crewmate} died on a push I voted for.",
+              "severity": "minor",
+              "problem": "It names the death but not the hazard category, though A.7 ties the memory to a same-category hazard; this is acceptable.",
+              "fix": "Optional: none required.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line recalls a death after his own pushing vote and correctly describes the memory type, so the world facts are fine. It leaves the changed action implicit, so the player does not clearly see an abort (A.7)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:vasquez.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Cheaper to follow orders than repeat what happened to {crewmate}.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 22,
+            "form": 25,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "A.7",
+              "quote": "Cheaper to follow orders than repeat what happened to {crewmate}.",
+              "severity": "minor",
+              "problem": "It says nothing about disobeying an order or the crewmate being hurt, so the memory type is only inferred from 'what happened'.",
+              "fix": "Name that skipping the order got {crewmate} hurt.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line points to obeying the order and uses wry-haunted phrasing consistent with Vasquez. It's vague about the injury and disobedience (A.7), so the memory type isn't clear. It also avoids naming the specific order, which suits the undecided question."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:vasquez.refusal",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "{crewmate} costs me more than the haul pays. Pass.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 24,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 T4",
+              "quote": "{crewmate} costs me more than the haul pays. Pass.",
+              "severity": "minor",
+              "problem": "Same text appears in Lin's refusal slot list, so the two characters' lines are not distinct.",
+              "fix": "Keep it for Vasquez only and give Lin a different line.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "A Greedy, wry refusal with the placeholder used correctly, and the haul framing fits Vasquez. It is shared with Lin's pool, a minor distinctness issue."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:kade.action.push_deeper",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Floor it! I can make that angle.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 21,
+            "form": 25,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W7",
+              "quote": "I can make that angle.",
+              "severity": "minor",
+              "problem": "'That angle' implies a specific maneuver or terrain feature that the GDD doesn't name, and it reads as Pilot-only.",
+              "fix": "Remove the angle reference and keep generic reckless push language.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T3",
+              "quote": "Floor it!",
+              "severity": "minor",
+              "problem": "The exclamation is closer to frantic than blunt, against the 'tense, not frantic' tone.",
+              "fix": "Use a flatter, direct push line.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "It clearly votes to push deeper and suits Reckless Kade, with no pronoun issues. 'Make that angle' invents a maneuver tactic (W8) and 'Floor it!' leans frantic (T1)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:kade.action.proceed",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Straight line, no tricks. Let's fly.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 19,
+            "form": 25,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "Straight line, no tricks. Let's fly.",
+              "severity": "minor",
+              "problem": "Reads as generic and is not clearly a proceed vote; it carries little Reckless character and no weight of a decision.",
+              "fix": "Make it a blunt proceed that says they are carrying on, with a trace of Kade's impatience.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T4",
+              "quote": "Straight line, no tricks.",
+              "severity": "minor",
+              "problem": "The line is already used as a sibling line in this slot for other speakers, so it is not distinct.",
+              "fix": "Give Kade a wording only Kade would use.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Within limits and GDD-consistent, with no invention. It is bland for Reckless Kade and does not say plainly that the crew proceeds (fit, T3). The same line appears in other slots, so it needs distinct wording."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "fixed in pass 2",
+      "editSize": 0.67,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Not taking that angle again. {crewmate} didn't make it.",
+          "score": 83,
+          "passed": false,
+          "scores": {
+            "world": 25,
+            "voice": 18,
+            "form": 25,
+            "fit": 15
+          },
+          "violations": [
+            {
+              "rule": "A.7",
+              "quote": "Not taking that angle again.",
+              "severity": "minor",
+              "problem": "'That angle' implies a tactic or cause of the death that the GDD does not name, and it does not say the push was the player's own decision.",
+              "fix": "State that the speaker pushed and {crewmate} died, with no tactic.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T3",
+              "quote": "Not taking that angle again. {crewmate} didn't make it.",
+              "severity": "minor",
+              "problem": "The line is also used verbatim for Mira, so it is not distinct and loses the speaker's personal voice.",
+              "fix": "Write a line specific to Kade.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Haunted tone and the placeholder are right for a memory quote. 'That angle' hints at a tactic the GDD does not establish and weakens the link to a death after the speaker's own decision (A.7). The line is reused across speakers, so it is not distinct."
+        },
+        {
+          "pass": 1,
+          "text": "I voted to push, and {crewmate} died. I'm done pushing blind, Captain.",
+          "score": 83,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 20,
+            "form": 22,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 T1",
+              "quote": "I'm done pushing blind",
+              "severity": "minor",
+              "problem": "Declaring they are done pushing blind is a firm personality statement that sits oddly with a Reckless trait and implies a permanent change, whereas memories fade.",
+              "fix": "Frame it as this moment, such as not pushing this time, rather than a permanent change.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T3",
+              "quote": "I voted to push, and {crewmate} died.",
+              "severity": "minor",
+              "problem": "It names the vote and the death plainly but never names the hazard category the memory applies to, so it is thin as a haunted memory quote, and the 'blind' framing adds a judgment.",
+              "fix": "Keep the recalled loss and the guilt, and drop 'blind'.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "4.9",
+              "quote": "I'm done pushing blind, Captain.",
+              "severity": "minor",
+              "problem": "It does not clearly state the changed vote (Abort), so the player may not know what Kade is choosing.",
+              "fix": "State the turn-back choice, such as turning back.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line recalls the memory and uses the {crewmate} placeholder, and it fits Kade's voice. 'Done pushing blind' implies a permanent change and a judgment (T1, T3), and the line never says Kade is aborting, which weakens its fit. Make the vote change explicit and keep it situational.}",
+          "changed": "Replaced 'that angle' with a plain statement that Kade voted to push and {crewmate} died, and gave it Kade's own voice (A.7, T3)."
+        },
+        {
+          "pass": 2,
+          "text": "{crewmate} died on a push I voted for. Abort, Captain. Turn us back.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 22,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "Abort, Captain. Turn us back.",
+              "severity": "minor",
+              "problem": "The haunted memory quote turns into a blunt vote order, so the remembered loss gets less weight than the command.",
+              "fix": "Let the recalled loss carry the line and drop the explicit command, or keep it much shorter.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G3",
+              "quote": "{crewmate} died on a push I voted for.",
+              "severity": "minor",
+              "problem": "This opening matches the frame of another line in the slot ('{crewmate} died on a push I voted for. The math changed.'), so the lines are not distinct.",
+              "fix": "Use a different opening from the sibling line.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line names the memory correctly and keeps Kade's Reckless trait in view by using a push they voted for, and it uses no pronouns. Under 2.14 T3 it reads more as a blunt order than haunted, and it shares its opening frame with another line in the slot, which is a minor distinctness issue.",
+          "changed": "Dropped 'done pushing blind' (permanent change, judgment; T1/T3), kept the recalled loss and guilt, and stated the Abort vote plainly (4.9)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:kade.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Orders first. Last time I skipped them, {crewmate} paid.",
+          "score": 92,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 21,
+            "form": 25,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "A.7",
+              "quote": "Orders first.",
+              "severity": "minor",
+              "problem": "The tone is a blunt statement, not remembered guilt, and the quote does not make clear that the order was Captain's order.",
+              "fix": "Name the guilt or hurt more directly and tie it to following the Captain's order.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits the disobedience memory: they skipped orders and {crewmate} paid. Haunted tone is only lightly present, and the line reads as a rule statement."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:kade.refusal",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "I'd rather go solo than sit beside {crewmate}.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "I'd rather go solo than sit beside {crewmate}.",
+              "severity": "minor",
+              "problem": "The same line is used for Mira in this slot, so it is not distinct.",
+              "fix": "Give each speaker distinct wording.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Blunt refusal with a clear 'solo' choice and no invention. It is shared across speakers, which weakens distinctness."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:mira.action.push_deeper",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Understood, Captain. We go deeper, together.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 18,
+            "form": 25,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 T4",
+              "quote": "We go deeper, together.",
+              "severity": "minor",
+              "problem": "The line is sentimental and does not state a practical reason for pushing; it also does not reflect a Loyal order-following motive.",
+              "fix": "Tie the push to the Captain's order or protecting crew in plain terms.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits a push vote, uses she/her correctly and invents nothing. The warm tone slips toward sentiment and has no concrete reasoning (T1, T3)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:mira.action.proceed",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Carrying on, Captain. Tell me if anyone's hurt.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 24,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "Carrying on, Captain. Tell me if anyone's hurt.",
+              "severity": "minor",
+              "problem": "The same line appears for Kade's slot, so it is not distinct.",
+              "fix": "Keep Mira's care for injuries but vary the wording per speaker.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Warm, practical and Medic-appropriate, with proceed made clear. It overlaps with the same line elsewhere."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:mira.action.abort",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Let's go home. Nobody here needs to be hurt.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 19,
+            "form": 25,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 T1",
+              "quote": "Nobody here needs to be hurt.",
+              "severity": "minor",
+              "problem": "It echoes the 'Nobody gets hurt' order wording and is slightly sentimental rather than practical.",
+              "fix": "Use a concrete, practical reason for turning back.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "A clear abort vote, in Loyal and warm voice, with correct pronouns and no invention. It is somewhat soft and repeats the order phrasing."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:mira.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "We pushed, and {crewmate} died. Captain, please, let's turn back.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 20,
+            "form": 25,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 T1",
+              "quote": "Captain, please, let's turn back.",
+              "severity": "minor",
+              "problem": "The pleading edges toward sentimental and frantic rather than tense and humane.",
+              "fix": "State the memory plainly and ask for the abort without pleading.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T3",
+              "quote": "We pushed, and {crewmate} died.",
+              "severity": "minor",
+              "problem": "The line is the same as one in Kade's sibling list, so it is not distinct.",
+              "fix": "Distinguish it from the other speakers' lines.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "It names the death after a push and the placeholder, and fits the memory. The pleading is soft and the wording is duplicated in the slot."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "crew:mira.refusal",
+      "kind": "crew_quote",
+      "origin": "crew-lines.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "I'm sorry, Captain. Trust with {crewmate} is broken for now.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 23,
+            "form": 25,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 T3",
+              "quote": "I'm sorry, Captain. Trust with {crewmate} is broken for now.",
+              "severity": "minor",
+              "problem": "It is shared with Kade's slot and does not make clear that she will not fly together.",
+              "fix": "Say explicitly that she will not fly with {crewmate}.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The warm, humane tone suits Mira and invents nothing. It states broken trust but not plainly the refusal to fly, and it repeats another speaker's line."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:cave_in.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Dust sifts from the tunnel ceiling and loose rock clatters down the walls. The passage ahead is half buried in fresh rubble.",
+          "score": 85,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The passage ahead is half buried in fresh rubble.",
+              "severity": "minor",
+              "problem": "It adds a terrain state (a half-buried passage) that goes beyond what the hazard itself looks like.",
+              "fix": "Keep to dust, falling rock and sound, without describing a blocked passage.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "Dust sifts from the tunnel ceiling",
+              "severity": "minor",
+              "problem": "Names a tunnel ceiling, a terrain feature the GDD does not mention for this hazard.",
+              "fix": "Describe the ceiling and walls as rock without specifying a tunnel.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is a present-tense report with no weapons and fits the Cave-in setup. It adds a tunnel and a rubble-blocked passage, which are terrain features the GDD does not name (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:cave_in.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 25,
+            "form": 22,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "before the ceiling settled",
+              "severity": "minor",
+              "problem": "Implies a settling ceiling as a timing mechanism, which reads as a tactic or cause the GDD does not name.",
+              "fix": "Describe the crossing without a timing cause, keeping only the rubble and dust.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.9",
+              "quote": "left the dust cloud behind with the cargo secured",
+              "severity": "minor",
+              "problem": "Phrasing suggests leaving the site, which could imply the mission is ending even though another hazard may follow.",
+              "fix": "End on the cargo collected without implying departure.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Mostly grounded in the cave-in and does not send the crew home. Minor G1 narration issues: the 'ceiling settled' timing and the 'left ... behind' wording suggest an ending or tactic not in the GDD (2.9).."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:cave_in.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.9",
+              "quote": "the crew turned back to the shuttle",
+              "severity": "minor",
+              "problem": "Does not state that the cargo already collected is kept; the line only implies the crew returned, so the player cannot tell only this share was lost.",
+              "fix": "Say the crew returned with what they already had, as the collapsing shaft line does.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Plain injury and past tense fit a failed cave-in. Fit is weaker because it never states that earlier cargo is kept and only this share was lost (2.9)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:cave_in.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew backed out of the dusty tunnel before the ceiling shifted again and returned to the shuttle.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 25,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.9",
+              "quote": "before the ceiling shifted again",
+              "severity": "minor",
+              "problem": "'Again' implies an earlier shift and a cause for turning back that the GDD does not give; it also never says collected cargo is kept.",
+              "fix": "Drop 'again' and let the line end on keeping what they had collected.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Clear aborted outcome that matches the cave-in, but 'shifted again' adds an implied prior event (W8) and the line omits that collected cargo is kept (2.9)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:collapsing_shaft.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The vertical shaft groans. Timber supports bow inward, and the ladder rungs shake as grit streams down the walls.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "Timber supports bow inward, and the ladder rungs shake",
+              "severity": "minor",
+              "problem": "Timber supports and a ladder are objects the GDD doesn't name for this hazard.",
+              "fix": "Describe the shaft's walls, grit and groaning without naming supports or a ladder.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Evocative setup in present tense for the right hazard. W8 minor: timber supports and ladder rungs add objects the developer ruling forbids."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:collapsing_shaft.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.49,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them.",
+          "score": 71,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 14,
+            "fit": 14
+          },
+          "violations": [
+            {
+              "rule": "2.9",
+              "quote": "went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them",
+              "severity": "major",
+              "problem": "Says the crew went back up and brought the cargo out, implying the mission has ended, though another hazard may follow.",
+              "fix": "Describe getting past the shaft and collecting cargo without ending the trip.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "back up again before the walls closed in",
+              "severity": "minor",
+              "problem": "Adds a descent-and-return tactic and walls closing in, which the GDD does not name.",
+              "fix": "Keep to what the shaft itself does, like groaning and shifting.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The passed line sends the crew back up and out, which could contradict a following hazard (2.9, A.8). It also adds a descent/return tactic and closing walls (W8)."
+        },
+        {
+          "pass": 1,
+          "text": "The crew got past the groaning shaft as it shifted around them, and loaded this stretch's share of the cargo.",
+          "score": 87,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 20,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "loaded this stretch's share of the cargo",
+              "severity": "minor",
+              "problem": "'Share' is interface and mechanics wording in narration.",
+              "fix": "Say the crew loaded cargo without mentioning a share.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "as it shifted around them",
+              "severity": "minor",
+              "problem": "The shaft shifting is acceptable, but the line is vague and does not say how the crew got past, so it is generic for the hazard.",
+              "fix": "Add one sensory detail the hazard itself shows, such as bowed supports or falling grit.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is true to the GDD and the tone is right. 'This stretch's share' is mechanics wording in narration (G1), and the line has little detail specific to a collapsing shaft, which weakens fit.}",
+          "changed": "Removed the back-up-and-out return and the closing walls, so the trip is not ended and no tactic is added (2.9, W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:collapsing_shaft.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The supports snapped",
+              "severity": "minor",
+              "problem": "Supports are an object not named in the GDD for this hazard.",
+              "fix": "Say the shaft walls gave way instead.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Plain injury, past tense, and it states the shuttle left with what it already had, as 2.9 requires. Only a minor W8 issue with the supports."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:collapsing_shaft.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew stepped back from the bowing supports and climbed away from the shaft, and the shuttle turned for home.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 25,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "bowing supports",
+              "severity": "minor",
+              "problem": "Supports are an object the GDD does not name.",
+              "fix": "Refer to the bowing walls or groaning shaft.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Clear abort and a plain outcome that fits the slot. Minor W8 for the supports, and it doesn't say cargo is kept."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:drill_failure.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The drill shudders, then grinds to a stop. A burning smell rises from the housing and the bit is jammed in the rock.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "A burning smell rises from the housing and the bit is jammed in the rock",
+              "severity": "minor",
+              "problem": "Names a housing and a jammed bit, parts and a cause of failure that the GDD does not specify.",
+              "fix": "Describe only the drill shuddering, grinding and stopping.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Setup is present tense and matches drill failure, with sensory detail. W8 minor: the burning smell, housing and jammed bit add mechanism and cause the GDD doesn't name."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:drill_failure.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew freed the jammed bit, got the drill turning again and finished the cut. The cargo was loaded.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 23,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "freed the jammed bit, got the drill turning again",
+              "severity": "minor",
+              "problem": "Describes a repair tactic and mechanism not named in the GDD.",
+              "fix": "Say the drill ran again without detailing the fix.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "finished the cut",
+              "severity": "minor",
+              "problem": "'Cut' implies a completed operation in mechanical terms not established; mildly mechanics-flavored.",
+              "fix": "Say the crew finished the work or collected the share in plain terms.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Past tense, doesn't send crew home, and fits drill failure. Minor W8 for the repair tactic detail, and G1 for 'finished the cut'."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:drill_failure.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "score": 85,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The drill tore loose from its mount. {crewmate} was struck by the flying housing",
+              "severity": "minor",
+              "problem": "Invents a mount and a flying housing as the cause of injury.",
+              "fix": "Say the drill failed and {crewmate} was hurt, without naming parts.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.9",
+              "quote": "and the cut was abandoned",
+              "severity": "minor",
+              "problem": "Doesn't say the crew kept what they already collected; 'abandoned' reads as the whole work lost.",
+              "fix": "State the shuttle returned with what the crew already had.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Injury is plain and in past tense. W8 minor for the mount and housing mechanism, and 2.9 minor because the line never states earlier cargo is kept."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:drill_failure.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew left the stalled drill where it sat, packed up their tools and returned to the shuttle.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 22,
+            "voice": 24,
+            "form": 23,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "packed up their tools",
+              "severity": "minor",
+              "problem": "Adds a tactic/action (packing tools) the hazard doesn't name, though it is generic work gear.",
+              "fix": "Drop the packing detail and keep what the stalled drill itself looks or sounds like.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "left the stalled drill where it sat",
+              "severity": "minor",
+              "problem": "Slot invites sensory detail of the drill failure (grinding, burning smell) but this is mostly logistics; the abort reason is not shown.",
+              "fix": "Add a short observation of the drill itself, such as the jammed bit, as the crew turn back.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Accurate and safe, with no invented facts, and it clearly reads as an abort at a drill failure. It is somewhat flat: the only drill detail is 'stalled', and 'packed up their tools' adds a small action (W8, G1). Add drill-specific sensory detail and drop the packing."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:burrowing_predators.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The ground ripples underfoot. Loose soil heaves in lines, and fresh mounds break the surface closer to the crew.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Describes what the hazard looks and moves like (rippling ground, heaving soil, mounds) without adding mechanisms or causes. Present tense, neutral report, and clearly distinct from the other setups."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:burrowing_predators.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew kept to firm ground, moved while the furrows ran elsewhere and reached the cargo before the soil stirred again.",
+          "score": 87,
+          "passed": true,
+          "scores": {
+            "world": 21,
+            "voice": 24,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "moved while the furrows ran elsewhere",
+              "severity": "minor",
+              "problem": "Introduces a tactic (timing movement around where the predators tunnel) that the GDD doesn't name.",
+              "fix": "Describe the ground and the crew passing it without a timing tactic.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "reached the cargo before the soil stirred again",
+              "severity": "minor",
+              "problem": "The crew reach the cargo ahead of a stirring that implies a race; this adds an implied event, and 'the cargo' is a mechanic-flavored term.",
+              "fix": "State only that the crew crossed the ground and collected what they came for.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Past tense and doesn't send the crew home, which is correct for a passed line. 'moved while the furrows ran elsewhere' adds a tactic (W8), and the line's focus on timing is weaker than the sensory detail of the setup."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:burrowing_predators.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "fixed in pass 2",
+      "editSize": 0.43,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+          "score": 81,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 23,
+            "form": 22,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "something seized {crewmate}",
+              "severity": "minor",
+              "problem": "Invents a mechanism (the predators seizing a crewmate) and 'something' is vague about the hazard.",
+              "fix": "Say what the predators did in plain terms, such as the ground collapsing under {crewmate}.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 T2",
+              "quote": "something seized {crewmate}, who was hurt",
+              "severity": "minor",
+              "problem": "The injury is stated vaguely, with an ominous 'something' rather than plainly.",
+              "fix": "State the injury plainly, such as '{crewmate} was hurt'.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "The earth gave way",
+              "severity": "minor",
+              "problem": "Collapse of the ground is a terrain event not named for burrowing predators.",
+              "fix": "Describe the burrowing creatures breaking the surface instead.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Correctly states a hurt crewmate and that the crew left with what they already had. The line is vague and ominous ('something seized') rather than a concrete observation of burrowing predators, and it adds a collapse event (W8, T2)."
+        },
+        {
+          "pass": 1,
+          "text": "The predators broke through the surface and {crewmate} was hurt. The crew turned back with only what they already had.",
+          "score": 83,
+          "passed": false,
+          "scores": {
+            "world": 20,
+            "voice": 23,
+            "form": 22,
+            "fit": 18
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The predators broke through the surface",
+              "severity": "minor",
+              "problem": "Predators breaking through the surface is consistent with burrowing, but the line is stripped to bare detail and shares its frame with the other failed lines.",
+              "fix": "Add a sensory detail of the burrowing, such as soil heaving or furrows.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "with only what they already had",
+              "severity": "minor",
+              "problem": "This is fine as outcome wording, but it repeats the stock phrase used by other lines in the slot.",
+              "fix": "Vary the phrasing.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is accurate: it names the hurt crew member and says the crew kept what they already had, with no overreach. It is thin and generic for the hazard (fit), and it reuses a frame shared with other lines in the slot.}",
+          "changed": "Replaced 'something seized' and the ground giving way with burrowing creatures breaking the surface, and stated the injury plainly (W8, T2)."
+        },
+        {
+          "pass": 2,
+          "text": "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 24,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "Something burrowing hit {crewmate}",
+              "severity": "minor",
+              "problem": "'Something burrowing' is vague, and the line never shows what the predators look or sound like, so little is pictured.",
+              "fix": "Describe the predators' own movement or sound, such as tunnels opening underfoot.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "left with the cargo already aboard",
+              "severity": "minor",
+              "problem": "'Cargo already aboard' wording is a flat, abstract mechanics phrase, and the 'hit' is not clearly an attack by predators.",
+              "fix": "State plainly that the shuttle returned with what it had collected.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is true to the GDD and states the injury plainly. It is weakly specific to burrowing predators (G1 minor), and its wording about what the predators did is vague and abstract.  Fit loses a few points for thin detail.",
+          "changed": "Added sensory detail of the burrowing (soil heaving, furrows) and replaced the stock 'what they already had' phrase (W8, G1)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:burrowing_predators.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew backed away from the rippling ground, kept to solid rock and returned to the shuttle.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Past tense, tied to the rippling ground of this hazard, and the crew return without injury. Distinct from the other abort lines."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:swarm_nest.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A papery mound clings to the rock ahead. A dark cloud hangs over it, and a steady drone fills the air.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Describes the swarm nest's look and sound (papery mound, dark cloud, drone) without inventing mechanisms. Present tense and neutral."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:swarm_nest.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew passed the nest slowly and kept their distance. The swarm stayed on its mound, and the cargo was collected.",
+          "score": 92,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 22,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "The swarm stayed on its mound",
+              "severity": "minor",
+              "problem": "States the swarm's behavior as a fact that implies intent-free observation but adds a tactic outcome (kept distance) and is slightly interpretive.",
+              "fix": "Keep to what was seen, such as the swarm hanging over the mound as the crew passed.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Past tense, specific to the nest, and doesn't send the crew home. 'kept their distance' adds a tactic the GDD doesn't name, a very minor issue (W8/G1)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:swarm_nest.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "score": 85,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 22,
+            "form": 21,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 T1",
+              "quote": "the crew ran for the shuttle",
+              "severity": "minor",
+              "problem": "'ran' reads frantic rather than tense, and it sends the crew straight to the shuttle with no mention of what they brought back.",
+              "fix": "Say the crew turned back with what they already had.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "swarmed and stung",
+              "severity": "minor",
+              "problem": "Stinging is an invented mechanism for the swarm, bordering on lingering injury detail.",
+              "fix": "State plainly that {crewmate} was hurt by the swarm.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Clear failure with a hurt crewmate and specific to the nest. 'ran' leans frantic (T1) and the line never says what the crew kept, which weakens fit."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:swarm_nest.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew eased back from the humming mound, left the nest untouched and returned to the shuttle.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Past tense, specific to the nest (humming mound), and shows a clean retreat. Distinct in wording from the other aborts."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:territorial_beast.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A huge animal stands in the path, scraping the ground. Its head is lowered, and a deep growl carries across the clearing.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Describes the beast by what it does (scraping, lowered head, growl) without inventing causes. Present tense, neutral, and distinct from the other setups."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:territorial_beast.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The beast tracked the crew but never charged. They crossed its ground at a steady pace and reached the cargo.",
+          "score": 85,
+          "passed": true,
+          "scores": {
+            "world": 20,
+            "voice": 24,
+            "form": 22,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "tracked the crew but never charged",
+              "severity": "minor",
+              "problem": "Reads as the beast's intent, and 'never charged' leans on invented animal behavior rather than what the hazard looks and sounds like.",
+              "fix": "Describe only what the beast does in plain observed terms, e.g. it stays put, growling, while the crew pass.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "reached the cargo",
+              "severity": "minor",
+              "problem": "A territorial beast has no cargo of its own; this implies a cargo object or location the GDD doesn't name.",
+              "fix": "Say the crew got past the beast and collected their share without implying a specific cargo site.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is tidy and in voice, but 'tracked ... never charged' attributes behavior and intent to the beast (G1, W8), and 'reached the cargo' invents a cargo site. It also describes the beast very little beyond that, so the sensory detail is thin for a Fauna hazard."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:territorial_beast.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.17,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The beast charged without warning. {crewmate} was knocked down and hurt, and the crew retreated to the shuttle.",
+          "score": 84,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 23,
+            "form": 22,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W9",
+              "quote": "knocked down and hurt",
+              "severity": "minor",
+              "problem": "The injury is stated plainly, but 'knocked down' adds a specific mechanism for the injury that the GDD doesn't specify.",
+              "fix": "State the injury plainly as hurt by the beast without describing how.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "without warning",
+              "severity": "minor",
+              "problem": "Implies the crew's expectations or awareness, a thought not supplied by the state.",
+              "fix": "Drop 'without warning' and describe the charge directly.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits the failed slot, names {crewmate} and keeps the shuttle return. However, 'without warning' implies the crew's perception (G1), and 'knocked down' adds an injury mechanism (W9). Neither is serious, but both are avoidable."
+        },
+        {
+          "pass": 1,
+          "text": "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "score": 85,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 23,
+            "form": 22,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+              "severity": "minor",
+              "problem": "The line is reduced to a bare outcome with little detail of the beast and does not say the crew came home with what they already had.",
+              "fix": "Add a sensory detail of the beast, such as the growl or its lowered head, and mention the cargo they kept.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "It is true to the GDD and plain in tone, but it is too bare to picture (fit). It also does not say that the cargo already collected was kept.}",
+          "changed": "Dropped 'without warning' and 'knocked down' so no perception or injury mechanism is added (G1, W9)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:territorial_beast.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew backed away from the growling animal, gave up its ground and returned to the shuttle.",
+          "score": 93,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "gave up its ground",
+              "severity": "minor",
+              "problem": "Frames the retreat as ceding territory, which implies intent or a tactic not in the GDD.",
+              "fix": "Say they backed away and returned to the shuttle.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "A clean abort line with a clear beast image (growling animal) and a correct return to the shuttle. 'Gave up its ground' is mildly editorial (G1) and could be simplified."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:radiation_spike.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The hand counters crackle and climb. A pale shimmer hangs over the ground, and the suit alarms begin to chirp.",
+          "score": 92,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "A pale shimmer hangs over the ground",
+              "severity": "minor",
+              "problem": "Radiation is a hazard, but a visible pale shimmer is an unnamed visual effect beyond what the hazard looks like in the GDD.",
+              "fix": "Keep the sound cues (crackling counters, chirping alarms) and drop or soften the visible shimmer.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "This line is a well-formed present-tense setup that stays in the Environmental category and uses generic gear (counters, suits). The shimmer is a small embellishment, and the line gives no sign that the Pilot's role matters, which G5 doesn't require."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:radiation_spike.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew timed their moves between surges, kept their suits sealed and gathered the cargo before the counters climbed again.",
+          "score": 90,
+          "passed": true,
+          "scores": {
+            "world": 22,
+            "voice": 24,
+            "form": 22,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "timed their moves between surges",
+              "severity": "minor",
+              "problem": "Introduces a tactic (timing between surges) that the GDD doesn't name.",
+              "fix": "Describe the crew getting through without naming a tactic.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "gathered the cargo",
+              "severity": "minor",
+              "problem": "Implies a collected cargo at this hazard in a neutral way but doesn't say how a radiation spike yields cargo.",
+              "fix": "Use plain wording such as 'collected their share'.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is past tense and doesn't send the crew home, so it fits the passed slot. 'Timed their moves between surges' is a tactic the GDD doesn't establish (W8), which is a minor invention."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:radiation_spike.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "score": 92,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "A second surge hit hard.",
+              "severity": "minor",
+              "problem": "Refers to a 'second surge' the setup never established and uses an intensifier that reads as emphasis rather than report.",
+              "fix": "Say 'A surge hit the crew.'",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is past tense, injures {crewmate} plainly and returns to the shuttle without claiming the whole haul was lost. 'A second surge' presumes a prior surge not in the setup, a small continuity slip."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:radiation_spike.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "The line is a correct, plain abort: the crew turned back, sealed their suits and returned to the shuttle, consistent with the radiation setup. It does what the slot needs with no invention."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:acid_storm.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Yellow clouds roll in low over the ground. Rain hisses where it lands, and pitted rock steams around the crew.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "This is a clean present-tense setup that shows only what an acid storm looks and sounds like (yellow clouds, hissing rain, steaming rock). It fits the Environmental category and invents nothing."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:acid_storm.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard.",
+          "score": 92,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "crossed between the heaviest bands of rain",
+              "severity": "minor",
+              "problem": "Adds a tactic (picking a path between rain bands) the GDD doesn't name.",
+              "fix": "Describe the crew getting through the rain without a stated tactic.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is past tense, matches the acid storm and doesn't send the crew home. The route between rain bands is a small tactic invention (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:acid_storm.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "This line plainly states that {crewmate} was burned and hurt by acid rain, with no gore, and the crew ran for the shuttle. It doesn't claim the whole haul was lost, and it matches the acid storm setup."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:acid_storm.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew turned back from the hissing rain, covered up and returned to the shuttle.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 23,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 G5",
+              "quote": "covered up",
+              "severity": "minor",
+              "problem": "Vague: implies a protective action not tied to suits or gear the GDD names, and nothing only one class would do.",
+              "fix": "Say they sealed their suits or name generic gear.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is specific to the acid storm (hissing rain) and says they turned back to the shuttle, so the outcome is clear. 'Covered up' is vague and could read as invented tactics (W8/G5); naming suits would be cleaner. It also uses the same frame as the other aborted lines."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:fuel_vent_eruption.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The ground trembles and the vents begin to whistle. Heat shimmers above the cracks as a sharp reek of fuel spreads.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "The setup is present tense and describes only what the hazard looks, sounds and smells like, which the W8 ruling allows. It fits the Fuel vent eruption slot and stays distinct from the other setups."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:fuel_vent_eruption.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.73,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again.",
+          "score": 84,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 24,
+            "form": 20,
+            "fit": 18
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "waited out the first jets, crossed while the vents quieted",
+              "severity": "minor",
+              "problem": "Describes a timing tactic (waiting, crossing during a lull) the GDD doesn't name.",
+              "fix": "Describe the jets and vents themselves without a crew tactic.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "before pressure built again",
+              "severity": "minor",
+              "problem": "Invents a pressure mechanism and uses mechanics-flavored narration.",
+              "fix": "Drop the pressure cycle or describe only what the vents look and sound like.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "A.8",
+              "quote": "took the cargo",
+              "severity": "minor",
+              "problem": "Reads as if the whole planet's cargo was collected, though only this hazard's share is taken and another hazard may follow.",
+              "fix": "Describe getting past the vents without implying the mission or the cargo is complete.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits the slot and does not send the crew home. It adds an invented tactic (waiting out jets, a pressure cycle), which W8 and G1 disallow. Pressure is a mechanism the GDD never names."
+        },
+        {
+          "pass": 1,
+          "text": "The vents roared and threw jets of hot vapor, and the crew got past them and loaded this stretch's share.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 21,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "loaded this stretch's share",
+              "severity": "minor",
+              "problem": "'Share' is mechanics wording in narration.",
+              "fix": "Say they loaded cargo without 'share'.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is specific to vents, with jets of hot vapor, and true to the GDD. Replace 'this stretch's share' with a plain cargo statement (G1).}",
+          "changed": "Removed the waiting/crossing tactic and the pressure cycle; now describes the vents themselves and only this hazard's share (W8, G1, A.8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:fuel_vent_eruption.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.9",
+              "quote": "the crew retreated",
+              "severity": "minor",
+              "problem": "Doesn't say the shuttle returns with what was already collected, a weaker outcome than the other failed lines.",
+              "fix": "Add that the crew returned to the shuttle with what they already had.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is plain about the injury, uses the {crewmate} placeholder and is past tense, with no gore. It leaves out that the shuttle comes home, so the player learns less than from the other failed lines."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:fuel_vent_eruption.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew backed away from the hissing vents, left the cracks behind and returned to the shuttle.",
+          "score": 96,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "The line is past tense and specific to vents (hissing, cracks). It makes clear the crew turned back to the shuttle with no injury."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:rich_deep_vein.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The tunnel opens onto a thick band of bright mineral running deeper into the rock. The seam glitters under the lamps.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "The setup is a present-tense sensory description of a mineral seam, which is allowed under W8. It suits the Opportunity hazard and is distinct from the other setups."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:rich_deep_vein.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.22,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew cut into the glittering vein, loaded what they took and returned to the shuttle.",
+          "score": 88,
+          "passed": false,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 16
+          },
+          "violations": [
+            {
+              "rule": "A.8",
+              "quote": "returned to the shuttle",
+              "severity": "major",
+              "problem": "A passed line can't send the crew home, because another hazard may follow on the same planet.",
+              "fix": "End on the vein being cut and loaded without returning to the shuttle.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line has the crew return to the shuttle after passing, which contradicts A.8 since another hazard may follow. It is otherwise specific to the vein and cleanly written."
+        },
+        {
+          "pass": 1,
+          "text": "The crew cut into the glittering vein and loaded what they took from it.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 22,
+            "voice": 23,
+            "form": 23,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "glittering vein",
+              "severity": "minor",
+              "problem": "'Glittering' is allowed sensory detail, but 'cut into' implies a drilling tactic that does not fit a hazard where proceeding just passes.",
+              "fix": "Describe the vein's look without a tactic.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is vivid and distinct. It implies a method of work the GDD does not name, which is a minor W8 matter.}",
+          "changed": "Removed 'returned to the shuttle' so the passed line doesn't end the trip (A.8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:rich_deep_vein.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.5,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "score": 86,
+          "passed": false,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 14
+          },
+          "violations": [
+            {
+              "rule": "2.9",
+              "quote": "the haul was lost",
+              "severity": "major",
+              "problem": "Implies the whole haul was lost, but only this hazard's share is lost and the shuttle keeps what it already had.",
+              "fix": "Say this hazard's share was lost, or that the shuttle came home with what it already had.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line says the haul was lost, which contradicts 2.9 and the slot job: only this hazard's share is lost. 'Went deeper' is also a mechanic implying a push, though a failure can follow any vote. The injury is stated plainly."
+        },
+        {
+          "pass": 1,
+          "text": "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "score": 86,
+          "passed": true,
+          "scores": {
+            "world": 21,
+            "voice": 23,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The rock gave way along the seam.",
+              "severity": "minor",
+              "problem": "A rock seam giving way is a cause the GDD does not name for the vein, a mechanism rather than the hazard's own look.",
+              "fix": "Describe how the vein itself looks or sounds as the crew fail, without a collapse mechanism.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The outcome is correct: the crew kept what they had and one was hurt. Rock giving way is an invented mechanism for an Opportunity hazard (W8) and blurs it with a Structural collapse.}",
+          "changed": "Replaced 'the haul was lost' with the crew leaving with what they already had, and removed the 'went deeper' push wording (2.9)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:rich_deep_vein.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew left the glittering seam untouched and walked back to the shuttle.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.9",
+              "quote": "left the glittering seam untouched",
+              "severity": "minor",
+              "problem": "Doesn't convey that anything already collected is kept.",
+              "fix": "Add that they returned with what they already had.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is past tense, specific to the seam and clear about turning back. It could be better by noting the crew keep what they collected."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:derelict_cargo_pod.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A battered cargo pod lies half sunk in the ground. Its hatch hangs open at an angle and its markings are scraped and faded.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 22,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "its markings are scraped and faded",
+              "severity": "minor",
+              "problem": "Adds a detail about markings that the GDD doesn't name, though it only decorates the pod.",
+              "fix": "Keep to the pod's battered state and open hatch.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The setup is present tense and describes the pod without assigning any cause, which fits C5. The scraped markings are a small embellishment but stay within W8 sensory detail."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:derelict_cargo_pod.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew pried the pod open, hauled out its contents and carried them to the shuttle.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 24,
+            "fit": 18
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "pried the pod open",
+              "severity": "minor",
+              "problem": "Prying adds a tactic the GDD doesn't name for the pod.",
+              "fix": "Describe the crew getting into the pod without naming a method.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "carried them to the shuttle",
+              "severity": "minor",
+              "problem": "The crew heads to the shuttle, but another hazard may follow, so this implies the trip ends.",
+              "fix": "End on the cargo being secured, not on a return to the shuttle.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits the pod but sends the crew toward the shuttle, though a passed line must allow another hazard to follow (A.8). Pried open is a tactic the GDD doesn't name (W8). It is also generic, with little pod-specific detail.."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:derelict_cargo_pod.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "escalated",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "score": 83,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 23,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "falling plating",
+              "severity": "major",
+              "problem": "Falling plating and the pod shifting add objects and a mechanism the GDD doesn't name.",
+              "fix": "Describe the failure without inventing a mechanism, e.g. say only that the pod gave way.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.9",
+              "quote": "and the cargo was lost",
+              "severity": "major",
+              "problem": "This implies the whole haul was lost; only this hazard's share is lost and earlier cargo is kept.",
+              "fix": "Say the crew left with what they already had, or that this share was lost.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "dug deeper into it",
+              "severity": "minor",
+              "problem": "This is mechanics wording echoing the push action, and it implies a tactic.",
+              "fix": "Use plain physical description of the pod.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The cargo-lost wording contradicts 2.9, since only this share is lost and earlier cargo stays. The falling plating is an invented mechanism (W8), and the line reads as mechanics-speak (G1)."
+        },
+        {
+          "pass": 1,
+          "text": "The pod gave way. {crewmate} was hurt, and the crew left with what they already had.",
+          "score": 82,
+          "passed": false,
+          "scores": {
+            "world": 20,
+            "voice": 23,
+            "form": 23,
+            "fit": 16
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The pod gave way.",
+              "severity": "minor",
+              "problem": "'Gave way' adds a mechanism for the pod that the GDD does not name and is vague about what happened.",
+              "fix": "Describe what the pod itself does or looks like, without a mechanism.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "The pod gave way. {crewmate} was hurt",
+              "severity": "minor",
+              "problem": "The line is bare and has no detail specific to a derelict pod.",
+              "fix": "Add a sensory detail of the pod.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is too bare and vague to picture (fit), and 'gave way' adds an unnamed mechanism (W8).}",
+          "changed": "Removed falling plating and 'dug deeper', and replaced 'the cargo was lost' with the crew keeping what they already had (W8, 2.9, G1)."
+        },
+        {
+          "pass": 2,
+          "text": "The pod's dented hull groaned as the crew worked at it. {crewmate} was hurt, and the share inside was lost.",
+          "score": 80,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 23,
+            "fit": 14
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The pod's dented hull groaned as the crew worked at it.",
+              "severity": "minor",
+              "problem": "The crew 'working at' the pod and a dented hull that groans add an unnamed tactic and a feature the GDD does not give.",
+              "fix": "Describe only what the pod itself looks or sounds like, without the crew's method.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.9",
+              "quote": "and the share inside was lost",
+              "severity": "major",
+              "problem": "A failed check ends the mission and the shuttle comes home, but the line never says the crew returned, so the player cannot tell the mission ended; the share also 'inside' the pod is a mechanic phrased as an object.",
+              "fix": "Say the crew turned back to the shuttle with what they already had.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "the share inside was lost",
+              "severity": "minor",
+              "problem": "'Share' is interface vocabulary used in narration.",
+              "fix": "Say the pod's contents were lost.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fails to tell the player the mission ended and the shuttle returned (2.9), and 'the share' is mechanics language in narration (G1). Fit is hurt and W8 is slightly breached by adding the crew's method. The injury itself is plain.",
+          "changed": "Removed the unnamed 'gave way' mechanism and described only the pod's look and sound (W8)."
+        },
+        {
+          "pass": 3,
+          "text": "The cargo pod sat dented and silent. {crewmate} was hurt, the pod's contents were lost, and the crew turned back to the shuttle.",
+          "score": 78,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 24,
+            "form": 20,
+            "fit": 15
+          },
+          "violations": [
+            {
+              "rule": "2.9",
+              "quote": "the pod's contents were lost, and the crew turned back to the shuttle",
+              "severity": "minor",
+              "problem": "Only this hazard's share is lost and the shuttle comes home with what it already had, but the line implies the contents were all lost and gives no sign of the cargo already aboard.",
+              "fix": "Say only this hazard's share was lost, or that the shuttle left with what it already had.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "dented and silent",
+              "severity": "minor",
+              "problem": "Pod damage and silence are detail the GDD does not name for the pod, so they drift toward an invented object state.",
+              "fix": "Describe the pod only by its looks or what it does as a hazard, with no added condition.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "the pod's contents were lost",
+              "severity": "minor",
+              "problem": "Describing 'contents' as lost speaks in mechanics, and the line never says how the crew failed.",
+              "fix": "Describe what happened to the crew at the pod in plain observation.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "The cargo pod sat dented and silent.",
+              "severity": "minor",
+              "problem": "The setup is a static scene with no event, so nothing shows how the crew was hurt, and a pod being 'silent' is a mood not an operational observation.",
+              "fix": "Name what actually hurt {crewmate} at the pod.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is nearly identical in frame to the beacon line (same slot), and the injury has no cause, so a reader cannot tell what went wrong at the pod (fit). 'Dented and silent' and 'contents were lost' are mild W8/G1/2.9 issues; it should say the share was lost, or that the shuttle left with what it already had, and describe a concrete event.",
+          "changed": "Removed the crew's method and the groaning hull (W8), replaced 'share' with 'the pod's contents' (G1), and added the crew turning back to the shuttle so the mission end is clear (2.9)."
+        }
+      ],
+      "escalation": {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "problem": "After 3 refinement passes, the best version scores 83/100 (pass mark 85) and still breaks 2.14 W8, 2.9.",
+        "bestText": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+        "bestScore": 83,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "falling plating",
+            "severity": "major",
+            "problem": "Falling plating and the pod shifting add objects and a mechanism the GDD doesn't name.",
+            "fix": "Describe the failure without inventing a mechanism, e.g. say only that the pod gave way.",
+            "by": "evaluator"
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the cargo was lost",
+            "severity": "major",
+            "problem": "This implies the whole haul was lost; only this hazard's share is lost and earlier cargo is kept.",
+            "fix": "Say the crew left with what they already had, or that this share was lost.",
+            "by": "evaluator"
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "dug deeper into it",
+            "severity": "minor",
+            "problem": "This is mechanics wording echoing the push action, and it implies a tactic.",
+            "fix": "Use plain physical description of the pod.",
+            "by": "evaluator"
+          }
+        ],
+        "lastReason": "The cargo-lost wording contradicts 2.9, since only this share is lost and earlier cargo stays. The falling plating is an invented mechanism (W8), and the line reads as mechanics-speak (G1).",
+        "tried": [
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The pod gave way. {crewmate} was hurt, and the crew left with what they already had.",
+          "The pod's dented hull groaned as the crew worked at it. {crewmate} was hurt, and the share inside was lost.",
+          "The cargo pod sat dented and silent. {crewmate} was hurt, the pod's contents were lost, and the crew turned back to the shuttle."
+        ]
+      }
+    },
+    {
+      "lineId": "hazard:derelict_cargo_pod.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew left the pod as they found it and walked back to the shuttle.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 16
+          },
+          "violations": [
+            {
+              "rule": "4.9",
+              "quote": "left the pod as they found it",
+              "severity": "minor",
+              "problem": "Generic, with no sensory detail about the pod, and it doesn't say they keep what they already collected.",
+              "fix": "Add what the pod looks like and note that the crew keep their earlier cargo.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Accurate and safe, but stripped of detail the slot invites. It adds nothing a player could picture, and it omits that earlier cargo is kept."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:storm_tracking_beacon.setup",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.41,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A storm-tracking beacon stands on a ridge, its lamp blinking. Its antenna turns slowly, and a faint tone repeats from the casing.",
+          "score": 83,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 23,
+            "form": 22,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "stands on a ridge, its lamp blinking",
+              "severity": "minor",
+              "problem": "The ridge and the lamp are terrain and objects the GDD doesn't name.",
+              "fix": "Describe the beacon's own look and sound without adding a ridge or lamp.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "Its antenna turns slowly, and a faint tone repeats from the casing.",
+              "severity": "minor",
+              "problem": "The antenna and casing are mechanisms the GDD doesn't name for the beacon.",
+              "fix": "Keep to the beacon's blinking and tone as the hazard itself.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The setup is evocative and in present tense, but the ridge, lamp, antenna and casing are invented details (W8). It also says nothing to show this is a storm-tracking beacon beyond its name."
+        },
+        {
+          "pass": 1,
+          "text": "A storm-tracking beacon blinks in the dark. A faint tone repeats from it, steady and patient.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 22,
+            "form": 22,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "steady and patient",
+              "severity": "minor",
+              "problem": "'Patient' attributes intent or mood to the beacon.",
+              "fix": "Describe the tone neutrally, such as steady.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is present tense and specific to the beacon. 'Patient' implies awareness, which brushes against W2 and G1, so drop it.}",
+          "changed": "Removed the invented ridge, lamp, antenna and casing; kept only the beacon's blinking and tone (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:storm_tracking_beacon.passed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.39,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The beacon's dish kept turning as the crew worked at its base. They loaded the cargo and walked back.",
+          "score": 85,
+          "passed": false,
+          "scores": {
+            "world": 21,
+            "voice": 24,
+            "form": 23,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The beacon's dish kept turning as the crew worked at its base.",
+              "severity": "minor",
+              "problem": "The dish and working at its base are invented parts and tactics.",
+              "fix": "Describe the beacon without adding a dish or a tactic.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "walked back",
+              "severity": "major",
+              "problem": "Sends the crew back, but another hazard may follow a passed one.",
+              "fix": "End on the cargo being loaded, with no return.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Walking back implies the mission is ending, which a passed line cannot do because another hazard may follow (A.8). The dish is an invented part (W8). It also says nothing of the beacon's storm-tracking nature."
+        },
+        {
+          "pass": 1,
+          "text": "The beacon kept blinking and its tone kept repeating as the crew got past it and loaded the cargo.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 22,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "got past it and loaded the cargo",
+              "severity": "minor",
+              "problem": "The line says nothing of the beacon delaying the storm, and 'got past it' is generic.",
+              "fix": "Keep it neutral but concrete about what the crew did at the beacon.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is true and past tense, and it keeps the beacon in view. It is slightly generic about how the crew passed.}",
+          "changed": "Removed the dish and base tactic and the 'walked back' return, ending on the cargo being loaded (W8, G1)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "hazard:storm_tracking_beacon.failed",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "escalated",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.",
+          "score": 84,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 23,
+            "form": 23,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "its mast came down",
+              "severity": "major",
+              "problem": "A mast collapsing is an invented object and mechanism of failure.",
+              "fix": "Describe the failure without a specific structure falling.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "pushed on at the beacon",
+              "severity": "minor",
+              "problem": "Uses the push mechanic's wording in narration.",
+              "fix": "Describe what happened physically.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The falling mast adds a cause and a structure the GDD doesn't name (W8). Pushed on is mechanics talk in narration (G1). The injury and the crew leaving with what they already had are correct."
+        },
+        {
+          "pass": 1,
+          "text": "The crew went deeper at the beacon and the ground gave way. {crewmate} was hurt, and the crew left with what they already had.",
+          "score": 70,
+          "passed": false,
+          "scores": {
+            "world": 16,
+            "voice": 23,
+            "form": 19,
+            "fit": 12
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "the ground gave way",
+              "severity": "major",
+              "problem": "Invents a ground collapse the beacon hazard does not have, which is a mechanism the GDD doesn't name and reads like a Structural hazard.",
+              "fix": "Describe only what the beacon looks or sounds like, or stay neutral about how it failed.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "A.7",
+              "quote": "The crew went deeper at the beacon",
+              "severity": "major",
+              "problem": "Fixes the action as pushing deeper, but a failed outcome can follow Proceed or Push, so it may be false.",
+              "fix": "Don't state which action was taken; say the crew failed to get past the beacon.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "the crew left with what they already had",
+              "severity": "minor",
+              "problem": "Almost the same as other lines in the slot, so it can't be told apart from them, and it is generic.",
+              "fix": "Add beacon-specific detail (signal, pulse, tracking) without inventing causes.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line says the ground gave way, which invents a terrain mechanism not tied to the storm-tracking beacon (W8) and makes it indistinguishable from the Structural hazards. It also asserts the crew pushed deeper, which isn't supplied. Make it beacon-specific and keep the action unstated.",
+          "changed": "Removed the invented mast and the push-mechanic wording 'pushed on' in favor of a plain physical description (W8, G1)."
+        },
+        {
+          "pass": 2,
+          "text": "The beacon's pulse flared and its tracking signal spiked. {crewmate} was hurt, and the beacon's share was lost.",
+          "score": 72,
+          "passed": false,
+          "scores": {
+            "world": 14,
+            "voice": 22,
+            "form": 22,
+            "fit": 14
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The beacon's pulse flared and its tracking signal spiked.",
+              "severity": "major",
+              "problem": "A 'pulse' that 'flares' and a 'tracking signal spiking' invent a mechanism for the beacon, and the spike implies the injury was caused by it, which the GDD does not say.",
+              "fix": "Describe only what the beacon looks or sounds like, and do not name a pulse or a signal causing harm.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.9",
+              "quote": "and the beacon's share was lost",
+              "severity": "major",
+              "problem": "A failed hazard ends the mission and the shuttle returns, but the line never says so.",
+              "fix": "Say the crew turned back and the shuttle returned with what it already had.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "the beacon's share was lost",
+              "severity": "minor",
+              "problem": "'Share' is interface vocabulary in narration.",
+              "fix": "Say what the crew lost in plain words.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "It invents a pulse and signal mechanism for the beacon (W8) and does not tell the player that the mission ended and the shuttle came home (2.9). 'Share' is mechanics language (G1). The injury is stated plainly.",
+          "changed": "Removed the ground collapse and the stated push action, and made the line beacon-specific with pulse and signal detail (W8, A.7, G1)."
+        },
+        {
+          "pass": 3,
+          "text": "The beacon stood still on the ground. {crewmate} was hurt, the beacon's cargo was lost, and the crew turned back to the shuttle.",
+          "score": 70,
+          "passed": false,
+          "scores": {
+            "world": 15,
+            "voice": 24,
+            "form": 20,
+            "fit": 11
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The beacon stood still on the ground.",
+              "severity": "major",
+              "problem": "Placing the beacon 'on the ground' adds a terrain/object detail the GDD does not name, and the beacon is a hazard rather than a thing that 'stands'.",
+              "fix": "Describe the beacon only by what it does or looks like as a hazard, without placing it.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "the beacon's cargo was lost",
+              "severity": "minor",
+              "problem": "The beacon has no 'cargo' in the GDD; it delays the storm, and 'lost' speaks in mechanics for a share.",
+              "fix": "Say the share from the beacon was lost, or omit it.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "A.7",
+              "quote": "{crewmate} was hurt",
+              "severity": "major",
+              "problem": "The line gives no cause of the injury, so the player cannot tell what happened at the beacon.",
+              "fix": "State what hurt {crewmate} at the beacon.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.9",
+              "quote": "the crew turned back to the shuttle",
+              "severity": "minor",
+              "problem": "The line does not say the shuttle left with what it already had.",
+              "fix": "Add that the shuttle left with what it already had.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The beacon line is a near copy of the pod line (same slot), and the beacon 'standing still on the ground' invents a terrain detail (W8). The injury has no cause and 'the beacon's cargo' is invented; the beacon has no cargo in the GDD, so the line fails its slot.",
+          "changed": "Removed the invented pulse and signal spike (W8), replaced 'share' with 'cargo' (G1), and added the crew turning back to the shuttle so the mission end is clear (2.9)."
+        }
+      ],
+      "escalation": {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "problem": "After 3 refinement passes, the best version scores 84/100 (pass mark 85) and still breaks 2.14 W8.",
+        "bestText": "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.",
+        "bestScore": 84,
+        "remainingViolations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "its mast came down",
+            "severity": "major",
+            "problem": "A mast collapsing is an invented object and mechanism of failure.",
+            "fix": "Describe the failure without a specific structure falling.",
+            "by": "evaluator"
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "pushed on at the beacon",
+            "severity": "minor",
+            "problem": "Uses the push mechanic's wording in narration.",
+            "fix": "Describe what happened physically.",
+            "by": "evaluator"
+          }
+        ],
+        "lastReason": "The falling mast adds a cause and a structure the GDD doesn't name (W8). Pushed on is mechanics talk in narration (G1). The injury and the crew leaving with what they already had are correct.",
+        "tried": [
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.",
+          "The crew went deeper at the beacon and the ground gave way. {crewmate} was hurt, and the crew left with what they already had.",
+          "The beacon's pulse flared and its tracking signal spiked. {crewmate} was hurt, and the beacon's share was lost.",
+          "The beacon stood still on the ground. {crewmate} was hurt, the beacon's cargo was lost, and the crew turned back to the shuttle."
+        ]
+      }
+    },
+    {
+      "lineId": "hazard:storm_tracking_beacon.aborted",
+      "kind": "hazard_text",
+      "origin": "hazard-text.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew left the blinking beacon on its ridge and walked back to the shuttle.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 24,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "on its ridge",
+              "severity": "minor",
+              "problem": "The ridge is a terrain feature the GDD doesn't name.",
+              "fix": "Drop the ridge.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "4.9",
+              "quote": "walked back to the shuttle",
+              "severity": "minor",
+              "problem": "Does not say that earlier cargo is kept.",
+              "fix": "Add that the crew keep what they collected.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "A clear abort that fits the slot, but the ridge is an invented terrain feature (W8). It is thin on beacon detail and does not show cargo kept."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E1.intro",
+      "kind": "event_intro",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.31,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A distress beacon pulses on the long-range board. It leads to a mining rig adrift and dark, its work lamps out. Wayfarer can answer the call, strip the rig, or hold its course.",
+          "score": 73,
+          "passed": false,
+          "scores": {
+            "world": 16,
+            "voice": 22,
+            "form": 16,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "quote": "Wayfarer can answer the call",
+              "severity": "major",
+              "problem": "Wayfarer is given no article, which reads as broken English.",
+              "fix": "Use 'the ship' or phrase it so the name works.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "its work lamps out",
+              "severity": "minor",
+              "problem": "Work lamps are an invented detail for the rig.",
+              "fix": "Describe the dark rig without lamps.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 C5",
+              "quote": "adrift and dark",
+              "severity": "minor",
+              "problem": "Adrift and dark describes the rig's state and implies a cause, while the choices call it a wreck with no cause given.",
+              "fix": "Describe the rig as seen, without implying how it came to be there.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W1",
+              "quote": "a mining rig",
+              "severity": "major",
+              "problem": "The GDD names stranded miners; a rig adrift with no people mentioned is a different premise, and the line never mentions miners.",
+              "fix": "Mention the stranded miners the title names.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The intro never mentions the stranded miners, which is the event's premise (W1, 2.11). Wayfarer without an article reads oddly (W6), and the lamps and adrift state add invented details (W8, C5)."
+        },
+        {
+          "pass": 1,
+          "text": "A distress beacon pulses on the long-range board. Stranded miners wait beside their wrecked rig. The ship can answer the call, salvage the rig, or hold its course.",
+          "score": 92,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 23,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Describes only the beacon, the miners and the wrecked rig, and the three options map to the choices. No causes are assigned, and it is present tense and within 240 characters.",
+          "changed": "Added the stranded miners, removed lamps and 'adrift and dark', and replaced bare 'Wayfarer' with 'the ship' (W1, W6, W8, C5)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E1.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.42,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The rescue went through. Kade, a pilot, boarded Wayfarer and took a place with the crew while the storm's arrival slipped sooner.",
+          "score": 71,
+          "passed": false,
+          "scores": {
+            "world": 17,
+            "voice": 20,
+            "form": 15,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W1",
+              "quote": "Kade, a pilot, boarded Wayfarer",
+              "severity": "minor",
+              "problem": "Missing article for the ship name reads awkwardly; the spec allows Wayfarer or the ship.",
+              "fix": "Use 'the ship'.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G6",
+              "quote": "while the storm's arrival slipped sooner",
+              "severity": "minor",
+              "problem": "Slipped sooner is slightly off, since the arrival moves sooner, not slips.",
+              "fix": "Say the storm's arrival moved sooner.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W1",
+              "quote": "The rescue went through.",
+              "severity": "major",
+              "problem": "The line does not say the miners were rescued; the other miners must not be mentioned again, but the text sets no clear outcome.",
+              "fix": "State plainly that Kade was taken aboard.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "took a place with the crew",
+              "severity": "minor",
+              "problem": "Vague phrase.",
+              "fix": "Say Kade joined the crew.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Awkward ship-name usage (W6) and the vague opening weaken the result, though no numbers appear (G6). It should say plainly that Kade joined and that the storm's arrival moved sooner."
+        },
+        {
+          "pass": 1,
+          "text": "The miners were taken aboard. Kade joined the crew, and the storm's arrival moved sooner.",
+          "score": 93,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 23,
+            "form": 25,
+            "fit": 22
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Says what happened in words without numbers, and the storm timing is phrased as its arrival moving sooner (G6). Both effects are covered.",
+          "changed": "Stated plainly that the rescue happened and Kade joined, used no ship name, and fixed the storm phrasing (W1, W6, G6)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E1.B.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.17,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Crew in suits worked the rig's frame with cutters and drills, and ore came back aboard in loads. The storm's arrival moved sooner.",
+          "score": 82,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 23,
+            "form": 19,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "Crew in suits worked the rig's frame with cutters and drills",
+              "severity": "minor",
+              "problem": "Cutters and the frame are tools and parts the GDD doesn't name, though generic gear is allowed.",
+              "fix": "Keep to generic tools and omit the frame.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G6",
+              "quote": "ore came back aboard in loads",
+              "severity": "minor",
+              "problem": "Loads is vague but gives no number, so it is fine; the concern is mild.",
+              "fix": "Say ore came aboard.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line fits the choice and uses no numbers (G6). Cutters and the rig's frame go slightly beyond the GDD (W8), and it lacks a crew-voiced tone."
+        },
+        {
+          "pass": 1,
+          "text": "Crew in suits worked the wrecked rig with tools and drills, and the ore came aboard. The storm's arrival moved sooner.",
+          "score": 85,
+          "passed": true,
+          "scores": {
+            "world": 17,
+            "voice": 23,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "Crew in suits worked the wrecked rig with tools and drills",
+              "severity": "minor",
+              "problem": "The GDD doesn't say how the salvage was done, and drills are an added mechanism, though generic gear is allowed elsewhere.",
+              "fix": "Keep the gear generic or drop the method and state that the rig was salvaged.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "and the ore came aboard",
+              "severity": "minor",
+              "problem": "A little vague, but it is acceptable as a result line.",
+              "fix": "Optionally name the salvage outcome plainly.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line conveys the choice and the storm moving sooner, with no numbers. The salvage method (suits, tools, drills) is a small W8 embellishment beyond the GDD.",
+          "changed": "Dropped the cutters and the frame, and simplified the ore wording (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E1.C.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.45,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew left the beacon unanswered. Wayfarer held its course, and the signal faded from the board.",
+          "score": 77,
+          "passed": false,
+          "scores": {
+            "world": 16,
+            "voice": 22,
+            "form": 19,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "quote": "Wayfarer held its course",
+              "severity": "minor",
+              "problem": "Wayfarer is used as a bare name, which is allowed, but 'its' treats it as a ship while the sentence has no article; this is acceptable, so no issue here beyond the rest.",
+              "fix": "Keep as is or write 'the ship held its course'.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "the signal faded from the board",
+              "severity": "minor",
+              "problem": "Adds a 'board' object and a signal fading, which the GDD does not name; a beacon exists but a board does not.",
+              "fix": "Describe the beacon signal without naming a board, e.g. fading behind the ship.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 C5",
+              "quote": "left the beacon unanswered",
+              "severity": "major",
+              "problem": "E1 states the fate of anyone not rescued stays unstated; 'faded' implies the signal ended, hinting at their fate, and no miners are mentioned.",
+              "fix": "State only that the crew ignored the beacon and moved on, without implying what became of the signal source.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line implies an outcome for the stranded miners with the signal fading (C5), and adds a 'board' not in the GDD (W8). Reword to state only that the crew ignored the beacon and held course.  The result is otherwise plain and number-free."
+        },
+        {
+          "pass": 1,
+          "text": "The crew ignored the beacon and moved on. The ship held its course.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 22,
+            "voice": 23,
+            "form": 24,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "The ship held its course.",
+              "severity": "minor",
+              "problem": "Slightly redundant with the first sentence and thin on detail.",
+              "fix": "Replace it with a detail about the beacon fading behind the ship.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "A plain and correct result for Ignore. It is a little bare, and the second sentence repeats the first.",
+          "changed": "Removed the fading signal and board and kept only that the crew ignored the beacon, with 'the ship' replacing the bare name (C5, W8, W6)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E2.intro",
+      "kind": "event_intro",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The wreck of a medical frigate drifts across the scanner, silent and unpowered. Its corridors show black through the torn hull. The crew can search it, salvage supplies, or move on.",
+          "score": 85,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 22,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "Its corridors show black through the torn hull.",
+              "severity": "minor",
+              "problem": "'Torn hull' and visible corridors imply damage that suggests a cause and adds detail on the wreck's state beyond the GDD.",
+              "fix": "Describe the wreck's look without implying how it was damaged, such as just dark and drifting.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G6",
+              "quote": "The crew can search it, salvage supplies, or move on.",
+              "severity": "minor",
+              "problem": "Previews choices in prose, duplicating the buttons; it is fine for fit but 'salvage supplies' is not the label 'Take its supplies'.",
+              "fix": "Drop the choice recap or align it with the labels.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The intro is atmospheric and keeps no cause for the wreck, but 'torn hull' edges toward implying damage (W8/C5). The choice recap duplicates the buttons and could be trimmed."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E2.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.38,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The search ran deep into the wreck. Mira, a medic from the frigate, came back with the crew and took a place aboard Wayfarer. The storm's arrival moved sooner.",
+          "score": 78,
+          "passed": false,
+          "scores": {
+            "world": 14,
+            "voice": 21,
+            "form": 21,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The search ran deep into the wreck.",
+              "severity": "minor",
+              "problem": "Invents the search's progress and the wreck's interior depth.",
+              "fix": "Say the crew searched the wreck without describing depth.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 C4",
+              "quote": "Mira, a medic from the frigate, came back with the crew",
+              "severity": "major",
+              "problem": "Implies Mira was found aboard and 'came back with the crew' invents an encounter; the GDD only says she is a medic from the wrecked frigate and joins.",
+              "fix": "State that Mira joined the crew without describing how she was found.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line invents the encounter, that Mira was found in the search and came back with the crew (W8, C4). Keep it to Mira joining and the storm's arrival moving sooner; the G6 storm phrasing is correct."
+        },
+        {
+          "pass": 1,
+          "text": "The crew searched the wreck. Mira joined the crew, and the storm's arrival moved sooner.",
+          "score": 89,
+          "passed": true,
+          "scores": {
+            "world": 22,
+            "voice": 23,
+            "form": 25,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "A.7",
+              "quote": "The crew searched the wreck.",
+              "severity": "minor",
+              "problem": "Generic; it doesn't mention anything specific to the medical frigate.",
+              "fix": "Add a detail about the frigate's medical wreckage without assigning a cause.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Accurate and number-free, with the storm timing phrased per G6. It is a bit generic for the medical frigate slot.",
+          "changed": "Removed the invented search depth and the encounter details, stating only that Mira joined (W8, C4)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E2.B.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew carried the frigate's medical supplies aboard and put them to use at once. Every injured crew member recovered.",
+          "score": 85,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 22,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "put them to use at once",
+              "severity": "minor",
+              "problem": "Describes the crew using supplies, a small mechanism not named, though it explains why injuries heal now.",
+              "fix": "Say only that injured crew recovered after the supplies came aboard.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is clear and number-free and matches the effect. The 'put them to use' action is slightly invented (W8) but harmless."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E2.C.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.22,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew left the frigate where it lay. Wayfarer turned away, and the wreck dwindled on the scanner.",
+          "score": 83,
+          "passed": false,
+          "scores": {
+            "world": 20,
+            "voice": 22,
+            "form": 22,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "the wreck dwindled on the scanner",
+              "severity": "minor",
+              "problem": "Adds a scanner display detail; scanning exists in the GDD but not this display behavior.",
+              "fix": "Say the ship moved on and the wreck fell behind.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "A plain ignore result that assigns no cause and no fate. The scanner detail is a small embellishment (W8)."
+        },
+        {
+          "pass": 1,
+          "text": "The crew left the frigate where it lay. The ship turned away, and the wreck fell behind.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 20,
+            "voice": 23,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 C5",
+              "quote": "the wreck fell behind",
+              "severity": "minor",
+              "problem": "Close to implying the crew's fate is settled; it is mostly fine but treads on the unstated fate of the wreck.",
+              "fix": "Keep it to the ship moving away.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Clear that the crew ignored the wreck. The phrasing avoids assigning a cause, and only the closing clause is slightly extra.",
+          "changed": "Replaced the scanner detail with the wreck falling behind, and 'Wayfarer' with 'the ship' (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E3.intro",
+      "kind": "event_intro",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "An ion current crosses Wayfarer's path, crackling against the hull and sending static across the instruments. The crew can ride it, or hold the present heading.",
+          "score": 86,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "crackling against the hull and sending static across the instruments",
+              "severity": "minor",
+              "problem": "Describes effects of the current on the ship that the GDD does not name.",
+              "fix": "Describe the current itself, not its effects on the hull and instruments.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Present tense and well-formed, with sensory detail that fits an ion current. The effects on the hull and instruments go slightly past the GDD (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E3.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Static crawled across the instruments as Wayfarer took the current. It cost fuel, and the storm's arrival moved later.",
+          "score": 86,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 23,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "Static crawled across the instruments",
+              "severity": "minor",
+              "problem": "Repeats invented instrument static, not a named fact.",
+              "fix": "Describe the ride without added effects on equipment.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Correct G6 phrasing for storm timing and a no-number fuel cost. The static detail is a minor embellishment (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E3.B.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 2",
+      "editSize": 0.27,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The helm held course and the ion current passed by. Wayfarer's drive stayed even.",
+          "score": 83,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 21,
+            "form": 22,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "Wayfarer's drive stayed even.",
+              "severity": "minor",
+              "problem": "Adds drive behavior that the GDD does not establish.",
+              "fix": "Drop the drive detail.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line shows the choice outcome clearly. The drive remark is an unneeded addition (W8)."
+        },
+        {
+          "pass": 1,
+          "text": "The helm held course and the ion current passed by.",
+          "score": 84,
+          "passed": false,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 22,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "The helm held course",
+              "severity": "minor",
+              "problem": "Names a helm, which is a station the GDD doesn't establish aboard.",
+              "fix": "Say the ship held course.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The result is clear and has no numbers. The helm is a small invented station (W8); use the ship instead.",
+          "changed": "Dropped the unestablished drive detail (W8)."
+        },
+        {
+          "pass": 2,
+          "text": "The ship held course and the ion current passed by.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 22,
+            "form": 24,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.11",
+              "quote": "the ion current passed by",
+              "severity": "minor",
+              "problem": "The result line gives the player little to picture, and 'passed by' implies the current moves past, which is new detail.",
+              "fix": "Add allowed detail about the ship staying on course, without inventing how the current behaves.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is correct, and it has no numbers (G6). It is bare and generic, so fit loses some points because allowed sensory detail about the ion current or the ship is missing.",
+          "changed": "Replaced the invented 'helm' with 'the ship' (W8)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E4.intro",
+      "kind": "event_intro",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 2",
+      "editSize": 0.32,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A derelict refinery drifts ahead, silent, with rust along its gantries and its control hatch ajar. The crew decide whether to bring it back to life, tear it down, or pass.",
+          "score": 79,
+          "passed": false,
+          "scores": {
+            "world": 17,
+            "voice": 22,
+            "form": 19,
+            "fit": 21
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "with rust along its gantries and its control hatch ajar",
+              "severity": "minor",
+              "problem": "Adds gantries and a control hatch, specific structures the GDD does not name, though a refinery may be described.",
+              "fix": "Describe the refinery generally as worn and silent.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G2",
+              "quote": "The crew decide whether to bring it back to life, tear it down, or pass.",
+              "severity": "minor",
+              "problem": "Recaps the choices in prose instead of letting the buttons carry them.",
+              "fix": "Drop or shorten the recap.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Atmosphere is good and present tense is right, but gantries and a control hatch are added structures (W8). The choice recap duplicates the buttons."
+        },
+        {
+          "pass": 1,
+          "text": "A derelict refinery drifts ahead, worn and silent.",
+          "score": 80,
+          "passed": false,
+          "scores": {
+            "world": 22,
+            "voice": 23,
+            "form": 22,
+            "fit": 13
+          },
+          "violations": [
+            {
+              "rule": "2.11",
+              "quote": "A derelict refinery drifts ahead, worn and silent.",
+              "severity": "major",
+              "problem": "It does not set up the choices (restart, strip or ignore), so the player isn't told what can be done.",
+              "fix": "Add a sentence stating the crew can restart it, strip it or pass it by.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The atmosphere is fine and invents no cause, but the intro stops at a description and doesn't prepare the three choices the slot needs (2.11). Compare the E1 intro, which names its options.",
+          "changed": "Removed the gantries, hatch and the choice recap, leaving a general description (W8, G2)."
+        },
+        {
+          "pass": 2,
+          "text": "A derelict refinery drifts ahead, silent, rust along its gantries. The crew can restart it, strip it for ore, or pass it by.",
+          "score": 88,
+          "passed": true,
+          "scores": {
+            "world": 20,
+            "voice": 24,
+            "form": 22,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "rust along its gantries",
+              "severity": "minor",
+              "problem": "Gantries are an unnamed structure and add terrain-like detail; the refinery is only named, not described.",
+              "fix": "Describe the refinery's worn look without naming specific structures.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G6",
+              "quote": "drifts ahead",
+              "severity": "minor",
+              "problem": "A refinery is human-built and could also be on a planet, so 'drifts' adds an unestablished location.",
+              "fix": "Say it lies ahead or is seen on approach, without stating how it sits in space.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The intro is close to what the event names, with the three choices clearly set up, and it is plain in tone. The gantries and the drifting add details the GDD does not establish (W8 minor).",
+          "changed": "Shortened the setup and added a sentence naming restart, strip and ignore so the choices are prepared (2.11)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E4.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.27,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Pumps shuddered and caught, and the refinery ran. {crewmate} was hurt in the restart, and the crew carried fuel back to Wayfarer.",
+          "score": 80,
+          "passed": false,
+          "scores": {
+            "world": 18,
+            "voice": 21,
+            "form": 22,
+            "fit": 19
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "Pumps shuddered and caught, and the refinery ran.",
+              "severity": "minor",
+              "problem": "Adds pumps as a mechanism the GDD does not name.",
+              "fix": "Say the refinery restarted without naming parts.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W9",
+              "quote": "{crewmate} was hurt in the restart",
+              "severity": "minor",
+              "problem": "E4's refinery injury is allowed, but 'hurt' does not state the injury plainly or that it lasts.",
+              "fix": "State plainly that a crew member was injured.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The restart result covers fuel and the injury and uses the placeholder correctly. Pumps are an invented mechanism (W8) and the injury wording could be plainer (T2)."
+        },
+        {
+          "pass": 1,
+          "text": "The refinery restarted. {crewmate} was injured in the restart, and the crew carried fuel back to the ship.",
+          "score": 90,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 23,
+            "form": 22,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 G1",
+              "quote": "The refinery restarted.",
+              "severity": "minor",
+              "problem": "Passive and slightly thin; the cause of the injury is left unstated, which is fine.",
+              "fix": "Optionally add a sensory detail of the refinery running.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Matches E4's listed refinery injury and mentions the fuel and injury without numbers. It is correct and a little plain.",
+          "changed": "Removed the invented pumps, stated the injury plainly, and used 'the ship' (W8, W9, W6)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E4.B.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "fixed in pass 1",
+      "editSize": 0.41,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew stripped the refinery with cutters and drills, hauling ore back to Wayfarer in loads.",
+          "score": 83,
+          "passed": false,
+          "scores": {
+            "world": 17,
+            "voice": 24,
+            "form": 22,
+            "fit": 20
+          },
+          "violations": [
+            {
+              "rule": "2.14 W6",
+              "quote": "back to Wayfarer in loads",
+              "severity": "major",
+              "problem": "Gives the ship's name an article-free but unneeded form is fine, yet 'back to Wayfarer' sits oddly; the real problem is the invented tools and hauling method.",
+              "fix": "Use 'the ship' or Wayfarer without implying a method, and drop the invented hauling detail.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 W8",
+              "quote": "with cutters and drills",
+              "severity": "major",
+              "problem": "Names cutters, a tool the GDD doesn't establish, and adds a stripping method; this is invented tactics/mechanism, not hazard description.",
+              "fix": "Remove the tools and describe only the refinery being stripped and ore taken aboard.",
+              "by": "evaluator"
+            },
+            {
+              "rule": "2.14 G1",
+              "quote": "in loads",
+              "severity": "minor",
+              "problem": "Adds an invented hauling detail beyond the supplied outcome.",
+              "fix": "State plainly that ore came aboard.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line invents stripping tools (cutters, drills) and a hauling method, breaking W8. Keep the outcome plain: the refinery was stripped and ore taken aboard, with only the refinery's own look as detail.|"
+        },
+        {
+          "pass": 1,
+          "text": "The crew stripped the derelict refinery and brought the ore aboard the ship.",
+          "score": 90,
+          "passed": true,
+          "scores": {
+            "world": 25,
+            "voice": 24,
+            "form": 24,
+            "fit": 17
+          },
+          "violations": [
+            {
+              "rule": "4.9",
+              "quote": "brought the ore aboard the ship",
+              "severity": "minor",
+              "problem": "The line is generic: it only restates the choice and gives no sense of what stripping the refinery looked or sounded like, though the slot allows sensory detail about the named refinery.",
+              "fix": "Add allowed sensory detail about the refinery or the stripping work, such as worn plating, noisy tools or the hauling, without adding causes, people or mechanisms.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line is true to the GDD and has no numbers, no invented facts and the right past tense, so world and form are clean. It is stripped to the bare outcome (4.9), so fit loses points: it names the choice and the result and nothing specific to this derelict refinery. Add allowed sensory detail about the refinery or the salvage work without assigning a cause.\n",
+          "changed": "Removed the invented cutters, drills and hauling method (W8, G1) and replaced 'back to Wayfarer in loads' with plain 'aboard the ship' (W6)."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E4.C.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew left the refinery untouched. Wayfarer moved on and the dark structure fell behind.",
+          "score": 93,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "the dark structure",
+              "severity": "minor",
+              "problem": "'Dark' is a mild unsupported descriptor of the refinery, though plausible sensory detail.",
+              "fix": "Use a descriptor tied only to a derelict, e.g. 'the derelict refinery'.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The line states the Ignore outcome clearly in past tense with no numbers. 'Dark structure' is slight embellishment; otherwise it fits.|"
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E5.intro",
+      "kind": "event_intro",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "A freighter passes close to Wayfarer, its hull patched and its drive loud, and signals an offer to trade. The crew can swap ore for fuel, fuel for ore, or decline.",
+          "score": 91,
+          "passed": true,
+          "scores": {
+            "world": 20,
+            "voice": 24,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "its hull patched and its drive loud",
+              "severity": "minor",
+              "problem": "Describes the freighter with sensory detail; consistent with W7 worn tech, but the freighter's crew is not shown, and it is acceptable. Slightly asserts a state the GDD doesn't name for this ship.",
+              "fix": "Keep the detail light or tie it to generic worn gear.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The intro sets up the trade and its three options in present tense, and the worn-gear detail matches W7. The only issue is the embellishment of the freighter's condition, which is minor.|"
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E5.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew traded ore across to the freighter and took fuel in return. The freighter pulled away afterward.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Past tense, no numbers, and says what happened: ore out, fuel in. The freighter pulling away is harmless detail."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E5.B.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew traded fuel across to the freighter and took ore in return. The freighter's drive roared as it departed.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "4.9",
+              "quote": "The crew traded fuel across to the freighter and took ore in return.",
+              "severity": "minor",
+              "problem": "Frame is nearly identical to the A result line, weakening distinctness between choices.",
+              "fix": "Vary the wording of the trade sentence between A and B.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "Accurate and number-free, with a correct direction of trade. It mirrors the A line's frame almost word for word, so the slot lines are only barely distinct."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E5.C.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew declined the trade. The freighter slid past and shrank from view.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 23
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Plain past-tense result that clearly shows nothing was traded; no numbers or invention."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E6.intro",
+      "kind": "event_intro",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "Bad feeling between {crewmateA} and {crewmateB} is affecting how the crew works. The crew can hold a hearing to address it, or let it go.",
+          "score": 87,
+          "passed": true,
+          "scores": {
+            "world": 19,
+            "voice": 22,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [
+            {
+              "rule": "2.14 W8",
+              "quote": "is affecting how the crew works",
+              "severity": "minor",
+              "problem": "Asserts an effect on crew work that isn't established by the GDD.",
+              "fix": "State only that the two have a score of bad feeling toward each other.",
+              "by": "evaluator"
+            }
+          ],
+          "dropped": [],
+          "reason": "The intro uses both placeholders and offers the two choices. The claim that the grudge affects how the crew works is an unsupported assertion (W8), though minor."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E6.A.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The hearing was held and both crew members were heard out. Their relations eased, and the storm's arrival moved sooner.",
+          "score": 95,
+          "passed": true,
+          "scores": {
+            "world": 23,
+            "voice": 24,
+            "form": 24,
+            "fit": 24
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "Past tense, no numbers, and storm timing is described as arrival moving sooner per G6. Clear and fits the choice."
+        }
+      ],
+      "escalation": null
+    },
+    {
+      "lineId": "event:E6.B.result",
+      "kind": "event_result",
+      "origin": "sector-events.json",
+      "status": "passed first time",
+      "editSize": 0.0,
+      "attempts": [
+        {
+          "pass": 0,
+          "text": "The crew let the grudge go. No hearing was held, and the ship went on as before.",
+          "score": 94,
+          "passed": true,
+          "scores": {
+            "world": 24,
+            "voice": 24,
+            "form": 24,
+            "fit": 22
+          },
+          "violations": [],
+          "dropped": [],
+          "reason": "States plainly nothing changed; past tense and no numbers. Slightly generic but accurate."
+        }
+      ],
+      "escalation": null
+    }
+  ]
+}

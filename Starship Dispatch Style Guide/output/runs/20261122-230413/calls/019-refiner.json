@@ -1,0 +1,152 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 3 of 3, the last before this line is escalated to the developer: you may rewrite the sentence, but keep its job, placeholders, person and limit.",
+    "lines": [
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The pod's dented hull groaned as the crew worked at it. {crewmate} was hurt, and the share inside was lost.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The beacon's pulse flared and its tracking signal spiked. {crewmate} was hurt, and the beacon's share was lost."
+        ],
+        "score": 80,
+        "reason": "The line fails to tell the player the mission ended and the shuttle returned (2.9), and 'the share' is mechanics language in narration (G1). Fit is hurt and W8 is slightly breached by adding the crew's method. The injury itself is plain.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The pod's dented hull groaned as the crew worked at it.",
+            "severity": "minor",
+            "problem": "The crew 'working at' the pod and a dented hull that groans add an unnamed tactic and a feature the GDD does not give.",
+            "fix": "Describe only what the pod itself looks or sounds like, without the crew's method."
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the share inside was lost",
+            "severity": "major",
+            "problem": "A failed check ends the mission and the shuttle comes home, but the line never says the crew returned, so the player cannot tell the mission ended; the share also 'inside' the pod is a mechanic phrased as an object.",
+            "fix": "Say the crew turned back to the shuttle with what they already had."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "the share inside was lost",
+            "severity": "minor",
+            "problem": "'Share' is interface vocabulary used in narration.",
+            "fix": "Say the pod's contents were lost."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+            "score": 83
+          },
+          {
+            "text": "The pod gave way. {crewmate} was hurt, and the crew left with what they already had.",
+            "score": 82
+          }
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The beacon's pulse flared and its tracking signal spiked. {crewmate} was hurt, and the beacon's share was lost.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The pod's dented hull groaned as the crew worked at it. {crewmate} was hurt, and the share inside was lost."
+        ],
+        "score": 72,
+        "reason": "It invents a pulse and signal mechanism for the beacon (W8) and does not tell the player that the mission ended and the shuttle came home (2.9). 'Share' is mechanics language (G1). The injury is stated plainly.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The beacon's pulse flared and its tracking signal spiked.",
+            "severity": "major",
+            "problem": "A 'pulse' that 'flares' and a 'tracking signal spiking' invent a mechanism for the beacon, and the spike implies the injury was caused by it, which the GDD does not say.",
+            "fix": "Describe only what the beacon looks or sounds like, and do not name a pulse or a signal causing harm."
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the beacon's share was lost",
+            "severity": "major",
+            "problem": "A failed hazard ends the mission and the shuttle returns, but the line never says so.",
+            "fix": "Say the crew turned back and the shuttle returned with what it already had."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "the beacon's share was lost",
+            "severity": "minor",
+            "problem": "'Share' is interface vocabulary in narration.",
+            "fix": "Say what the crew lost in plain words."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.",
+            "score": 84
+          },
+          {
+            "text": "The crew went deeper at the beacon and the ground gave way. {crewmate} was hurt, and the crew left with what they already had.",
+            "score": 70
+          }
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "text": "The cargo pod sat dented and silent. {crewmate} was hurt, the pod's contents were lost, and the crew turned back to the shuttle.",
+        "changed": "Removed the crew's method and the groaning hull (W8), replaced 'share' with 'the pod's contents' (G1), and added the crew turning back to the shuttle so the mission end is clear (2.9)."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "text": "The beacon stood still on the ground. {crewmate} was hurt, the beacon's cargo was lost, and the crew turned back to the shuttle.",
+        "changed": "Removed the invented pulse and signal spike (W8), replaced 'share' with 'cargo' (G1), and added the crew turning back to the shuttle so the mission end is clear (2.9)."
+      }
+    ]
+  }
+}

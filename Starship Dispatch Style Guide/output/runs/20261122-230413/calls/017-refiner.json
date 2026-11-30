@@ -1,0 +1,361 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 2 of 3: your first fix didn't pass. Fix the same reasons more firmly; you may rewrite the clause that carries the problem.",
+    "lines": [
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Kade recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "I voted to push, and {crewmate} died. I'm done pushing blind, Captain.",
+        "otherLinesInThisSlot": [
+          "I won't push us into another loss. Not after {crewmate}.",
+          "Turn us around. I won't lose anyone else the way I lost {crewmate}.",
+          "{crewmate} died on a push I voted for. The math changed.",
+          "We pushed, and {crewmate} died. Captain, please, let's turn back."
+        ],
+        "score": 83,
+        "reason": "The line recalls the memory and uses the {crewmate} placeholder, and it fits Kade's voice. 'Done pushing blind' implies a permanent change and a judgment (T1, T3), and the line never says Kade is aborting, which weakens its fit. Make the vote change explicit and keep it situational.}",
+        "violations": [
+          {
+            "rule": "2.14 T1",
+            "quote": "I'm done pushing blind",
+            "severity": "minor",
+            "problem": "Declaring they are done pushing blind is a firm personality statement that sits oddly with a Reckless trait and implies a permanent change, whereas memories fade.",
+            "fix": "Frame it as this moment, such as not pushing this time, rather than a permanent change."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "I voted to push, and {crewmate} died.",
+            "severity": "minor",
+            "problem": "It names the vote and the death plainly but never names the hazard category the memory applies to, so it is thin as a haunted memory quote, and the 'blind' framing adds a judgment.",
+            "fix": "Keep the recalled loss and the guilt, and drop 'blind'."
+          },
+          {
+            "rule": "4.9",
+            "quote": "I'm done pushing blind, Captain.",
+            "severity": "minor",
+            "problem": "It does not clearly state the changed vote (Abort), so the player may not know what Kade is choosing.",
+            "fix": "State the turn-back choice, such as turning back."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "Not taking that angle again. {crewmate} didn't make it.",
+            "score": 83
+          }
+        ]
+      },
+      {
+        "lineId": "hazard:burrowing_predators.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Burrowing predators",
+          "category": "Fauna",
+          "counteredBy": "Soldier",
+          "outcome": "failed",
+          "job": "Mission report line for the Burrowing predators: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The predators broke through the surface and {crewmate} was hurt. The crew turned back with only what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The pod gave way. {crewmate} was hurt, and the crew left with what they already had.",
+          "The crew went deeper at the beacon and the ground gave way. {crewmate} was hurt, and the crew left with what they already had."
+        ],
+        "score": 83,
+        "reason": "The line is accurate: it names the hurt crew member and says the crew kept what they already had, with no overreach. It is thin and generic for the hazard (fit), and it reuses a frame shared with other lines in the slot.}",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The predators broke through the surface",
+            "severity": "minor",
+            "problem": "Predators breaking through the surface is consistent with burrowing, but the line is stripped to bare detail and shares its frame with the other failed lines.",
+            "fix": "Add a sensory detail of the burrowing, such as soil heaving or furrows."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "with only what they already had",
+            "severity": "minor",
+            "problem": "This is fine as outcome wording, but it repeats the stock phrase used by other lines in the slot.",
+            "fix": "Vary the phrasing."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The earth gave way and something seized {crewmate}, who was hurt. The crew withdrew with only what they already had.",
+            "score": 81
+          }
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The pod gave way. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The predators broke through the surface and {crewmate} was hurt. The crew turned back with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The crew went deeper at the beacon and the ground gave way. {crewmate} was hurt, and the crew left with what they already had."
+        ],
+        "score": 82,
+        "reason": "The line is too bare and vague to picture (fit), and 'gave way' adds an unnamed mechanism (W8).}",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The pod gave way.",
+            "severity": "minor",
+            "problem": "'Gave way' adds a mechanism for the pod that the GDD does not name and is vague about what happened.",
+            "fix": "Describe what the pod itself does or looks like, without a mechanism."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "The pod gave way. {crewmate} was hurt",
+            "severity": "minor",
+            "problem": "The line is bare and has no detail specific to a derelict pod.",
+            "fix": "Add a sensory detail of the pod."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+            "score": 83
+          }
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew went deeper at the beacon and the ground gave way. {crewmate} was hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "The predators broke through the surface and {crewmate} was hurt. The crew turned back with only what they already had.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The rock gave way along the seam. {crewmate} was hurt, and the crew left with what they already had.",
+          "The pod gave way. {crewmate} was hurt, and the crew left with what they already had."
+        ],
+        "score": 70,
+        "reason": "The line says the ground gave way, which invents a terrain mechanism not tied to the storm-tracking beacon (W8) and makes it indistinguishable from the Structural hazards. It also asserts the crew pushed deeper, which isn't supplied. Make it beacon-specific and keep the action unstated.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "the ground gave way",
+            "severity": "major",
+            "problem": "Invents a ground collapse the beacon hazard does not have, which is a mechanism the GDD doesn't name and reads like a Structural hazard.",
+            "fix": "Describe only what the beacon looks or sounds like, or stay neutral about how it failed."
+          },
+          {
+            "rule": "A.7",
+            "quote": "The crew went deeper at the beacon",
+            "severity": "major",
+            "problem": "Fixes the action as pushing deeper, but a failed outcome can follow Proceed or Push, so it may be false.",
+            "fix": "Don't state which action was taken; say the crew failed to get past the beacon."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "the crew left with what they already had",
+            "severity": "minor",
+            "problem": "Almost the same as other lines in the slot, so it can't be told apart from them, and it is generic.",
+            "fix": "Add beacon-specific detail (signal, pulse, tracking) without inventing causes."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.",
+            "score": 84
+          }
+        ]
+      },
+      {
+        "lineId": "event:E3.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E3",
+          "title": "Ion current",
+          "drawnWhen": "Always drawn when the storm is 1 sector away or closer",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Ride the current",
+              "effects": "−40 fuel · The storm arrives 2h later"
+            },
+            {
+              "key": "B",
+              "label": "Stay on course",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Stay on course",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Stay on course' (past tense, no numbers)."
+        },
+        "text": "The helm held course and the ion current passed by.",
+        "score": 84,
+        "reason": "The result is clear and has no numbers. The helm is a small invented station (W8); use the ship instead.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The helm held course",
+            "severity": "minor",
+            "problem": "Names a helm, which is a station the GDD doesn't establish aboard.",
+            "fix": "Say the ship held course."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "The helm held course and the ion current passed by. Wayfarer's drive stayed even.",
+            "score": 83
+          }
+        ]
+      },
+      {
+        "lineId": "event:E4.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "text": "A derelict refinery drifts ahead, worn and silent.",
+        "score": 80,
+        "reason": "The atmosphere is fine and invents no cause, but the intro stops at a description and doesn't prepare the three choices the slot needs (2.11). Compare the E1 intro, which names its options.",
+        "violations": [
+          {
+            "rule": "2.11",
+            "quote": "A derelict refinery drifts ahead, worn and silent.",
+            "severity": "major",
+            "problem": "It does not set up the choices (restart, strip or ignore), so the player isn't told what can be done.",
+            "fix": "Add a sentence stating the crew can restart it, strip it or pass it by."
+          }
+        ],
+        "previousAttempts": [
+          {
+            "text": "A derelict refinery drifts ahead, silent, with rust along its gantries and its control hatch ajar. The crew decide whether to bring it back to life, tear it down, or pass.",
+            "score": 79
+          }
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "text": "{crewmate} died on a push I voted for. Abort, Captain. Turn us back.",
+        "changed": "Dropped 'done pushing blind' (permanent change, judgment; T1/T3), kept the recalled loss and guilt, and stated the Abort vote plainly (4.9)."
+      },
+      {
+        "lineId": "hazard:burrowing_predators.failed",
+        "text": "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+        "changed": "Added sensory detail of the burrowing (soil heaving, furrows) and replaced the stock 'what they already had' phrase (W8, G1)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "text": "The pod's dented hull groaned as the crew worked at it. {crewmate} was hurt, and the share inside was lost.",
+        "changed": "Removed the unnamed 'gave way' mechanism and described only the pod's look and sound (W8)."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "text": "The beacon's pulse flared and its tracking signal spiked. {crewmate} was hurt, and the beacon's share was lost.",
+        "changed": "Removed the ground collapse and the stated push action, and made the line beacon-specific with pulse and signal detail (W8, A.7, G1)."
+      },
+      {
+        "lineId": "event:E3.B.result",
+        "text": "The ship held course and the ion current passed by.",
+        "changed": "Replaced the invented 'helm' with 'the ship' (W8)."
+      },
+      {
+        "lineId": "event:E4.intro",
+        "text": "A derelict refinery drifts ahead, silent, rust along its gantries. The crew can restart it, strip it for ore, or pass it by.",
+        "changed": "Shortened the setup and added a sentence naming restart, strip and ignore so the choices are prepared (2.11)."
+      }
+    ]
+  }
+}

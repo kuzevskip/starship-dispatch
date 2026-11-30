@@ -1,0 +1,44 @@
+# F05, attempt 1: result
+
+Undone: every file was put back.
+
+```
+The code didn't compile, or no tests ran:
+e: Incremental compilation failed: The following FqNames can't be derived from DirtyData.dirtyLookupSymbols: com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.
+DirtyData = DirtyData(dirtyLookupSymbols=[LookupSymbol(name=<SAM-CONSTRUCTOR>, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter), LookupSymbol(name=Companion, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter), LookupSymbol(name=forGame, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.Companion), LookupSymbol(name=BlankQuote, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.CrewVoteCheckError), LookupSymbol(name=GAME_WORDS, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.Companion), LookupSymbol(name=<SAM-CONSTRUCTOR>, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.Companion)], dirtyClassesFqNames=[com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter, com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.Companion, com.pumpkincoding.starshipdispatch.core.domain.crew.CrewVoteCheckError.BlankQuote], dirtyClassesFqNamesForceRecompile=[])
+java.lang.IllegalStateException: The following FqNames can't be derived from DirtyData.dirtyLookupSymbols: com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.
+DirtyData = DirtyData(dirtyLookupSymbols=[LookupSymbol(name=<SAM-CONSTRUCTOR>, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter), LookupSymbol(name=Companion, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter), LookupSymbol(name=forGame, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.Companion), LookupSymbol(name=BlankQuote, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.CrewVoteCheckError), LookupSymbol(name=GAME_WORDS, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.Companion), LookupSymbol(name=<SAM-CONSTRUCTOR>, scope=com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.Companion)], dirtyClassesFqNames=[com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter, com.pumpkincoding.starshipdispatch.core.domain.crew.WordListProfanityFilter.Companion, com.pumpkincoding.starshipdispatch.core.domain.crew.CrewVoteCheckError.BlankQuote], dirtyClassesFqNamesForceRecompile=[])
+	at org.jetbrains.kotlin.incremental.classpathDiff.ClasspathChangesComputer.toProgramSymbols(ClasspathChangesComputer.kt:386)
+	at org.jetbrains.kotlin.incremental.classpathDiff.ClasspathChangesComputer.computeFineGrainedKotlinClassChanges(ClasspathChangesComputer.kt:286)
+	at org.jetbrains.kotlin.incremental.classpathDiff.ClasspathChangesComputer.computeKotlinClassChanges(ClasspathChangesComputer.kt:168)
+	at org.jetbrains.kotlin.incremental.classpathDiff.ClasspathChangesComputer.computeClassChanges(ClasspathChangesComputer.kt:137)
+	at org.jetbrains.kotlin.incremental.classpathDiff.ClasspathChangesComputer.computeChangedAndImpactedSet(ClasspathChangesComputer.kt:87)
+	at org.jetbrains.kotlin.incremental.classpathDiff.ClasspathChangesComputer.computeClasspathChanges(ClasspathChangesComputer.kt:55)
+	at org.jetbrains.kotlin.incremental.dirtyFiles.ClasspathSnapshotBasedImpactDeterminer.determineChangedAndImpactedSymbols(ClasspathSnapshotBasedImpactDeterminer.kt:40)
+	at org.jetbrains.kotlin.incremental.dirtyFiles.JvmSourcesToCompileCalculator.calculateSourcesToCompileImpl(JvmSourcesToCompileCalculator.kt:35)
+	at org.jetbrains.kotlin.incremental.dirtyFiles.JvmSourcesToCompileCalculator.calculateWithClasspathSnapshot(JvmSourcesToCompileCalculator.kt:91)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunner.calculateSourcesToCompile(IncrementalJvmCompilerRunner.kt:68)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunner.calculateSourcesToCompile(IncrementalJvmCompilerRunner.kt:26)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.tryCompileIncrementally$lambda$0$compile(IncrementalCompilerRunner.kt:277)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.tryCompileIncrementally(IncrementalCompilerRunner.kt:319)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:160)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:792)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:101)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:2077)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+         DirtyData = DirtyData(dirtyLookupSymbols=[LookupSy
+```

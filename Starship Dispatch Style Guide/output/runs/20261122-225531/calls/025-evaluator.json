@@ -1,0 +1,342 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "Proceed. We take what's here and keep moving, Captain."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Collapsing shaft: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew got past the collapsing shaft."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew failed to get past the rich deep vein. {crewmate} was hurt, and the vein's share of the cargo was lost."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew failed to get past the derelict cargo pod. {crewmate} was hurt, and the pod's share of the cargo was lost."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Rescue them",
+          "effects": "Kade joins the crew · The storm arrives 2h sooner",
+          "job": "The result line after the player chose 'Rescue them' (past tense, no numbers)."
+        },
+        "text": "Kade joined the crew. The storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E1.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Salvage their wrecked rig",
+          "effects": "+80 ore · The storm arrives 1h sooner",
+          "job": "The result line after the player chose 'Salvage their wrecked rig' (past tense, no numbers)."
+        },
+        "text": "The crew salvaged the wrecked rig, and ore came aboard. The storm's arrival moved sooner."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew ignored the beacon, and nothing changed."
+      },
+      {
+        "lineId": "event:E6.intro",
+        "kind": "event_intro",
+        "maxChars": 240,
+        "person": "third",
+        "spec": {
+          "eventId": "E6",
+          "title": "Old grudge",
+          "drawnWhen": "Two crew have a score of −1 or lower toward each other",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Hold a hearing",
+              "effects": "Both crew members' scores +1 · The storm arrives 1h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Let it go",
+              "effects": "No effect"
+            }
+          ],
+          "job": "The event introduction, shown above the choices (present tense)."
+        },
+        "requiredPlaceholders": [
+          "{crewmateA}",
+          "{crewmateB}"
+        ],
+        "text": "Ill will has built between {crewmateA} and {crewmateB}. The crew can hold a hearing to settle the old grudge, or let it go."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "scores": {
+          "world": 25,
+          "voice": 22,
+          "form": 22,
+          "fit": 25
+        },
+        "violations": [
+          {
+            "rule": "2.14 T3",
+            "quote": "We take what's here and keep moving, Captain.",
+            "severity": "minor",
+            "problem": "The label is blunt, but the second sentence reads as explanatory and slightly soft; it adds no new fact but dilutes the direct choice.",
+            "fix": "Trim to a shorter direct statement of the decision."
+          }
+        ],
+        "reason": "Clear proceed vote, correctly addresses Captain (C2), no invented facts, fits the 80-char limit. Only a minor softness against the blunt tone (T3).."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Neutral past-tense report naming the hazard; it doesn't send the crew home, so it is safe when another hazard follows (A.8). No violations."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Past tense, plain injury (T2), includes {crewmate}, and says only the vein's share was lost, consistent with 2.9/A.3. No weapons or class-specific content (G5)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Neutral past-tense outcome with {crewmate} and only the pod's share lost, matching 2.9 and A.3. No invented facts or numbers."
+      },
+      {
+        "lineId": "event:E1.A.result",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "States Kade joining and the storm's arrival moving sooner, per G6, without numbers and without saying the storm arrives. Matches the A.10 effects."
+      },
+      {
+        "lineId": "event:E1.B.result",
+        "scores": {
+          "world": 23,
+          "voice": 25,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "and ore came aboard",
+            "severity": "minor",
+            "problem": "Mildly embellishes the salvage outcome beyond the effect (+80 ore), though it is plausible sensory restating.",
+            "fix": "Say ore was gained, or state the salvage plainly without describing it being brought aboard."
+          }
+        ],
+        "reason": "Accurate to the effects with no numbers and correct storm timing wording (G6). Minor embellishment in the ore phrasing (W8)."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 24,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "and nothing changed",
+            "severity": "minor",
+            "problem": "Slightly vague about what remains of the beacon situation, but it reflects the 'No effect' result and avoids stating the fate of the miners.",
+            "fix": "Optional: keep to just the ignoring action without the closing clause."
+          }
+        ],
+        "reason": "Correctly leaves the miners' fate unstated (C5) and matches the no-effect choice. Only a minor looseness in the closing clause."
+      },
+      {
+        "lineId": "event:E6.intro",
+        "scores": {
+          "world": 21,
+          "voice": 22,
+          "form": 23,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Ill will has built between",
+            "severity": "minor",
+            "problem": "Describes a relationship state and implies it has accumulated, whereas the GDD only says a score is −1 or lower; this verges on invented cause or history.",
+            "fix": "State only that the two crew have strained feelings toward each other."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "the old grudge",
+            "severity": "minor",
+            "problem": "'Old' implies a duration that the supplied data doesn't establish.",
+            "fix": "Drop 'old' or refer to the grudge neutrally."
+          }
+        ],
+        "reason": "Present tense with both placeholders and both choices clearly described, so it does its slot's job. Minor invention in 'built' and 'old', which imply history not in the GDD (W8)."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Can event intros reference the choice outcomes (e.g. 'hold a hearing') or must they only set the scene?",
+        "whyItMatters": "E6.intro mentions both choices, which duplicates the choice labels shown beneath it."
+      },
+      {
+        "question": "Is 'ore came aboard' acceptable sensory detail for E1.B, or does it count as an invented outcome?",
+        "whyItMatters": "W8 permits illustration of existing events but forbids new outcomes; the boundary is unclear."
+      }
+    ]
+  }
+}

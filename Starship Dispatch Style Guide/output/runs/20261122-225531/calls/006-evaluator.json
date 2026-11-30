@@ -1,0 +1,383 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "crew:mira.action.abort",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Mira",
+          "class": "Medic",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "abort",
+          "memoryType": null,
+          "toneLabel": "warm",
+          "job": "Mira votes to abort. The tone label is the one the line ships with."
+        },
+        "text": "Let's go home. Nobody here needs to be hurt."
+      },
+      {
+        "lineId": "crew:mira.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Mira",
+          "class": "Medic",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Mira recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "We pushed, and {crewmate} died. Captain, please, let's turn back."
+      },
+      {
+        "lineId": "crew:mira.refusal",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Mira",
+          "class": "Medic",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "refusal",
+          "action": null,
+          "memoryType": null,
+          "toneLabel": "warm",
+          "job": "Mira refuses to fly with a crewmate they distrust ({crewmate}). The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "I'm sorry, Captain. Trust with {crewmate} is broken for now."
+      },
+      {
+        "lineId": "hazard:cave_in.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Cave-in",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "setup",
+          "job": "Mission report line for the Cave-in: what the crew find (present tense)"
+        },
+        "text": "Dust sifts from the tunnel ceiling and loose rock clatters down the walls. The passage ahead is half buried in fresh rubble."
+      },
+      {
+        "lineId": "hazard:cave_in.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Cave-in",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Cave-in: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew crossed the rubble before the ceiling settled, and left the dust cloud behind with the cargo secured."
+      },
+      {
+        "lineId": "hazard:cave_in.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Cave-in",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "failed",
+          "job": "Mission report line for the Cave-in: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle."
+      },
+      {
+        "lineId": "hazard:cave_in.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Cave-in",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "aborted",
+          "job": "Mission report line for the Cave-in: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew backed out of the dusty tunnel before the ceiling shifted again and returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "setup",
+          "job": "Mission report line for the Collapsing shaft: what the crew find (present tense)"
+        },
+        "text": "The vertical shaft groans. Timber supports bow inward, and the ladder rungs shake as grit streams down the walls."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "passed",
+          "job": "Mission report line for the Collapsing shaft: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew went down the groaning shaft and back up again before the walls closed in, and brought the cargo with them."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Collapsing shaft",
+          "category": "Structural",
+          "counteredBy": "Engineer",
+          "outcome": "failed",
+          "job": "Mission report line for the Collapsing shaft: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "crew:mira.action.abort",
+        "scores": {
+          "world": 25,
+          "voice": 22,
+          "form": 25,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 T3",
+            "quote": "Nobody here needs to be hurt.",
+            "severity": "minor",
+            "problem": "Echoes the \"Nobody gets hurt\" order wording and reads as a rule statement more than Mira's own abort call, which slightly muddies the vote.",
+            "fix": "Phrase the abort reason in plain practical terms without echoing the order name."
+          }
+        ],
+        "reason": "The line is clean on world and form and reads as an abort vote. The only weakness is the echo of the \"Nobody gets hurt\" order (2.14 T3), which may read as an order reference rather than Mira's own care."
+      },
+      {
+        "lineId": "crew:mira.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "scores": {
+          "world": 25,
+          "voice": 22,
+          "form": 25,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "We pushed, and {crewmate} died.",
+            "severity": "minor",
+            "problem": "Names the death but not the hazard category the memory applies to; and \"We pushed\" shares responsibility rather than owning \"my decision\".",
+            "fix": "Make the speaker's own decision clearer (\"I pushed\") while keeping {crewmate}."
+          },
+          {
+            "rule": "2.14 T3",
+            "quote": "Captain, please, let's turn back.",
+            "severity": "minor",
+            "problem": "The plea is fine but the line spends its space on the request rather than naming the memory; the Crew Agent rules want the quote to name what they remember.",
+            "fix": "Shorten the request to leave room for naming the remembered loss clearly."
+          }
+        ],
+        "reason": "Haunted tone is correct for a memory quote and the {crewmate} placeholder is used. It could better express personal responsibility as in A.7 and lean harder on the remembered loss (3.2) rather than the plea."
+      },
+      {
+        "lineId": "crew:mira.refusal",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 C2",
+            "quote": "I'm sorry, Captain.",
+            "severity": "minor",
+            "problem": "Fine for address, but \"broken for now\" slightly implies an easing timeline the line does not state; acceptable under A.4.",
+            "fix": "Optionally keep the refusal plain with no timeline hint."
+          }
+        ],
+        "reason": "The line addresses the Captain, uses the placeholder, and clearly refuses to fly with the distrusted crewmate. The warm tone fits and it adds no invented facts (2.14 W8)."
+      },
+      {
+        "lineId": "hazard:cave_in.setup",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Present-tense neutral report of a Structural hazard with sensory detail only, no weapons or class-specific action, within 160 characters. It tells the player what they find."
+      },
+      {
+        "lineId": "hazard:cave_in.passed",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 19,
+          "fit": 12
+        },
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "left the dust cloud behind with the cargo secured",
+            "severity": "major",
+            "problem": "Implies the trip is ending with the cargo secured, but another hazard may follow after a passed outcome and cargo is only returned at the end.",
+            "fix": "End on getting past the rubble and do not mention leaving, cargo secured or returning."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "before the ceiling settled",
+            "severity": "minor",
+            "problem": "Adds an invented cause/timing for the ceiling that the setup does not establish.",
+            "fix": "State only that the crew crossed the rubble."
+          }
+        ],
+        "reason": "The passed line fails its slot because it implies the mission is wrapping up with cargo secured, though more hazards may follow (A.8, 2.9). It also adds embellishing timing detail (2.14 G1, W8)."
+      },
+      {
+        "lineId": "hazard:cave_in.failed",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 24,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G5",
+            "quote": "was struck by falling rock",
+            "severity": "minor",
+            "problem": "Adds a specific injury mechanism that is tolerable but goes beyond the plain injury statement.",
+            "fix": "State plainly that the crewmate was hurt in the cave-in."
+          }
+        ],
+        "reason": "The failed line names the injury and the crew turning back, consistent with 2.9 and without claiming the entire haul was lost. Only minor excess detail about how the injury happened."
+      },
+      {
+        "lineId": "hazard:cave_in.aborted",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 24,
+          "fit": 20
+        },
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "before the ceiling shifted again",
+            "severity": "minor",
+            "problem": "\"Again\" and the implied shifting ceiling add an unestablished event; the setup only shows dust and rubble.",
+            "fix": "Remove the claim that the ceiling shifted and simply say the crew turned back."
+          },
+          {
+            "rule": "2.9",
+            "quote": "",
+            "severity": "minor",
+            "problem": "Does not say they keep what they already collected, which is the job of an abort outcome.",
+            "fix": "Add a short mention that they returned with what they had collected."
+          }
+        ],
+        "reason": "It reads as a turn-back and is neutral, but misses the keep-what-collected element of the abort slot (2.9) and adds an invented ceiling shift (2.14 W8)."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.setup",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 24,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "Present-tense setup using sensory detail on a Structural hazard with no weapons or class-specific action. It is within the limit and clearly identifies the collapsing shaft."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.passed",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 19,
+          "fit": 12
+        },
+        "violations": [
+          {
+            "rule": "A.8",
+            "quote": "and back up again",
+            "severity": "major",
+            "problem": "Says the crew went back up, ending the trip, while another hazard may follow and cargo is only returned at the end.",
+            "fix": "Say only that the crew got past the shaft and keep the mission open."
+          },
+          {
+            "rule": "2.9",
+            "quote": "brought the cargo with them",
+            "severity": "major",
+            "problem": "Implies the cargo is already brought back, though the shuttle may continue to another hazard.",
+            "fix": "Remove the cargo-returned claim."
+          }
+        ],
+        "reason": "The passed line closes the trip and delivers cargo, which fails its slot because another hazard may follow (A.8, 2.9). Keep it to the shaft being crossed."
+      },
+      {
+        "lineId": "hazard:collapsing_shaft.failed",
+        "scores": {
+          "world": 24,
+          "voice": 24,
+          "form": 25,
+          "fit": 24
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "in the fall",
+            "severity": "minor",
+            "problem": "Implies a fall that the setup does not establish.",
+            "fix": "Say the crewmate was hurt at the shaft without describing a fall."
+          }
+        ],
+        "reason": "The line states the injury plainly, uses the placeholder, and correctly says the shuttle left with what it already had (2.9). Only the invented fall is minor."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Should a memory quote for CREWMATE_DIED_AFTER_MY_DECISION name the hazard category or only the crewmate?",
+        "whyItMatters": "3.2 says the quote must name what they remember, but the {hazard} placeholder is not required by the spec, so the right level of detail is unclear."
+      }
+    ]
+  }
+}

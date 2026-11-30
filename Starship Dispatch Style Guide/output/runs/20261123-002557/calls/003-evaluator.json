@@ -1,0 +1,65 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Kade",
+          "class": "Pilot",
+          "trait": "Reckless",
+          "pronouns": "they/them",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Kade recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "I voted to push, and {crewmate} paid for it. I'm not doing that twice.",
+        "otherLinesInThisSlot": [
+          "I won't push us into another loss. Not after {crewmate}.",
+          "Turn us around. I won't lose anyone else the way I lost {crewmate}.",
+          "{crewmate} died on a push I voted for. The math changed.",
+          "We pushed, and {crewmate} died. Captain, please, let's turn back."
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "crew:kade.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "scores": {
+          "world": 24,
+          "voice": 22,
+          "form": 24,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "{crewmate} paid for it",
+            "severity": "minor",
+            "problem": "\"Paid for it\" does not state that the crewmate died, so the memory type (a crewmate died after the push) is less clear to the player than it should be.",
+            "fix": "State the death plainly, for example by saying {crewmate} died."
+          },
+          {
+            "rule": "3.2",
+            "quote": "I'm not doing that twice.",
+            "severity": "minor",
+            "problem": "It only implies a changed vote (Abort) and does not clearly show the memory changing the decision, and it shares the \"won't do it again\" frame with other lines in the slot.",
+            "fix": "Make the changed action concrete (turning back or aborting) and use wording distinct from the other lines."
+          }
+        ],
+        "reason": "The line is a haunted memory quote with correct they/them neutrality and no invented facts. It is vague about the death (\"paid for it\") and about the resulting action (\"not doing that twice\"), which weakens fit under A.7 and 3.2, and its frame overlaps the other lines in the slot. State the death plainly and make the changed vote concrete.</br>"
+      }
+    ],
+    "openQuestions": []
+  }
+}

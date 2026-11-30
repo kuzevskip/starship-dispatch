@@ -1,0 +1,417 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "crew:reyes.action.push_deeper",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "push_deeper",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to push deeper. The tone label is the one the line ships with."
+        },
+        "text": "You said bring it home, Captain. Taking us further in.",
+        "otherLinesInThisSlot": [
+          "Push through. Keep moving.",
+          "Bigger haul if we lean in. Worth the extra minutes.",
+          "Floor it! I can make that angle.",
+          "Understood, Captain. We go deeper, together."
+        ]
+      },
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "Holding course, Captain. Carrying on as ordered.",
+        "otherLinesInThisSlot": [
+          "On target. Continue. Try not to make it interesting.",
+          "Okay, carrying on. Is everyone still standing?",
+          "Standard take. Nothing exciting, nothing broken.",
+          "Straight line, no tricks. Let's fly.",
+          "Carrying on, Captain. Tell me if anyone's hurt."
+        ]
+      },
+      {
+        "lineId": "crew:reyes.action.abort",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "action",
+          "action": "abort",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes votes to abort. The tone label is the one the line ships with."
+        },
+        "text": "Turning us back, Captain. This isn't worth the crew.",
+        "otherLinesInThisSlot": [
+          "Turn back. Now. This is how people get hurt.",
+          "Let's go home. Nobody here needs to be hurt."
+        ]
+      },
+      {
+        "lineId": "crew:reyes.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Reyes recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "I won't push us into another loss. Not after {crewmate}.",
+        "otherLinesInThisSlot": [
+          "Turn us around. I won't lose anyone else the way I lost {crewmate}.",
+          "{crewmate} died on a push I voted for. The math changed.",
+          "Not taking that angle again. {crewmate} didn't make it.",
+          "We pushed, and {crewmate} died. Captain, please, let's turn back."
+        ]
+      },
+      {
+        "lineId": "crew:reyes.refusal",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Reyes",
+          "class": "Pilot",
+          "trait": "Loyal",
+          "pronouns": "she/her",
+          "lineKind": "refusal",
+          "action": null,
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Reyes refuses to fly with a crewmate they distrust ({crewmate}). The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Captain, flying beside {crewmate} is more than I can do right now.",
+        "otherLinesInThisSlot": [
+          "{crewmate} stays off my shuttle.",
+          "I can't share a shuttle with {crewmate}. What if it goes wrong?",
+          "{crewmate} costs me more than the haul pays. Pass.",
+          "I'd rather go solo than sit beside {crewmate}.",
+          "I'm sorry, Captain. Trust with {crewmate} is broken for now."
+        ]
+      },
+      {
+        "lineId": "crew:okafor.action.push_deeper",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Okafor",
+          "class": "Soldier",
+          "trait": "Reckless",
+          "pronouns": "he/him",
+          "lineKind": "action",
+          "action": "push_deeper",
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Okafor votes to push deeper. The tone label is the one the line ships with."
+        },
+        "text": "Push through. Keep moving.",
+        "otherLinesInThisSlot": [
+          "You said bring it home, Captain. Taking us further in.",
+          "Bigger haul if we lean in. Worth the extra minutes.",
+          "Floor it! I can make that angle.",
+          "Understood, Captain. We go deeper, together."
+        ]
+      },
+      {
+        "lineId": "crew:okafor.action.proceed",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Okafor",
+          "class": "Soldier",
+          "trait": "Reckless",
+          "pronouns": "he/him",
+          "lineKind": "action",
+          "action": "proceed",
+          "memoryType": null,
+          "toneLabel": "wry",
+          "job": "Okafor votes to proceed. The tone label is the one the line ships with."
+        },
+        "text": "On target. Continue. Try not to make it interesting.",
+        "otherLinesInThisSlot": [
+          "Holding course, Captain. Carrying on as ordered.",
+          "Okay, carrying on. Is everyone still standing?",
+          "Standard take. Nothing exciting, nothing broken.",
+          "Straight line, no tricks. Let's fly.",
+          "Carrying on, Captain. Tell me if anyone's hurt."
+        ]
+      },
+      {
+        "lineId": "crew:okafor.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Okafor",
+          "class": "Soldier",
+          "trait": "Reckless",
+          "pronouns": "he/him",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "CREWMATE_DIED_AFTER_MY_DECISION",
+          "toneLabel": "haunted",
+          "job": "Okafor recalls a strong memory (CREWMATE_DIED_AFTER_MY_DECISION) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Turn us around. I won't lose anyone else the way I lost {crewmate}.",
+        "otherLinesInThisSlot": [
+          "I won't push us into another loss. Not after {crewmate}.",
+          "{crewmate} died on a push I voted for. The math changed.",
+          "Not taking that angle again. {crewmate} didn't make it.",
+          "We pushed, and {crewmate} died. Captain, please, let's turn back."
+        ]
+      },
+      {
+        "lineId": "crew:okafor.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Okafor",
+          "class": "Soldier",
+          "trait": "Reckless",
+          "pronouns": "he/him",
+          "lineKind": "memory",
+          "action": null,
+          "memoryType": "MY_DISOBEDIENCE_HURT_CREWMATE",
+          "toneLabel": "haunted",
+          "job": "Okafor recalls a strong memory (MY_DISOBEDIENCE_HURT_CREWMATE) that changes their vote. The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Captain's order stands. {crewmate} got hurt on my call.",
+        "otherLinesInThisSlot": [
+          "Cheaper to follow orders than repeat what happened to {crewmate}.",
+          "Orders first. Last time I skipped them, {crewmate} paid."
+        ]
+      },
+      {
+        "lineId": "crew:okafor.refusal",
+        "kind": "crew_quote",
+        "maxChars": 80,
+        "person": "first",
+        "spec": {
+          "speaker": "Okafor",
+          "class": "Soldier",
+          "trait": "Reckless",
+          "pronouns": "he/him",
+          "lineKind": "refusal",
+          "action": null,
+          "memoryType": null,
+          "toneLabel": "blunt",
+          "job": "Okafor refuses to fly with a crewmate they distrust ({crewmate}). The tone label is the one the line ships with."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "{crewmate} stays off my shuttle.",
+        "otherLinesInThisSlot": [
+          "Captain, flying beside {crewmate} is more than I can do right now.",
+          "I can't share a shuttle with {crewmate}. What if it goes wrong?",
+          "{crewmate} costs me more than the haul pays. Pass.",
+          "I'd rather go solo than sit beside {crewmate}.",
+          "I'm sorry, Captain. Trust with {crewmate} is broken for now."
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "crew:reyes.action.push_deeper",
+        "scores": {
+          "world": 25,
+          "voice": 22,
+          "form": 25,
+          "fit": 15
+        },
+        "violations": [
+          {
+            "rule": "2.14 T3",
+            "quote": "You said bring it home, Captain.",
+            "severity": "minor",
+            "problem": "Names the Captain's order, which varies per mission; this is an undecided question, but the line also does not show a push.",
+            "fix": "Express the push decision without relying on a specific order."
+          }
+        ],
+        "reason": "The line is clean on world and form, but it reads as procedural rather than pushing for more. Its frame also shares wording with other Push lines in the slot (fit)."
+      },
+      {
+        "lineId": "crew:reyes.action.proceed",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 25,
+          "fit": 22
+        },
+        "violations": [],
+        "reason": "Loyal, order-following Reyes proceeding is plausible and the line is plain. It is a little generic but fits the proceed slot and breaks no rule."
+      },
+      {
+        "lineId": "crew:reyes.action.abort",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 25,
+          "fit": 18
+        },
+        "violations": [
+          {
+            "rule": "A.5",
+            "quote": "This isn't worth the crew.",
+            "severity": "minor",
+            "problem": "Loyal Reyes aborts only under Nobody gets hurt or on 3★+, and the line gives a safety rationale that clashes with the Bring it home framing; it is also close to other lines in the slot.",
+            "fix": "Make the reason concrete about the abort without an unsupported value judgment."
+          }
+        ],
+        "reason": "The line clearly signals an abort and breaks no hard rule. The generic rationale overlaps other abort lines in the slot, so fit loses points."
+      },
+      {
+        "lineId": "crew:reyes.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "The line is haunted, names the lost crewmate with a placeholder, shows the vote changing, and does not claim a specific hazard or pronoun. It fits the memory slot cleanly."
+      },
+      {
+        "lineId": "crew:reyes.refusal",
+        "scores": {
+          "world": 25,
+          "voice": 22,
+          "form": 25,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "is more than I can do right now",
+            "severity": "minor",
+            "problem": "Vague phrasing does not make clear that Reyes refuses to fly with the crewmate.",
+            "fix": "State the refusal directly."
+          }
+        ],
+        "reason": "The refusal is polite but reads as soft and does not clearly say Reyes will not fly with {crewmate}. Fit suffers from that vagueness."
+      },
+      {
+        "lineId": "crew:okafor.action.push_deeper",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "This line is blunt and fits Reckless Okafor pushing deeper, in the style of the voice references. It does the job of the slot."
+      },
+      {
+        "lineId": "crew:okafor.action.proceed",
+        "scores": {
+          "world": 25,
+          "voice": 23,
+          "form": 25,
+          "fit": 23
+        },
+        "violations": [
+          {
+            "rule": "2.14 T2",
+            "quote": "Try not to make it interesting.",
+            "severity": "minor",
+            "problem": "The dry humor is about the mission, not gear or logistics.",
+            "fix": "Aim the wry remark at equipment or logistics."
+          }
+        ],
+        "reason": "The wry understatement is in character, but T2 limits humor to gear and logistics. Otherwise the line works."
+      },
+      {
+        "lineId": "crew:okafor.memory.CREWMATE_DIED_AFTER_MY_DECISION",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "The line is haunted, uses the placeholder, and explains the abort vote. It works for the memory type with no invention."
+      },
+      {
+        "lineId": "crew:okafor.memory.MY_DISOBEDIENCE_HURT_CREWMATE",
+        "scores": {
+          "world": 25,
+          "voice": 24,
+          "form": 25,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "Captain's order stands.",
+            "severity": "minor",
+            "problem": "Reads as a statement about the current order rather than a recollection of disobeying; the earlier disobedience is only implied.",
+            "fix": "Make the remembered disobedience clearer."
+          }
+        ],
+        "reason": "The haunted tone and hurt crewmate are present, so the memory is recognizable. The disobedience itself is only implied, which weakens fit slightly."
+      },
+      {
+        "lineId": "crew:okafor.refusal",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 25
+        },
+        "violations": [],
+        "reason": "The line is blunt, clear and in character, and it states the refusal directly."
+      }
+    ],
+    "openQuestions": []
+  }
+}

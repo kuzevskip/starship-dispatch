@@ -1,0 +1,75 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The vein's bright ore stayed out of reach. {crewmate} was hurt, and the crew came home with the cargo already aboard.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried.",
+          "The beacon pulsed on, out of reach. {crewmate} was hurt, and the crew left with what they already had."
+        ]
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "scores": {
+          "world": 23,
+          "voice": 24,
+          "form": 22,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The vein's bright ore stayed out of reach.",
+            "severity": "minor",
+            "problem": "\"Bright ore\" adds a visual detail of the ore that the GDD does not name, though it is mild sensory detail about the hazard itself.",
+            "fix": "Use sensory detail the hazard itself supports, such as the vein's glint or the rock around it, or keep it plain like \"The vein stayed out of reach.\""
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "stayed out of reach",
+            "severity": "minor",
+            "problem": "The phrase closely copies the T4 reference frame for the cargo pod failure and repeats the \"out of reach\" frame in two other lines in this slot (cargo pod, beacon).",
+            "fix": "Reword the opening so it is distinct from the cargo pod and beacon lines while still naming no cause."
+          },
+          {
+            "rule": "2.9",
+            "quote": "the crew came home with the cargo already aboard",
+            "severity": "minor",
+            "problem": "\"Came home\" is correct, but the line reads close to the shuttle outcome wording of other lines and loses the sense that the mission ends here; this is acceptable but generic.",
+            "fix": "Keep the outcome that they came home with what they had, phrased distinctly from the other lines."
+          }
+        ],
+        "reason": "The line avoids inventing a cause and states the injury plainly with the right outcome (2.9, W8), which suits an Opportunity failure. It scores lower on fit because the opening frame (\"out of reach\") duplicates the cargo pod and beacon lines and the T4 reference, and the \"bright ore\" detail is thin. Give the rich vein its own opening image, such as how the vein looks or its rock, without naming a cause."
+      }
+    ],
+    "openQuestions": []
+  }
+}

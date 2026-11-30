@@ -1,0 +1,376 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:radiation_spike.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Radiation spike",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "aborted",
+          "job": "Mission report line for the Radiation spike: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew turned back as the counters rattled, sealed their suits and returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:acid_storm.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "setup",
+          "job": "Mission report line for the Acid storm: what the crew find (present tense)"
+        },
+        "text": "Yellow clouds roll in low over the ground. Rain hisses where it lands, and pitted rock steams around the crew."
+      },
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Acid storm: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew crossed between the heaviest bands of rain, kept their suits covered and got the cargo aboard."
+      },
+      {
+        "lineId": "hazard:acid_storm.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "failed",
+          "job": "Mission report line for the Acid storm: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle."
+      },
+      {
+        "lineId": "hazard:acid_storm.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Acid storm",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "aborted",
+          "job": "Mission report line for the Acid storm: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew turned back from the hissing rain, covered up and returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Fuel vent eruption",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "setup",
+          "job": "Mission report line for the Fuel vent eruption: what the crew find (present tense)"
+        },
+        "text": "The ground trembles and the vents begin to whistle. Heat shimmers above the cracks as a sharp reek of fuel spreads."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.passed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Fuel vent eruption",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "passed",
+          "job": "Mission report line for the Fuel vent eruption: they got past it (past tense). Another hazard may follow on the same planet."
+        },
+        "text": "The crew waited out the first jets, crossed while the vents quieted and took the cargo before pressure built again."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Fuel vent eruption",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "failed",
+          "job": "Mission report line for the Fuel vent eruption: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.aborted",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Fuel vent eruption",
+          "category": "Environmental",
+          "counteredBy": "Pilot",
+          "outcome": "aborted",
+          "job": "Mission report line for the Fuel vent eruption: they turned back (past tense) and keep what they already collected."
+        },
+        "text": "The crew backed away from the hissing vents, left the cracks behind and returned to the shuttle."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.setup",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "setup",
+          "job": "Mission report line for the Rich deep vein: what the crew find (present tense)"
+        },
+        "text": "The tunnel opens onto a thick band of bright mineral running deeper into the rock. The seam glitters under the lamps."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:radiation_spike.aborted",
+        "scores": {
+          "world": 22,
+          "voice": 22,
+          "form": 20,
+          "fit": 14
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "as the counters rattled",
+            "severity": "major",
+            "problem": "The line doesn't convey the abort slot cleanly: counters rattling is a vague cue, and an abort doesn't say the crew keep their cargo or end the mission.",
+            "fix": "Make the radiation hazard and the decision to turn back clear, in plain operational wording."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "sealed their suits",
+            "severity": "minor",
+            "problem": "Adds an unsupplied action and detail that goes past illustrating the hazard.",
+            "fix": "Drop the suit-sealing action and state only the turn back."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "sealed their suits",
+            "severity": "minor",
+            "problem": "Suit sealing is acceptable generic gear, but it is padding rather than outcome info.",
+            "fix": "Replace it with a plain report of the retreat to the shuttle."
+          }
+        ],
+        "reason": "The line never names or clearly evokes a radiation spike; \"counters rattled\" is ambiguous, so a Blind Reader may not place the hazard (A.7/fit). Trim the extra invented action (W8) and keep it a plain past-tense report that the crew turned back."
+      },
+      {
+        "lineId": "hazard:acid_storm.setup",
+        "scores": {
+          "world": 23,
+          "voice": 23,
+          "form": 23,
+          "fit": 24
+        },
+        "violations": [],
+        "reason": "Present-tense neutral setup that clearly identifies an acid storm using generic observations only. No invented facts, no weapons, within limit."
+      },
+      {
+        "lineId": "hazard:acid_storm.passed",
+        "scores": {
+          "world": 22,
+          "voice": 23,
+          "form": 17,
+          "fit": 14
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "got the cargo aboard",
+            "severity": "major",
+            "problem": "A passed line can be followed by another hazard, so loading cargo aboard implies the mission is wrapping up, and cargo is only collected as hazard shares.",
+            "fix": "End on getting past the rain without implying loading or returning."
+          },
+          {
+            "rule": "2.14 G5",
+            "quote": "kept their suits covered",
+            "severity": "minor",
+            "problem": "Suit cover detail is generic gear but adds an action not needed for outcome.",
+            "fix": "Keep it to crossing the storm."
+          }
+        ],
+        "reason": "The passed line implies finishing with cargo aboard, which clashes with a second hazard possibly following (A.8, 2.9). Remove the loading/cargo-aboard ending and keep it as getting past the acid storm."
+      },
+      {
+        "lineId": "hazard:acid_storm.failed",
+        "scores": {
+          "world": 24,
+          "voice": 22,
+          "form": 19,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 G1",
+            "quote": "the crew ran for the shuttle",
+            "severity": "minor",
+            "problem": "\"Ran\" adds a frantic tone and an unrecorded detail rather than neutral report language.",
+            "fix": "Use a plain verb such as returned or withdrew."
+          }
+        ],
+        "reason": "Clearly a failed acid storm with {crewmate} hurt, in past tense, and it doesn't claim the whole haul was lost. The \"ran\" wording tips toward frantic (T1, G1); use a calmer verb."
+      },
+      {
+        "lineId": "hazard:acid_storm.aborted",
+        "scores": {
+          "world": 23,
+          "voice": 23,
+          "form": 22,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "returned to the shuttle",
+            "severity": "minor",
+            "problem": "Doesn't state that they keep what was already collected, which is part of the slot job.",
+            "fix": "Add that the crew kept what they had collected, or clearly mark the turn back as a decision."
+          }
+        ],
+        "reason": "The line reads as a clean turn back from acid rain with tidy past tense. It leaves out that collected cargo is kept (slot job), a small fit gap."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.setup",
+        "scores": {
+          "world": 23,
+          "voice": 22,
+          "form": 23,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The ground trembles and the vents begin to whistle.",
+            "severity": "minor",
+            "problem": "Describes the eruption as already beginning, which blurs a setup (what the crew find) with the event itself.",
+            "fix": "Frame it as vents active or pressure building, before any eruption."
+          }
+        ],
+        "reason": "Present tense, neutral sensory detail that identifies the vents and fuel smell without inventing facts. The trembling and whistling hint that it has begun, slightly muddying the setup role."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.passed",
+        "scores": {
+          "world": 22,
+          "voice": 23,
+          "form": 17,
+          "fit": 14
+        },
+        "violations": [
+          {
+            "rule": "2.9",
+            "quote": "took the cargo",
+            "severity": "major",
+            "problem": "Cargo is earned per hazard share, and the line implies the whole job done; a second hazard may follow.",
+            "fix": "Remove the cargo-taking ending and end at getting past the vents."
+          },
+          {
+            "rule": "A.8",
+            "quote": "before pressure built again",
+            "severity": "minor",
+            "problem": "Adds an unsupported cause and timing about pressure cycles for the vents.",
+            "fix": "Drop the pressure-cycle clause."
+          }
+        ],
+        "reason": "Taking the cargo and the pressure-timing clause imply finishing and invent vent behavior (W8, A.8). Keep it to a plain past-tense pass of the hazard."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.failed",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 22,
+          "fit": 23
+        },
+        "violations": [],
+        "reason": "Past-tense failure with {crewmate} hurt, plain injury, and no claim that the whole haul is lost. Retreat is neutral and fits."
+      },
+      {
+        "lineId": "hazard:fuel_vent_eruption.aborted",
+        "scores": {
+          "world": 23,
+          "voice": 23,
+          "form": 22,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "A.7",
+            "quote": "returned to the shuttle",
+            "severity": "minor",
+            "problem": "Doesn't indicate that cargo already collected is kept.",
+            "fix": "Add that what was collected stays with the crew."
+          }
+        ],
+        "reason": "Clean past-tense turn back at the vents, neutral and in the right voice. Missing the keep-what-was-collected point in the slot job."
+      },
+      {
+        "lineId": "hazard:rich_deep_vein.setup",
+        "scores": {
+          "world": 22,
+          "voice": 22,
+          "form": 22,
+          "fit": 19
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The tunnel opens onto",
+            "severity": "minor",
+            "problem": "Assumes a tunnel setting, which isn't supplied for a rich deep vein hazard.",
+            "fix": "Describe the vein without assuming a tunnel."
+          },
+          {
+            "rule": "2.7",
+            "quote": "running deeper into the rock",
+            "severity": "minor",
+            "problem": "Doesn't convey the Opportunity choice (proceed or push deeper); it reads as scenery.",
+            "fix": "Frame the vein as a choice of how far to take it."
+          }
+        ],
+        "reason": "Present-tense, neutral and in tone, but the tunnel is an assumed setting (W8). It also shows the opportunity only as scenery rather than something that tests greed (2.7)."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "May hazard text mention tunnels, caves or other terrain when the GDD only names hazards (e.g., Rich deep vein)?",
+        "whyItMatters": "W8 allows sensory detail illustrating existing hazards but bans adding rooms or places; the boundary for terrain is unclear."
+      },
+      {
+        "question": "Must aborted hazard lines explicitly say the crew keep what they already collected?",
+        "whyItMatters": "The slot job says so, but the style guide doesn't state it as a rule, which affects whether omitting it is major or minor."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the derelict refinery and brought the ore aboard the ship."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E4.B.result",
+        "scores": {
+          "world": 24,
+          "voice": 23,
+          "form": 25,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "stripped the derelict refinery and brought the ore aboard the ship",
+            "severity": "minor",
+            "problem": "The line only restates the choice label and effect; it gives the player nothing to picture about the refinery and reads as a stripped-down outcome.",
+            "fix": "Add allowed sensory detail about the worn, human-built refinery or the work of stripping it, without naming parts or causes."
+          }
+        ],
+        "reason": "The line is accurate to E4 B: past tense, no numbers, no invented cause, people or parts, and the ore matches the effect (G6, W8). It is bare, though, and almost repeats the label \"Strip it\" and the effect text, so fit loses points under 4.9. Add allowed detail about the human-built derelict, such as its worn industrial look, without inventing mechanisms.\n"
+      }
+    ],
+    "openQuestions": []
+  }
+}
