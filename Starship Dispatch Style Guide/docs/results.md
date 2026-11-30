@@ -1,6 +1,6 @@
 # Results
 
-Six real runs between 2026-11-22 and 2026-11-29, all on Claude Sonnet 5.5, for **$2.77** in total (four for the submission, $2.14; two after grading, $0.63). The reports, and every request and reply, are in `output/runs/`.
+Seven real runs between 2026-11-22 and 2026-11-30, all on Claude Sonnet 5.5, for **$3.01** in total (four for the submission, $2.14; three after grading, $0.87). The reports, and every request and reply, are in `output/runs/`.
 
 | Run | What it ran on | Cost | First evaluation | Fixed | Escalated |
 |---|---|---|---|---|---|
@@ -10,6 +10,7 @@ Six real runs between 2026-11-22 and 2026-11-29, all on Claude Sonnet 5.5, for *
 | 4 (`20261123-002557`) | Kade's death memory, after adding the distinctness check | $0.10 | 0 of 1 pass | 1 | 0 |
 | 5 (`20261129-220739`) | after grading: the 8 lines that lost "Wayfarer" and the 3 Opportunity failures | $0.35 | 3 of 11 pass | 1 | 7 |
 | 6 (`20261129-221941`) | the same 11 lines, after fixing the ship-name guard and adding the "went wrong" rule | $0.28 | 2 of 11 pass | 9 | 0 |
+| 7 (`20261130-001210`) | the same 11 lines again, from their assignment 4 text (`video-input/`), recorded for assignment 7; published with `--publish-to-game` | $0.24 | 6 of 11 pass | 5 | 0 |
 
 No run was changed while it ran. The rulings and the Evaluator's calibration came before run 1 or between runs, and each run's own copy of the style guide (`output/runs/*/style-guide.json`) shows what it used.
 
@@ -93,6 +94,8 @@ Run 5 failed its purpose. The ship-name guard's violation quoted no words, and t
 Run 6 fixed all 9 flagged lines, 8 of them in one pass. Examples: *"Wayfarer held course, and the ion current glowed and drifted past."* and *"The vein's bright ore stayed out of reach. {crewmate} was hurt, and the crew came home with the cargo already aboard."* Still imperfect: the cargo pod line copies the T4 reference word for word, and all three Opportunity lines now share "out of reach".
 
 **One developer edit.** Run 6's Evaluator passed E1's rescue line (94): *"The miners were taken aboard. Kade joined the crew, …"* That breaks W1 (the other miners aren't mentioned after the rescue; there are no passengers). Run 5's Evaluator had caught it as a major violation. I cut the first sentence by hand: *"Kade joined the crew, and the storm's arrival moved sooner."* The same Evaluator can pass a line one run and fail it the next; code checks can't catch a rule like W1.
+
+**Run 7, for the video.** The same 11 lines, started from their assignment 4 text so the run had real work to do (`video-input/` is today's files with only those 11 lines reset). 6 originals passed first time, 5 were fixed in one pass; the game now has this run's lines, published with `--publish-to-game` (logged in `output/publish-log.md`). One developer edit: the Evaluator passed E4's strip line with "cutters and drills" (88), tools the GDD doesn't name (W8), so it was rewritten by hand: *"The crew stripped the refinery and brought its ore aboard Wayfarer."* The three failed Opportunity lines came out sharing one frame ("… stayed out of reach …"); they shipped as written.
 
 ## What's still weak
 

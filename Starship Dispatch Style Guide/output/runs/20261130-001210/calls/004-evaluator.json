@@ -1,0 +1,296 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The vein stayed out of reach. {crewmate} was hurt, and the shuttle left with what it already carried.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried.",
+          "The beacon stayed out of reach. {crewmate} was hurt in the attempt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The vein stayed out of reach. {crewmate} was hurt, and the shuttle left with what it already carried.",
+          "The beacon stayed out of reach. {crewmate} was hurt in the attempt, and the crew left with what they already had."
+        ]
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The beacon stayed out of reach. {crewmate} was hurt in the attempt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The vein stayed out of reach. {crewmate} was hurt, and the shuttle left with what it already carried.",
+          "The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried."
+        ]
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the beacon unanswered, and Wayfarer held its course."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Restart it",
+          "effects": "+60 fuel · A random crew member is injured",
+          "job": "The result line after the player chose 'Restart it' (past tense, no numbers)."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The refinery restarted. {crewmate} was hurt, and the crew came away with fuel."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "scores": {
+          "world": 24,
+          "voice": 25,
+          "form": 22,
+          "fit": 17
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The vein stayed out of reach.",
+            "severity": "minor",
+            "problem": "Sensory detail about the vein itself (what it looks or sounds like) is missing, so the line is nearly a bare outcome.",
+            "fix": "Add allowed detail about the vein, such as its rock or dust, without naming a cause or mechanism."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "{crewmate} was hurt, and the shuttle left",
+            "severity": "minor",
+            "problem": "The line copies the frame of the cargo pod and beacon lines almost word for word, and it also omits 'in the attempt'.",
+            "fix": "Give it wording distinct from the sibling Opportunity lines, using detail specific to a vein."
+          }
+        ],
+        "reason": "The line invents no cause and states the hurt plainly, so it is safe under W8. But it is a generic template with only the noun swapped, so it is not specific to the rich deep vein and repeats the frame of the other two Opportunity lines (minor fit/G1). Add vein-specific sensory detail and vary the wording.}],"
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "The cargo pod stayed out of reach.",
+            "severity": "minor",
+            "problem": "The line is word for word the T4 voice reference line, and it also repeats the frame of the vein and beacon lines.",
+            "fix": "Rework the wording so it is distinct from the voice reference, adding allowed detail about the pod itself."
+          }
+        ],
+        "reason": "The line is true to W8: no cause, plain hurt, and the crew come home with what they had. It copies the T4 reference exactly, and it shares a frame with the other Opportunity lines, which is a minor fit problem. Vary it with allowed detail about the pod."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "scores": {
+          "world": 25,
+          "voice": 25,
+          "form": 25,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "4.9",
+            "quote": "The beacon stayed out of reach.",
+            "severity": "minor",
+            "problem": "The line reuses the same frame as the vein and cargo pod lines, so it is not distinct to the beacon.",
+            "fix": "Add allowed sensory detail about the beacon itself and vary the frame."
+          }
+        ],
+        "reason": "The line follows W8, naming no cause, stating the hurt plainly, and having the crew leave with what they had. It is a swap-the-noun template shared with the other two Opportunity lines, so fit takes a minor deduction. Add something specific to the beacon."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "scores": {
+          "world": 20,
+          "voice": 24,
+          "form": 25,
+          "fit": 21
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "and Wayfarer held its course",
+            "severity": "minor",
+            "problem": "It adds an outcome ('held its course') the GDD does not establish for Ignore, which is just 'nothing happens'.",
+            "fix": "Say only that the crew left the beacon unanswered and nothing changed."
+          },
+          {
+            "rule": "2.14 C5",
+            "quote": "left the beacon unanswered",
+            "severity": "minor",
+            "problem": "It leaves out the stranded miners, and the fate of anyone not rescued must stay unstated, so the line should neither imply nor evade it.",
+            "fix": "Keep the line neutral about the miners, for example by saying the crew moved on without answering the call."
+          }
+        ],
+        "reason": "The line is mostly safe and fits the Ignore slot, since nothing changes. 'held its course' adds a small invented outcome (W8), and the line should stay neutral about the miners' fate (C5). Trim to the bare fact that the crew moved on."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "scores": {
+          "world": 19,
+          "voice": 24,
+          "form": 24,
+          "fit": 18
+        },
+        "violations": [
+          {
+            "rule": "2.14 W9",
+            "quote": "{crewmate} was hurt",
+            "severity": "minor",
+            "problem": "E4's refinery injury is allowed, but the placeholder is not in the supplied event placeholders, which are {crewmateA} and {crewmateB} only.",
+            "fix": "Use a placeholder-free phrase such as 'a crew member was hurt'."
+          },
+          {
+            "rule": "2.14 G6",
+            "quote": "came away with fuel",
+            "severity": "minor",
+            "problem": "The line is vague about what happened, but it does match the effect with no numbers.",
+            "fix": "Add allowed detail about the refinery restarting, such as its noisy, worn machinery."
+          }
+        ],
+        "reason": "The line states the hurt plainly and uses no numbers, and the refinery injury is explicitly allowed. But {crewmate} is not an approved placeholder for sector events, and the line is a thin summary with no sensory detail about the refinery (fit)."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Which placeholder should E4's random injured crew member use in event results, given that {crewmateA} and {crewmateB} are the only event placeholders?",
+        "whyItMatters": "A randomly injured member has no fixed identity, so the writer cannot tell whether to name a crew member or use a generic phrase."
+      },
+      {
+        "question": "May an Ignore result for E1 or E2 acknowledge the miners or wreck at all?",
+        "whyItMatters": "C5 says the fate of anyone not rescued stays unstated, so it is unclear how much a result line may say about them."
+      }
+    ]
+  }
+}

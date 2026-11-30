@@ -3,7 +3,7 @@
   "contentType": "hazardText",
   "schemaVersion": 1,
   "gddVersion": "1.5",
-  "generatedAt": "2026-11-30T03:20:35+00:00",
+  "generatedAt": "2026-11-30T05:12:49+00:00",
   "generator": "Starship Dispatch content pipeline; audited by the Starship Dispatch style-guide loop (Generator → Evaluator → Refiner)",
   "placeholders": {
     "{crewmate}": "The game fills in the name of the crewmate the line is about."
@@ -407,7 +407,7 @@
         ]
       },
       "failed": {
-        "text": "The vein's bright ore stayed out of reach. {crewmate} was hurt, and the crew came home with the cargo already aboard.",
+        "text": "The vein stayed out of reach. {crewmate} was hurt, and the shuttle left with what it already carried.",
         "provenance": "ai-generated",
         "loreVerified": true,
         "sources": [
@@ -415,7 +415,8 @@
           "A.3",
           "2.9",
           "2.14 W8",
-          "4.9"
+          "4.9",
+          "2.14 G1"
         ]
       },
       "aborted": {
@@ -461,7 +462,8 @@
           "A.3",
           "2.14 W8",
           "2.9",
-          "4.9"
+          "4.9",
+          "2.14 G1"
         ]
       },
       "aborted": {
@@ -500,7 +502,7 @@
         ]
       },
       "failed": {
-        "text": "The beacon pulsed on, out of reach. {crewmate} was hurt, and the crew left with what they already had.",
+        "text": "The beacon stayed out of reach. {crewmate} was hurt in the attempt, and the crew left with what they already had.",
         "provenance": "ai-generated",
         "loreVerified": true,
         "sources": [

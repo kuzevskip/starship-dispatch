@@ -3,7 +3,7 @@
   "contentType": "sectorEvents",
   "schemaVersion": 1,
   "gddVersion": "1.5",
-  "generatedAt": "2026-11-30T03:20:35+00:00",
+  "generatedAt": "2026-11-30T05:12:49+00:00",
   "generator": "Starship Dispatch content pipeline; audited by the Starship Dispatch style-guide loop (Generator → Evaluator → Refiner)",
   "placeholders": {
     "{crewmate}": "The game fills in the name of the crewmate the line is about.",
@@ -16,7 +16,7 @@
       "title": "Distress beacon: stranded miners",
       "drawnWhen": "Kade hasn't joined",
       "intro": {
-        "text": "A distress beacon pulses on the long-range board. Miners are stranded, their rig wrecked. Wayfarer is close enough to answer, and the signal repeats, thin and steady.",
+        "text": "A distress beacon pulses on the long-range board. It leads to a mining rig adrift and dark, its work lamps out. Wayfarer can answer the call, strip the rig, or hold its course.",
         "provenance": "ai-generated",
         "loreVerified": true,
         "sources": [
@@ -38,7 +38,7 @@
           },
           "effectText": "Kade joins the crew · The storm arrives 2h sooner",
           "result": {
-            "text": "Kade joined the crew, and the storm's arrival moved sooner.",
+            "text": "The rescue went through. Kade, a pilot, boarded Wayfarer and took a place with the crew while the storm's arrival slipped sooner.",
             "provenance": "ai-generated",
             "loreVerified": true,
             "sources": [
@@ -76,7 +76,7 @@
           "effects": {},
           "effectText": "No effect",
           "result": {
-            "text": "The crew ignored the beacon and moved on. Wayfarer held its course, and the signal faded behind it.",
+            "text": "The crew left the beacon unanswered, and Wayfarer held its course.",
             "provenance": "ai-generated",
             "loreVerified": true,
             "sources": [
@@ -113,7 +113,7 @@
           },
           "effectText": "Mira joins the crew · The storm arrives 2h sooner",
           "result": {
-            "text": "The crew searched the wreck. Mira joined the crew, and the storm's arrival moved sooner.",
+            "text": "The search ran deep into the wreck. Mira, a medic from the frigate, came back with the crew and took a place aboard Wayfarer. The storm's arrival moved sooner.",
             "provenance": "ai-generated",
             "loreVerified": true,
             "sources": [
@@ -147,7 +147,7 @@
           "effects": {},
           "effectText": "No effect",
           "result": {
-            "text": "The crew left the frigate where it lay. Wayfarer turned away, and the wreck fell behind.",
+            "text": "The crew left the frigate where it lay. Wayfarer turned away, and the wreck dwindled on the scanner.",
             "provenance": "ai-generated",
             "loreVerified": true,
             "sources": [
@@ -199,7 +199,7 @@
           "effects": {},
           "effectText": "No effect",
           "result": {
-            "text": "Wayfarer held course, and the ion current glowed and drifted past.",
+            "text": "The helm held course and the ion current passed by. Wayfarer's drive stayed even.",
             "provenance": "ai-generated",
             "loreVerified": true,
             "sources": [
@@ -238,7 +238,7 @@
           },
           "effectText": "+60 fuel · A random crew member is injured",
           "result": {
-            "text": "The old refinery coughed back to life. {crewmate} was injured, and the crew took on fuel.",
+            "text": "The refinery restarted. {crewmate} was hurt, and the crew came away with fuel.",
             "provenance": "ai-generated",
             "loreVerified": true,
             "sources": [
@@ -257,7 +257,7 @@
           },
           "effectText": "+60 ore",
           "result": {
-            "text": "The crew stripped the worn derelict refinery down to bare frames and took the ore aboard Wayfarer.",
+            "text": "The crew stripped the refinery and brought its ore aboard Wayfarer.",
             "provenance": "ai-generated",
             "loreVerified": true,
             "sources": [

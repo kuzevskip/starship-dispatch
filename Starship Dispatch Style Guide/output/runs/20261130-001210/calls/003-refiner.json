@@ -1,0 +1,305 @@
+{
+  "agent": "refiner",
+  "request": {
+    "pass": "Pass 1 of 3: make the smallest edit that fixes every listed violation. Keep everything else word for word.",
+    "lines": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Rich deep vein",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Rich deep vein: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ],
+        "score": 69,
+        "reason": "The line invents a collapse and a fall as the cause of the injury, which breaks W8 for failed Opportunity lines. It also says the haul was lost, but only this hazard's share is lost (2.9). It also resembles the other lines' collapse frames, but the main faults are W8 and 2.9.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "the rock gave way. {crewmate} was hurt in the fall",
+            "severity": "major",
+            "problem": "A failed Opportunity line must name no cause; a rock collapse and a fall are invented causes and mechanisms.",
+            "fix": "State only that the vein went wrong and {crewmate} was hurt, with no collapse or fall."
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the haul was lost",
+            "severity": "major",
+            "problem": "Only this hazard's share is lost and the shuttle returns with what it already had, so the whole haul was not lost.",
+            "fix": "Say the crew came home with what they already had."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "along the seam",
+            "severity": "minor",
+            "problem": "A seam is a terrain feature the GDD does not name.",
+            "fix": "Use only the vein itself or generic dust and rock."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "went deeper",
+            "severity": "minor",
+            "problem": "This is mechanics language rather than a report of what happened.",
+            "fix": "Drop the push wording."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Derelict cargo pod",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Derelict cargo pod: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had."
+        ],
+        "score": 69,
+        "reason": "The line names a cause (shifting pod, falling plating), which W8 forbids for failed Opportunity lines. It also says the cargo was lost, contradicting 2.9. It should follow the T4 pattern: the pod stayed out of reach, {crewmate} was hurt, and the shuttle left with what it already carried.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating",
+            "severity": "major",
+            "problem": "The pod shifting and falling plating are invented causes and mechanisms for a failed Opportunity hazard.",
+            "fix": "Say the pod stayed out of reach and {crewmate} was hurt, with no cause."
+          },
+          {
+            "rule": "2.9",
+            "quote": "and the cargo was lost",
+            "severity": "major",
+            "problem": "Only this hazard's share is lost; the shuttle keeps what it already had.",
+            "fix": "Say the shuttle left with what it already carried."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "dug deeper into it",
+            "severity": "minor",
+            "problem": "This is push mechanics language, and digging into a pod is an invented tactic.",
+            "fix": "Remove the digging."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "kind": "hazard_text",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "hazard": "Storm-tracking beacon",
+          "category": "Opportunity",
+          "counteredBy": "No one",
+          "outcome": "failed",
+          "job": "Mission report line for the Storm-tracking beacon: they failed it and one crew member ({crewmate}) was hurt (past tense). Only this hazard's share of the cargo is lost."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.",
+        "otherLinesInThisSlot": [
+          "The ceiling came down across the tunnel. {crewmate} was struck by falling rock and hurt, and the crew turned back to the shuttle.",
+          "The supports snapped and the shaft sagged inward. {crewmate} was hurt in the fall, and the shuttle left with what it already had.",
+          "The drill tore loose from its mount. {crewmate} was struck by the flying housing and hurt, and the cut was abandoned.",
+          "Soil heaved and furrowed under the crew. Something burrowing hit {crewmate}, who was hurt, and the shuttle left with the cargo already aboard.",
+          "The nest burst into a roaring cloud. {crewmate} was swarmed and stung, and the crew ran for the shuttle.",
+          "The beast charged. {crewmate} was hurt, and the crew retreated to the shuttle.",
+          "A second surge hit hard. {crewmate} was caught in the open and hurt by the exposure, and the crew returned to the shuttle.",
+          "A sheet of acid rain broke over the crew. {crewmate} was burned and hurt, and the crew ran for the shuttle.",
+          "A vent erupted beside the crew. {crewmate} was caught in the blast of hot vapor and hurt, and the crew retreated.",
+          "The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.",
+          "The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost."
+        ],
+        "score": 75,
+        "reason": "The mast coming down is an invented cause (W8). The ending about what the crew already had is correct per 2.9, but the cause must go.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "its mast came down. {crewmate} was struck",
+            "severity": "major",
+            "problem": "A falling mast is an invented cause and object for a failed Opportunity hazard.",
+            "fix": "Say the beacon went wrong and {crewmate} was hurt, naming no cause."
+          },
+          {
+            "rule": "2.14 G1",
+            "quote": "pushed on at the beacon",
+            "severity": "minor",
+            "problem": "This refers to the vote mechanic rather than reporting what happened.",
+            "fix": "Describe the attempt on the beacon plainly."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E1",
+          "title": "Distress beacon: stranded miners",
+          "drawnWhen": "Kade hasn't joined",
+          "choices": [
+            {
+              "key": "A",
+              "label": "Rescue them",
+              "effects": "Kade joins the crew · The storm arrives 2h sooner"
+            },
+            {
+              "key": "B",
+              "label": "Salvage their wrecked rig",
+              "effects": "+80 ore · The storm arrives 1h sooner"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "C",
+          "label": "Ignore",
+          "effects": "No effect",
+          "job": "The result line after the player chose 'Ignore' (past tense, no numbers)."
+        },
+        "text": "The crew left the beacon unanswered. Wayfarer held its course, and the signal faded from the board.",
+        "score": 83,
+        "reason": "The signal fading suggests a consequence for the beacon that the GDD does not support, brushing against C5's rule that the fate of those not rescued stays unstated. Otherwise the line is plain and in the right tense.",
+        "violations": [
+          {
+            "rule": "2.14 C5",
+            "quote": "the signal faded from the board",
+            "severity": "minor",
+            "problem": "This implies an outcome for the beacon that the GDD does not state, and the miners' fate must stay unstated.",
+            "fix": "Remove the fading signal."
+          }
+        ],
+        "previousAttempts": []
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "A",
+          "label": "Restart it",
+          "effects": "+60 fuel · A random crew member is injured",
+          "job": "The result line after the player chose 'Restart it' (past tense, no numbers)."
+        },
+        "requiredPlaceholders": [
+          "{crewmate}"
+        ],
+        "text": "Pumps shuddered and caught, and the refinery ran. {crewmate} was hurt in the restart, and the crew carried fuel back to Wayfarer.",
+        "score": 74,
+        "reason": "The line invents pumps and ties the injury to the restart mechanism, which W8 forbids. E4's refinery injury is permitted, but its cause should be stated plainly without invented parts.",
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "Pumps shuddered and caught, and the refinery ran. {crewmate} was hurt in the restart",
+            "severity": "major",
+            "problem": "Pumps and an injury 'in the restart' invent a mechanism and a cause; the GDD only says a random crew member is injured.",
+            "fix": "Say the refinery restarted and {crewmate} was hurt, without naming parts or cause."
+          },
+          {
+            "rule": "2.14 W8",
+            "quote": "the crew carried fuel back to Wayfarer",
+            "severity": "minor",
+            "problem": "This invents a mechanism for how the fuel arrived.",
+            "fix": "Say only that fuel was gained."
+          }
+        ],
+        "previousAttempts": []
+      }
+    ]
+  },
+  "reply": {
+    "lines": [
+      {
+        "lineId": "hazard:rich_deep_vein.failed",
+        "text": "The vein stayed out of reach. {crewmate} was hurt, and the shuttle left with what it already carried.",
+        "changed": "Removed the invented collapse, fall and seam (W8) and the push wording (G1), and replaced 'the haul was lost' with the shuttle leaving with what it already carried (2.9)."
+      },
+      {
+        "lineId": "hazard:derelict_cargo_pod.failed",
+        "text": "The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried.",
+        "changed": "Removed the shifting pod, falling plating and digging (W8, G1) and replaced 'the cargo was lost' with the shuttle leaving with what it already carried (2.9)."
+      },
+      {
+        "lineId": "hazard:storm_tracking_beacon.failed",
+        "text": "The beacon stayed out of reach. {crewmate} was hurt in the attempt, and the crew left with what they already had.",
+        "changed": "Removed the invented falling mast (W8) and the push wording (G1), and described the attempt on the beacon plainly."
+      },
+      {
+        "lineId": "event:E1.C.result",
+        "text": "The crew left the beacon unanswered, and Wayfarer held its course.",
+        "changed": "Removed the fading signal, which implies an unstated outcome for the beacon (C5)."
+      },
+      {
+        "lineId": "event:E4.A.result",
+        "text": "The refinery restarted. {crewmate} was hurt, and the crew came away with fuel.",
+        "changed": "Removed the invented pumps, the injury cause and the carrying mechanism, keeping only the restart, the injury and the fuel gained (W8)."
+      }
+    ]
+  }
+}

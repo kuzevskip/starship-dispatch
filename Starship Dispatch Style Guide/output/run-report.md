@@ -1,6 +1,6 @@
 # Style-guide loop: run report
 
-**Status:** complete · **Run:** 20261129-221941 · **GDD:** v1.5 · **Model:** claude-sonnet-5-5 · **Time:** 55 s · **Cost:** $0.28
+**Status:** complete · **Run:** 20261130-001210 · **GDD:** v1.5 · **Model:** claude-sonnet-5-5 · **Time:** 40 s · **Cost:** $0.24
 
 Pass mark: 85/100 with no major violation. Score = the Evaluator's four dimensions (0–25 each) − 20 per code-check violation.
 
@@ -8,143 +8,82 @@ Pass mark: 85/100 with no major violation. Score = the Evaluator's four dimensio
 
 | Source | Lines | Passed first time | Fixed (pass 1 / 2 / 3) | Escalated | Mean score: first → final |
 |---|---|---|---|---|---|
-| hazard-text.json | 3 | 0 | 3 (2 / 1 / 0) | 0 | 68 → 91 |
-| sector-events.json | 8 | 2 | 6 (6 / 0 / 0) | 0 | 75 → 93 |
+| hazard-text.json | 3 | 0 | 3 (3 / 0 / 0) | 0 | 71 → 93 |
+| sector-events.json | 8 | 6 | 2 (2 / 0 / 0) | 0 | 86 → 88 |
 
 ## What the loop caught and fixed
 
 Each line that failed, every attempt in order. Edit size is the share of the first text that changed.
 
-### `hazard:rich_deep_vein.failed` (fixed in pass 2, edit size 0.32)
+### `hazard:rich_deep_vein.failed` (fixed in pass 1, edit size 0.58)
 
-- **Shipped** (68/100, fail): “The deep vein went wrong. {crewmate} was hurt, and the crew left with what they already had.”
-  - Violations: 2.14 W8, 2.14 W8 (minor), 4.9 (minor)
-    - 2.14 W8 (major, code) “went wrong”: A failed Opportunity line says in its own words that the attempt failed; it never uses 'went wrong'.
-    - 2.14 W8 (minor, evaluator) “The deep vein went wrong.”: The line is almost entirely generic and gives no sensory detail of the vein itself, so the player has nothing to picture.
-    - 4.9 (minor, evaluator) “The deep vein went wrong. {crewmate} was hurt”: The frame is identical to the cargo pod and beacon lines, so the three Opportunity lines are not distinct.
-  - Reason: True to W8: no cause is named, the hurt is stated plainly, and it does not say the whole haul was lost. But it is a bare template shared with the pod and beacon lines, so fit loses points under 4.9 and W8 for missing allowed sensory detail.
-- **Pass 1** (84/100, fail): “The vein glittered in the lamplight, but the cut failed. {crewmate} was hurt, and the crew left with what they already had.”
-  - Refiner: Replaced 'went wrong' with 'the cut failed' and added the vein's glitter as sensory detail, making the line distinct (W8, 4.9).
-  - Violations: 2.14 W8 (minor), 2.14 W8 (minor), 4.9 (minor)
-    - 2.14 W8 (minor, evaluator) “the cut failed”: "the cut" implies a cutting tactic or mechanism the GDD does not name for the rich deep vein.
-    - 2.14 W8 (minor, evaluator) “in the lamplight”: Lamplight is a lamp detail not tied to the hazard's own look or sound, but generic gear is allowed, so this only weakens the line.
-    - 4.9 (minor, evaluator) “The vein glittered in the lamplight, but the cut failed.”: The frame closely echoes the pod and beacon lines in the slot ("...left with what they already had"), so it is not distinct from them.
-  - Reason: Gives no invented cause for the failure and states the injury plainly, so it largely follows W8 for Opportunity failures. "The cut failed" suggests a cutting mechanism and the ending frame is shared with the beacon line. Tighten to the hazard's own look and vary the wording (W8, fit)..
-- **Pass 2** (88/100, pass): “The vein's bright ore stayed out of reach. {crewmate} was hurt, and the crew came home with the cargo already aboard.”
-  - Refiner: Removed "in the lamplight" and "the cut failed", described the vein's own glittering ore instead, and varied the closing clause away from the pod and beacon lines (W8, 4.9).
-  - Violations: 2.14 W8 (minor), 2.14 G1 (minor), 2.9 (minor)
-    - 2.14 W8 (minor, evaluator) “The vein's bright ore stayed out of reach.”: "Bright ore" adds a visual detail of the ore that the GDD does not name, though it is mild sensory detail about the hazard itself.
-    - 2.14 G1 (minor, evaluator) “stayed out of reach”: The phrase closely copies the T4 reference frame for the cargo pod failure and repeats the "out of reach" frame in two other lines in this slot (cargo pod, beacon).
-    - 2.9 (minor, evaluator) “the crew came home with the cargo already aboard”: "Came home" is correct, but the line reads close to the shuttle outcome wording of other lines and loses the sense that the mission ends here; this is acceptable but generic.
-  - Reason: The line avoids inventing a cause and states the injury plainly with the right outcome (2.9, W8), which suits an Opportunity failure. It scores lower on fit because the opening frame ("out of reach") duplicates the cargo pod and beacon lines and the T4 reference, and the "bright ore" detail is thin. Give the rich vein its own opening image, such as how the vein looks or its rock, without naming a cause.
+- **Shipped** (69/100, fail): “The crew went deeper along the seam and the rock gave way. {crewmate} was hurt in the fall, and the haul was lost.”
+  - Violations: 2.14 W8, 2.9, 2.14 W8 (minor), 2.14 G1 (minor)
+    - 2.14 W8 (major, evaluator) “the rock gave way. {crewmate} was hurt in the fall”: A failed Opportunity line must name no cause; a rock collapse and a fall are invented causes and mechanisms.
+    - 2.9 (major, evaluator) “and the haul was lost”: Only this hazard's share is lost and the shuttle returns with what it already had, so the whole haul was not lost.
+    - 2.14 W8 (minor, evaluator) “along the seam”: A seam is a terrain feature the GDD does not name.
+    - 2.14 G1 (minor, evaluator) “went deeper”: This is mechanics language rather than a report of what happened.
+  - Reason: The line invents a collapse and a fall as the cause of the injury, which breaks W8 for failed Opportunity lines. It also says the haul was lost, but only this hazard's share is lost (2.9). It also resembles the other lines' collapse frames, but the main faults are W8 and 2.9.
+- **Pass 1** (88/100, pass): “The vein stayed out of reach. {crewmate} was hurt, and the shuttle left with what it already carried.”
+  - Refiner: Removed the invented collapse, fall and seam (W8) and the push wording (G1), and replaced 'the haul was lost' with the shuttle leaving with what it already carried (2.9).
+  - Violations: 2.14 W8 (minor), 2.14 G1 (minor)
+    - 2.14 W8 (minor, evaluator) “The vein stayed out of reach.”: Sensory detail about the vein itself (what it looks or sounds like) is missing, so the line is nearly a bare outcome.
+    - 2.14 G1 (minor, evaluator) “{crewmate} was hurt, and the shuttle left”: The line copies the frame of the cargo pod and beacon lines almost word for word, and it also omits 'in the attempt'.
+  - Reason: The line invents no cause and states the hurt plainly, so it is safe under W8. But it is a generic template with only the noun swapped, so it is not specific to the rich deep vein and repeats the frame of the other two Opportunity lines (minor fit/G1). Add vein-specific sensory detail and vary the wording.}],
 
-### `hazard:derelict_cargo_pod.failed` (fixed in pass 1, edit size 0.26)
+### `hazard:derelict_cargo_pod.failed` (fixed in pass 1, edit size 0.52)
 
-- **Shipped** (68/100, fail): “The cargo pod went wrong. {crewmate} was hurt, and the crew left with what they already had.”
-  - Violations: 2.14 W8, 2.14 W8 (minor), 4.9 (minor)
-    - 2.14 W8 (major, code) “went wrong”: A failed Opportunity line says in its own words that the attempt failed; it never uses 'went wrong'.
-    - 2.14 W8 (minor, evaluator) “The cargo pod went wrong.”: No sensory detail of the pod is given, so the line is a stripped template with nothing to picture.
-    - 4.9 (minor, evaluator) “The cargo pod went wrong. {crewmate} was hurt”: The frame is identical to the vein and beacon lines, so the slot is not distinct.
-  - Reason: The outcome is correct and invents no cause (W8), and the shuttle leaving with what it already had matches 2.9. But the line is generic and duplicates the frame of its sibling Opportunity lines, which weakens fit.
-- **Pass 1** (94/100, pass): “The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried.”
-  - Refiner: Replaced 'went wrong' with 'stayed out of reach' and 'in the attempt', stating the outcome without a cause and making the line distinct (W8, 4.9).
+- **Shipped** (69/100, fail): “The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating and hurt, and the cargo was lost.”
+  - Violations: 2.14 W8, 2.9, 2.14 G1 (minor)
+    - 2.14 W8 (major, evaluator) “The pod shifted as the crew dug deeper into it. {crewmate} was caught by the falling plating”: The pod shifting and falling plating are invented causes and mechanisms for a failed Opportunity hazard.
+    - 2.9 (major, evaluator) “and the cargo was lost”: Only this hazard's share is lost; the shuttle keeps what it already had.
+    - 2.14 G1 (minor, evaluator) “dug deeper into it”: This is push mechanics language, and digging into a pod is an invented tactic.
+  - Reason: The line names a cause (shifting pod, falling plating), which W8 forbids for failed Opportunity lines. It also says the cargo was lost, contradicting 2.9. It should follow the T4 pattern: the pod stayed out of reach, {crewmate} was hurt, and the shuttle left with what it already carried.
+- **Pass 1** (96/100, pass): “The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried.”
+  - Refiner: Removed the shifting pod, falling plating and digging (W8, G1) and replaced 'the cargo was lost' with the shuttle leaving with what it already carried (2.9).
   - Violations: 4.9 (minor)
-    - 4.9 (minor, evaluator) “The cargo pod stayed out of reach. {crewmate} was hurt in the attempt, and the shuttle left with what it already carried.”: The line is a verbatim copy of the T4 voice reference, so it adds no distinct wording or sensory detail for this hazard.
-  - Reason: Factually clean: no cause, plain injury, past tense, matches the W8 Opportunity failure pattern. It is a direct copy of the T4 reference and gives the player nothing specific to picture, so it loses fit points (slot distinctness).
+    - 4.9 (minor, evaluator) “The cargo pod stayed out of reach.”: The line is word for word the T4 voice reference line, and it also repeats the frame of the vein and beacon lines.
+  - Reason: The line is true to W8: no cause, plain hurt, and the crew come home with what they had. It copies the T4 reference exactly, and it shares a frame with the other Opportunity lines, which is a minor fit problem. Vary it with allowed detail about the pod.
 
-### `hazard:storm_tracking_beacon.failed` (fixed in pass 1, edit size 0.12)
+### `hazard:storm_tracking_beacon.failed` (fixed in pass 1, edit size 0.31)
 
-- **Shipped** (68/100, fail): “The beacon went wrong. {crewmate} was hurt, and the crew left with what they already had.”
-  - Violations: 2.14 W8, 2.14 W8 (minor), 4.9 (minor)
-    - 2.14 W8 (major, code) “went wrong”: A failed Opportunity line says in its own words that the attempt failed; it never uses 'went wrong'.
-    - 2.14 W8 (minor, evaluator) “The beacon went wrong.”: The line gives nothing specific to the beacon for the player to picture.
-    - 4.9 (minor, evaluator) “The beacon went wrong. {crewmate} was hurt”: The frame is identical to the vein and pod lines, so the slot is not distinct.
-  - Reason: There is no invented cause and the outcome is stated plainly, which meets W8. It is still a bare shared template, so fit loses points under 4.9 and W8 for missing allowed detail.
-- **Pass 1** (90/100, pass): “The beacon pulsed on, out of reach. {crewmate} was hurt, and the crew left with what they already had.”
-  - Refiner: Replaced 'went wrong' with the beacon's pulse as sensory detail, naming no cause and making the line distinct (W8, 4.9).
+- **Shipped** (75/100, fail): “The crew pushed on at the beacon and its mast came down. {crewmate} was struck and hurt, and the crew left with what they already had.”
+  - Violations: 2.14 W8, 2.14 G1 (minor)
+    - 2.14 W8 (major, evaluator) “its mast came down. {crewmate} was struck”: A falling mast is an invented cause and object for a failed Opportunity hazard.
+    - 2.14 G1 (minor, evaluator) “pushed on at the beacon”: This refers to the vote mechanic rather than reporting what happened.
+  - Reason: The mast coming down is an invented cause (W8). The ending about what the crew already had is correct per 2.9, but the cause must go.
+- **Pass 1** (96/100, pass): “The beacon stayed out of reach. {crewmate} was hurt in the attempt, and the crew left with what they already had.”
+  - Refiner: Removed the invented falling mast (W8) and the push wording (G1), and described the attempt on the beacon plainly.
   - Violations: 4.9 (minor)
-    - 4.9 (minor, evaluator) “The beacon pulsed on, out of reach.”: The frame ("out of reach... left with what they already had") duplicates the pod and vein lines, so lines in the slot are not distinct and little beacon-specific detail appears.
-  - Reason: No invented cause, injury stated plainly, past tense, and the beacon pulsing is an allowed sensory detail. It reuses the same sentence frame as the other Opportunity failures, so it is weakly distinct (fit).
+    - 4.9 (minor, evaluator) “The beacon stayed out of reach.”: The line reuses the same frame as the vein and cargo pod lines, so it is not distinct to the beacon.
+  - Reason: The line follows W8, naming no cause, stating the hurt plainly, and having the crew leave with what they had. It is a swap-the-noun template shared with the other two Opportunity lines, so fit takes a minor deduction. Add something specific to the beacon.
 
-### `event:E1.intro` (fixed in pass 1, edit size 0.39)
+### `event:E1.C.result` (fixed in pass 1, edit size 0.26)
 
-- **Shipped** (64/100, fail): “A distress beacon pulses on the long-range board. Stranded miners wait beside their wrecked rig. The ship can answer the call, salvage the rig, or hold its course.”
-  - Violations: 2.14 W6, 2.14 W1 (minor), 2.14 W8 (minor)
-    - 2.14 W6 (major, code) “The ship”: This line said Wayfarer before it was refined: write 'Wayfarer' in place of 'The ship' (W6 allows 'Wayfarer'; only 'the Wayfarer' is ruled out).
-    - 2.14 W1 (minor, evaluator) “Stranded miners wait beside their wrecked rig.”: The line adds a scene detail, miners waiting beside the rig, that goes beyond what the GDD establishes.
-    - 2.14 W8 (minor, evaluator) “The ship can answer the call, salvage the rig, or hold its course.”: The line previews the choices in prose, repeating the buttons the interface already shows.
-  - Reason: The intro is mostly lore-safe, but the miners waiting beside the rig slightly invents a scene (W1/W8). The choice recap duplicates the UI, so fit is weaker than it could be.
-- **Pass 1** (86/100, pass): “A distress beacon pulses on the long-range board. Miners are stranded, their rig wrecked. Wayfarer is close enough to answer, and the signal repeats, thin and steady.”
-  - Refiner: Replaced 'The ship' with 'Wayfarer' (W6), removed the miners waiting scene (W1), and swapped the choice recap for the beacon's steady signal (W8).
-  - Violations: 2.14 W8 (minor), 2.14 W6 (minor)
-    - 2.14 W8 (minor, evaluator) “Wayfarer is close enough to answer”: States a proximity fact the GDD does not establish.
-    - 2.14 W6 (minor, evaluator) “Wayfarer is close enough”: Allowed usage, but "long-range board" invents a ship console not named in the GDD.
-  - Reason: Intro sets up the beacon and stranded miners with present tense and no cause assigned to the wreck. It adds a "long-range board" and proximity claim the GDD does not support (W8), and it never signals that choices cost storm time, which is left to effects.
+- **Shipped** (83/100, fail): “The crew left the beacon unanswered. Wayfarer held its course, and the signal faded from the board.”
+  - Violations: 2.14 C5 (minor)
+    - 2.14 C5 (minor, evaluator) “the signal faded from the board”: This implies an outcome for the beacon that the GDD does not state, and the miners' fate must stay unstated.
+  - Reason: The signal fading suggests a consequence for the beacon that the GDD does not support, brushing against C5's rule that the fate of those not rescued stays unstated. Otherwise the line is plain and in the right tense.
+- **Pass 1** (90/100, pass): “The crew left the beacon unanswered, and Wayfarer held its course.”
+  - Refiner: Removed the fading signal, which implies an unstated outcome for the beacon (C5).
+  - Violations: 2.14 W8 (minor), 2.14 C5 (minor)
+    - 2.14 W8 (minor, evaluator) “and Wayfarer held its course”: It adds an outcome ('held its course') the GDD does not establish for Ignore, which is just 'nothing happens'.
+    - 2.14 C5 (minor, evaluator) “left the beacon unanswered”: It leaves out the stranded miners, and the fate of anyone not rescued must stay unstated, so the line should neither imply nor evade it.
+  - Reason: The line is mostly safe and fits the Ignore slot, since nothing changes. 'held its course' adds a small invented outcome (W8), and the line should stay neutral about the miners' fate (C5). Trim to the bare fact that the crew moved on.
 
-### `event:E1.C.result` (fixed in pass 1, edit size 0.28)
+### `event:E4.A.result` (fixed in pass 1, edit size 0.43)
 
-- **Shipped** (72/100, fail): “The crew ignored the beacon and moved on. The ship held its course.”
-  - Violations: 2.14 W6, 2.14 C5 (minor)
-    - 2.14 W6 (major, code) “The ship”: This line said Wayfarer before it was refined: write 'Wayfarer' in place of 'The ship' (W6 allows 'Wayfarer'; only 'the Wayfarer' is ruled out).
-    - 2.14 C5 (minor, evaluator) “The crew ignored the beacon and moved on.”: Moving on leaves the miners' fate unstated, which is allowed, but the line is generic and has little to picture.
-  - Reason: The line is true to the choice and invents nothing. 'The ship held its course' is slightly redundant, so fit loses a little under C5/G1.
-- **Pass 1** (96/100, pass): “The crew ignored the beacon and moved on. Wayfarer held its course, and the signal faded behind it.”
-  - Refiner: Replaced 'The ship' with 'Wayfarer' (W6) and added the fading signal as sensory detail without implying the miners' fate (C5).
-  - Violations: 2.14 G1 (minor)
-    - 2.14 G1 (minor, evaluator) “the signal faded behind it”: Fine as sensory detail, but "held its course" is a trivial restatement and adds little for the choice.
-  - Reason: Clear past-tense result for Ignore, no numbers, no invented facts, and the fate of the miners stays unstated (C5). Slightly bland but passes.
-
-### `event:E2.C.result` (fixed in pass 1, edit size 0.08)
-
-- **Shipped** (76/100, fail): “The crew left the frigate where it lay. The ship turned away, and the wreck fell behind.”
-  - Violations: 2.14 W6
-    - 2.14 W6 (major, code) “The ship”: This line said Wayfarer before it was refined: write 'Wayfarer' in place of 'The ship' (W6 allows 'Wayfarer'; only 'the Wayfarer' is ruled out).
-  - Reason: The line is lore-safe, assigns no cause to the wreck, and tells the player the crew ignored it. The detail about the wreck falling behind is allowed sensory detail.
-- **Pass 1** (96/100, pass): “The crew left the frigate where it lay. Wayfarer turned away, and the wreck fell behind.”
-  - Refiner: Replaced 'The ship' with 'Wayfarer' (W6).
-  - Violations: none
-  - Reason: Past tense, no numbers, and the wreck's cause and the fate of anyone aboard stay unstated (C4/C5). It clearly shows the crew ignored the frigate. Mildly generic but compliant.
-
-### `event:E3.B.result` (fixed in pass 1, edit size 0.35)
-
-- **Shipped** (73/100, fail): “The ship held course and the ion current passed by.”
-  - Violations: 2.14 W6, 2.14 W8 (minor)
-    - 2.14 W6 (major, code) “The ship”: This line said Wayfarer before it was refined: write 'Wayfarer' in place of 'The ship' (W6 allows 'Wayfarer'; only 'the Wayfarer' is ruled out).
-    - 2.14 W8 (minor, evaluator) “the ion current passed by”: The current is said to pass by, which adds a small mechanic-ish event beyond 'no effect' but is harmless sensory detail.
-  - Reason: The line correctly conveys the no-effect choice with no numbers. It is brief and could carry slightly more sensory detail about the ion current.
-- **Pass 1** (95/100, pass): “Wayfarer held course, and the ion current glowed and drifted past.”
-  - Refiner: Replaced 'The ship' with 'Wayfarer' (W6) and added a brief look of the current (W8).
-  - Violations: 2.14 W8 (minor)
-    - 2.14 W8 (minor, evaluator) “glowed and drifted past”: The ion current's look is not established in the GDD; "glowed" is mild sensory invention.
-  - Reason: Correctly conveys Stay on course with no numbers and past tense. The glow/drift detail is mild embellishment of the named current and borders on allowed sensory detail.
-
-### `event:E4.A.result` (fixed in pass 1, edit size 0.38)
-
-- **Shipped** (59/100, fail): “The refinery restarted. {crewmate} was injured in the restart, and the crew carried fuel back to the ship.”
-  - Violations: 2.14 W6, 2.14 W8, 2.14 W8 (minor)
-    - 2.14 W6 (major, code) “the ship”: This line said Wayfarer before it was refined: write 'Wayfarer' in place of 'the ship' (W6 allows 'Wayfarer'; only 'the Wayfarer' is ruled out).
-    - 2.14 W8 (major, evaluator) “was injured in the restart”: This names a cause for the injury, the restart; the GDD only says a random crew member is injured.
-    - 2.14 W8 (minor, evaluator) “the crew carried fuel back to the ship”: This adds a carrying action and tactic the GDD does not name.
-  - Reason: The injury is attributed to a mechanism (W8), which is invented beyond the GDD's plain 'a random crew member is injured' (E4). The carrying detail adds an unsupported action; the line should state the injury and fuel gain plainly.
-- **Pass 1** (88/100, pass): “The old refinery coughed back to life. {crewmate} was injured, and the crew took on fuel.”
-  - Refiner: Removed the injury's cause ('in the restart') and the carrying action, and dropped 'the ship' (W8, W6).
-  - Violations: 2.14 W8 (minor), 2.14 G6 (minor)
-    - 2.14 W8 (minor, evaluator) “coughed back to life”: Personifies the refinery with a sound detail that is fine, but implies it was dead and restarted, which is consistent; low-risk embellishment.
-    - 2.14 G6 (minor, evaluator) “the crew took on fuel”: Does not say the amount, which is correct, but the injury is stated without noting it was a random crew member; acceptable.
-  - Reason: Describes the restart, the injury of {crewmate} and the fuel gain without numbers, as G6 requires. E4's refinery injury is a permitted exception (W9). Only a minor flourish.
-
-### `event:E4.B.result` (fixed in pass 1, edit size 0.28)
-
-- **Shipped** (69/100, fail): “The crew stripped the derelict refinery and brought the ore aboard the ship.”
-  - Violations: 2.14 W6, 4.9 (minor)
-    - 2.14 W6 (major, code) “the ship”: This line said Wayfarer before it was refined: write 'Wayfarer' in place of 'the ship' (W6 allows 'Wayfarer'; only 'the Wayfarer' is ruled out).
-    - 4.9 (minor, evaluator) “stripped the derelict refinery and brought the ore aboard the ship”: The line only restates the choice label and effect; it gives the player nothing to picture about the refinery and reads as a stripped-down outcome.
-  - Reason: The line is accurate to E4 B: past tense, no numbers, no invented cause, people or parts, and the ore matches the effect (G6, W8). It is bare, though, and almost repeats the label "Strip it" and the effect text, so fit loses points under 4.9. Add allowed detail about the human-built derelict, such as its worn industrial look, without inventing mechanisms. 
-- **Pass 1** (94/100, pass): “The crew stripped the worn derelict refinery down to bare frames and took the ore aboard Wayfarer.”
-  - Refiner: Replaced 'the ship' with 'Wayfarer' (W6) and added the worn look of the refinery as allowed detail (4.9).
-  - Violations: 2.14 W8 (minor)
-    - 2.14 W8 (minor, evaluator) “down to bare frames”: Invents a physical detail about the refinery's structure not in the GDD.
-  - Reason: Past tense, no numbers, and ore gain is clear for Strip it. "Bare frames" is a small invented structural detail (W8), and "worn" is acceptable as gear description.
+- **Shipped** (74/100, fail): “Pumps shuddered and caught, and the refinery ran. {crewmate} was hurt in the restart, and the crew carried fuel back to Wayfarer.”
+  - Violations: 2.14 W8, 2.14 W8 (minor)
+    - 2.14 W8 (major, evaluator) “Pumps shuddered and caught, and the refinery ran. {crewmate} was hurt in the restart”: Pumps and an injury 'in the restart' invent a mechanism and a cause; the GDD only says a random crew member is injured.
+    - 2.14 W8 (minor, evaluator) “the crew carried fuel back to Wayfarer”: This invents a mechanism for how the fuel arrived.
+  - Reason: The line invents pumps and ties the injury to the restart mechanism, which W8 forbids. E4's refinery injury is permitted, but its cause should be stated plainly without invented parts.
+- **Pass 1** (85/100, pass): “The refinery restarted. {crewmate} was hurt, and the crew came away with fuel.”
+  - Refiner: Removed the invented pumps, the injury cause and the carrying mechanism, keeping only the restart, the injury and the fuel gained (W8).
+  - Violations: 2.14 W9 (minor), 2.14 G6 (minor)
+    - 2.14 W9 (minor, evaluator) “{crewmate} was hurt”: E4's refinery injury is allowed, but the placeholder is not in the supplied event placeholders, which are {crewmateA} and {crewmateB} only.
+    - 2.14 G6 (minor, evaluator) “came away with fuel”: The line is vague about what happened, but it does match the effect with no numbers.
+  - Reason: The line states the hurt plainly and uses no numbers, and the refinery injury is explicitly allowed. But {crewmate} is not an approved placeholder for sector events, and the line is a thin summary with no sensory detail about the refinery (fit).
 
 ## Escalated to the developer
 
@@ -158,25 +97,30 @@ None.
 
 ## Passed first time
 
-- `event:E1.A.result` (94): “The miners were taken aboard. Kade joined the crew, and the storm's arrival moved sooner.”
-- `event:E2.A.result` (94): “The crew searched the wreck. Mira joined the crew, and the storm's arrival moved sooner.”
+- `event:E1.intro` (87): “A distress beacon pulses on the long-range board. It leads to a mining rig adrift and dark, its work lamps out. Wayfarer can answer the call, strip the rig, or hold its course.”
+- `event:E1.A.result` (86): “The rescue went through. Kade, a pilot, boarded Wayfarer and took a place with the crew while the storm's arrival slipped sooner.”
+- `event:E2.A.result` (89): “The search ran deep into the wreck. Mira, a medic from the frigate, came back with the crew and took a place aboard Wayfarer. The storm's arrival moved sooner.”
+- `event:E2.C.result` (92): “The crew left the frigate where it lay. Wayfarer turned away, and the wreck dwindled on the scanner.”
+- `event:E3.B.result` (86): “The helm held course and the ion current passed by. Wayfarer's drive stayed even.”
+- `event:E4.B.result` (88): “The crew stripped the refinery with cutters and drills, hauling ore back to Wayfarer in loads.”
 
 ## Open questions
 
 - **style guide**: May a crew quote name the Captain's order in force ("You said bring it home")? The order varies per mission, so a quote that names one only fits some missions. *Open since assignment 4. Not scored either way until the developer decides.*
-- **evaluator**: May an event result line name the miners' or a wreck's fate, such as 'left behind', when the crew ignores a beacon? *C5 says the fate of the unrescued stays unstated in E1 and E2, but how far 'left behind' phrasing may go is unclear.*
-- **evaluator**: For E4 A, may the injury be tied to the refinery restart in prose? *W9 allows E4's refinery injury, but W8 forbids naming causes; it is unclear whether 'in the restart' counts as a cause.*
-- **evaluator**: May hazard text for Opportunity failures describe the action attempted (e.g. "the cut") if it names no cause? *W8 forbids tactics the GDD doesn't name, but the Opportunity failure rule only bans causes; the boundary decides whether lines like "the cut failed" are minor or major.*
-- **evaluator**: May event intros mention ship systems such as a long-range board or console? *W8 bars rooms and mechanisms the GDD doesn't name, but event intros may describe the ship, so the line between allowed ship detail and invented equipment is unclear.*
+- **evaluator**: Is 'drills' and other generic work gear allowed in sector event results, or only in hazard text (G5)? *G5 covers hazard text; it is unclear whether event results may name tools when describing salvage.*
+- **evaluator**: Should the failed Opportunity hazard line be allowed to describe the attempt (for example, 'the crew reached for the pod') without naming a cause? *Without guidance on how much attempt detail is allowed, writers either strip the lines bare or invent causes.*
+- **evaluator**: Which placeholder should E4's random injured crew member use in event results, given that {crewmateA} and {crewmateB} are the only event placeholders? *A randomly injured member has no fixed identity, so the writer cannot tell whether to name a crew member or use a generic phrase.*
+- **evaluator**: May an Ignore result for E1 or E2 acknowledge the miners or wreck at all? *C5 says the fate of anyone not rescued stays unstated, so it is unclear how much a result line may say about them.*
 
 ## Agents
 
 | Agent | Calls | Failed attempts | Input | Cache write | Cache read | Output |
 |---|---|---|---|---|---|---|
-| evaluator | 4 | 0 | 16,020 | 38,898 | 38,898 | 6,393 |
-| refiner | 2 | 0 | 9,597 | 18,963 | 18,963 | 1,175 |
+| evaluator | 3 | 0 | 12,644 | 38,898 | 19,449 | 5,315 |
+| refiner | 1 | 0 | 5,244 | 18,963 | 0 | 569 |
 
 
 ## Developer edit after the run
 
-- `event:E1.A.result`: the Evaluator passed the shipped line (94) “The miners were taken aboard. Kade joined the crew, and the storm's arrival moved sooner.” It breaks 2.14 W1: after the rescue the other miners aren't mentioned again, and there are no passengers. Run 20261129-220739's Evaluator caught it as a major W1 violation; this run's didn't. The developer cut the first sentence by hand, leaving the version that run reached itself: “Kade joined the crew, and the storm's arrival moved sooner.” Changed in `output/audit/sector-events.json` and the game's `content/`.
+- `event:E4.B.result`: the Evaluator passed the shipped line (88) “The crew stripped the refinery with cutters and drills, hauling ore back to Wayfarer in loads.” Cutters and drills are tools the GDD doesn't name, and the hauling is an invented mechanism (2.14 W8); runs 5 and 6 failed the same kind of detail. The developer replaced it by hand: “The crew stripped the refinery and brought its ore aboard Wayfarer.” Changed in `output/audit/sector-events.json` before publishing.
+- Not edited, but weak: the three failed Opportunity lines now share one frame (“… stayed out of reach. {crewmate} was hurt …”), and the cargo pod line is the T4 reference word for word.

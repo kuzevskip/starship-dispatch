@@ -1,0 +1,76 @@
+{
+  "agent": "evaluator",
+  "request": {
+    "lines": [
+      {
+        "lineId": "event:E4.B.result",
+        "kind": "event_result",
+        "maxChars": 160,
+        "person": "third",
+        "spec": {
+          "eventId": "E4",
+          "title": "Derelict refinery",
+          "drawnWhen": null,
+          "choices": [
+            {
+              "key": "A",
+              "label": "Restart it",
+              "effects": "+60 fuel · A random crew member is injured"
+            },
+            {
+              "key": "B",
+              "label": "Strip it",
+              "effects": "+60 ore"
+            },
+            {
+              "key": "C",
+              "label": "Ignore",
+              "effects": "No effect"
+            }
+          ],
+          "choice": "B",
+          "label": "Strip it",
+          "effects": "+60 ore",
+          "job": "The result line after the player chose 'Strip it' (past tense, no numbers)."
+        },
+        "text": "The crew stripped the refinery with cutters and drills, hauling ore back to Wayfarer in loads."
+      }
+    ]
+  },
+  "reply": {
+    "reviews": [
+      {
+        "lineId": "event:E4.B.result",
+        "scores": {
+          "world": 17,
+          "voice": 24,
+          "form": 25,
+          "fit": 22
+        },
+        "violations": [
+          {
+            "rule": "2.14 W8",
+            "quote": "with cutters and drills",
+            "severity": "minor",
+            "problem": "Names specific tools (cutters) the GDD doesn't establish for stripping the refinery, which adds an invented method.",
+            "fix": "Drop the named tools or use only generic work gear the GDD names, such as tools."
+          },
+          {
+            "rule": "2.14 W6",
+            "quote": "back to Wayfarer in loads",
+            "severity": "minor",
+            "problem": "Mild: the ship name is correct, but 'in loads' implies multiple trips or a hauling process the GDD doesn't specify.",
+            "fix": "State plainly that the ore was brought aboard without implying a process."
+          }
+        ],
+        "reason": "The line is third person, past tense and number-free, and correctly says the crew took ore, matching the Strip it effect. Under 2.14 W8, 'cutters' and 'in loads' add tools and a hauling process the GDD doesn't name. Keep it specific to the refinery but limit detail to what the refinery itself looks and sounds like, or generic gear like tools.."
+      }
+    ],
+    "openQuestions": [
+      {
+        "question": "Is 'drills' and other generic work gear allowed in sector event results, or only in hazard text (G5)?",
+        "whyItMatters": "G5 covers hazard text; it is unclear whether event results may name tools when describing salvage."
+      }
+    ]
+  }
+}

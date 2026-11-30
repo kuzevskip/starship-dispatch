@@ -25,6 +25,8 @@ Each folder has its own README, with how to run it and what it produced. Every a
 2. I read the run report. `run_style_guide.py --publish-to-game` lists every line that would change, and on my "y" copies the files into `Starship Dispatch/content/` and runs the game's content tests (the old files go back if they fail).
 3. Gradle embeds `content/*.json` at build time, and the game's Kotlin loaders read them into the Mission Report and the Crew screen. Nothing is reformatted by hand.
 
+**What it produced and what it cost:** [`PIPELINE-AUDIT.md`](PIPELINE-AUDIT.md) (one page: the content in the build, the manual steps left, and the cost of every run).
+
 ## Running things
 
 - **The game:** see [`Starship Dispatch/README.md`](Starship%20Dispatch/README.md). JDK 21; `./gradlew :composeApp:wasmJsBrowserDistribution` builds the web game.

@@ -3,7 +3,7 @@
   "contentType": "crewLines",
   "schemaVersion": 1,
   "gddVersion": "1.5",
-  "generatedAt": "2026-11-30T03:20:35+00:00",
+  "generatedAt": "2026-11-30T05:12:49+00:00",
   "generator": "Starship Dispatch content pipeline; audited by the Starship Dispatch style-guide loop (Generator → Evaluator → Refiner)",
   "placeholders": {
     "{crewmate}": "The game fills in the name of the crewmate the line is about."
