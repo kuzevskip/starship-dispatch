@@ -9,6 +9,7 @@ Game: https://pavleku.itch.io/starship-dispatch · Source: https://github.com/ku
 - **Crew quotes, 29:** each crew member's one-line reason for their vote, in their own voice, shown under each vote in the report. Example: Okafor, *"Not again. Not like Tomas."*
 - **Memory lines, 14:** templates for what a crew member remembers, filled in by the game and shown on the Crew screen. Example: *"{crewmate} died at the {hazard}. I pushed us deeper."*, which Okafor shows as *"Tomas died at the cave-in. I pushed us deeper."*
 - **Sector events, 22 lines (E1–E6):** in the build, but not on screen yet, because their design questions are still open.
+- **Game rules code (the Builder, my coding agent):** 24 of the GDD's features, including the two added for the final build: **F28 ship upgrades** (Shuttle Bay, Fuel Refinery, Medbay, bought with ore) and **F07 the Bonded state**. Each was written from the GDD's feature checklist, tested, and reviewed by me; the screens around them were written by hand with Claude Code.
 
 Two agent systems made them: a 5-agent content pipeline wrote the first version (Line Writer, Critic, Blind Reader…), and the style-guide loop (Generator → Evaluator → Refiner) audited all 99 lines against the GDD's style rules, fixed the ones that failed, and wrote the memory lines.
 
@@ -34,7 +35,7 @@ Two agent systems made them: a 5-agent content pipeline wrote the first version 
 **Total actual run cost** (from each run's own token counts):
 - **Content in the shipped build: $3.52.** The content pipeline's run 4 wrote it ($1.14). Style-guide runs 1–4 audited and fixed it ($1.01 + $0.89 + $0.14 + $0.10), and run 7, the one in the video, redid the 11 lines the game shows from it now ($0.24); $2.38 in all.
 - **All content generation, including superseded and discarded runs: $7.47** (content pipeline $4.46 over 4 runs and a baseline test; style guide $3.01 over 7 runs).
-- For scale: the Builder, my coding agent, cost $18.07 for 23 runs on Opus. That's code, not content.
+- For scale: the Builder, my coding agent, cost $19.29 for 25 runs on Opus (the last two, F28 and F07, $0.56 and $0.66). That's code, not content.
 
 **Most expensive step: the judging agents' output tokens.**
 - The content pipeline's **Critic** cost about $0.60 of run 4's $1.14 (43k output tokens, mostly reasoning).
