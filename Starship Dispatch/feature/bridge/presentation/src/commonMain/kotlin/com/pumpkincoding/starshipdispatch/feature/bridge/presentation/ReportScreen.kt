@@ -72,7 +72,8 @@ import starshipdispatch.feature.bridge.presentation.generated.resources.report_p
 import starshipdispatch.feature.bridge.presentation.generated.resources.report_protected_by
 import starshipdispatch.feature.bridge.presentation.generated.resources.report_protects
 import starshipdispatch.feature.bridge.presentation.generated.resources.report_recalled
-import starshipdispatch.feature.bridge.presentation.generated.resources.report_relationship
+import starshipdispatch.feature.bridge.presentation.generated.resources.report_relationship_less
+import starshipdispatch.feature.bridge.presentation.generated.resources.report_relationship_more
 import starshipdispatch.feature.bridge.presentation.generated.resources.report_relationships
 import starshipdispatch.feature.bridge.presentation.generated.resources.report_returned_early
 import starshipdispatch.feature.bridge.presentation.generated.resources.report_safety
@@ -322,8 +323,13 @@ private fun Relationships(changes: List<RelationshipChangeUi>) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(stringResource(Res.string.report_relationships), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         changes.forEach {
-            val sign = if (it.change > 0) "+${it.change}" else "−${-it.change}"
-            Text(stringResource(Res.string.report_relationship, it.from, it.to, sign), style = MaterialTheme.typography.bodyMedium)
+            // "Okafor → Reyes: trusts more (+1)": what the number means, for a first-time player.
+            val text = if (it.change > 0) {
+                stringResource(Res.string.report_relationship_more, it.from, it.to, "+${it.change}")
+            } else {
+                stringResource(Res.string.report_relationship_less, it.from, it.to, "−${-it.change}")
+            }
+            Text(text, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

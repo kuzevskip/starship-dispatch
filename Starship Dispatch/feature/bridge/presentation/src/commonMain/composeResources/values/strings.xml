@@ -12,7 +12,6 @@
     <string name="bridge_storm_reached">The storm has reached the ship</string>
     <string name="bridge_fuel">Fuel %1$d / %2$d to jump</string>
     <string name="bridge_fuel_haven">Fuel %1$d</string>
-    <string name="bridge_ore">Ore %1$d</string>
     <string name="bridge_shuttles">Shuttles</string>
     <string name="bridge_shuttle_free">Shuttle %1$d · ready</string>
     <string name="bridge_shuttle_out">Shuttle %1$d · %2$s</string>
@@ -25,7 +24,7 @@
     <string name="bridge_tutorial">Tutorial</string>
     <string name="bridge_tutorial_1">Okafor leads Reyes to a 1★ fuel planet. Order: Bring it home.</string>
     <string name="bridge_tutorial_2">Okafor leads Lin to a 1★ ore planet. Order: Your call.</string>
-    <string name="bridge_tutorial_wait">Read the report of tutorial mission %1$d below.</string>
+    <string name="bridge_tutorial_wait">Read tutorial mission %1$d's report below.</string>
     <string name="bridge_tutorial_launch">Launch tutorial mission %1$d</string>
     <string name="bridge_rest">Rest</string>
     <string name="bridge_rest_cost">+%1$s storm</string>
@@ -75,7 +74,8 @@
     <string name="report_killed">%1$s was killed</string>
     <string name="report_protected_by">(took the injury for %1$s)</string>
     <string name="report_relationships">Relationships</string>
-    <string name="report_relationship">%1$s → %2$s %3$s</string>
+    <string name="report_relationship_more">%1$s → %2$s: trusts more (%3$s)</string>
+    <string name="report_relationship_less">%1$s → %2$s: trusts less (%3$s)</string>
     <string name="report_will_remember">%1$s will remember this.</string>
     <string name="report_file">File report</string>
     <string name="action_push_deeper">Push deeper</string>

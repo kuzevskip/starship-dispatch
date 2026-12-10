@@ -4,7 +4,7 @@
     <string name="settings_back">Back</string>
     <string name="settings_sound">Sound effects</string>
     <string name="settings_sound_desc">Launches, reports, the storm alarm and the jump.</string>
-    <string name="settings_replay_onboarding">Replay onboarding</string>
+    <string name="settings_replay_onboarding">Replay the introduction</string>
     <string name="settings_replay_onboarding_desc">See the six introduction pages again.</string>
     <string name="settings_tips">Show screen tips again</string>
     <string name="settings_tips_desc">Each screen explains itself again the next time you open it.</string>

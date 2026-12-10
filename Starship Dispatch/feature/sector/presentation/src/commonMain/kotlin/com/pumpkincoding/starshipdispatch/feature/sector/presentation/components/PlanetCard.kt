@@ -49,8 +49,6 @@ import starshipdispatch.feature.sector.presentation.generated.resources.Res
 import starshipdispatch.feature.sector.presentation.generated.resources.scan_danger
 import starshipdispatch.feature.sector.presentation.generated.resources.scan_locked_label
 import starshipdispatch.feature.sector.presentation.generated.resources.scan_minutes
-import starshipdispatch.feature.sector.presentation.generated.resources.scan_one_hazard
-import starshipdispatch.feature.sector.presentation.generated.resources.scan_two_hazards
 import starshipdispatch.feature.sector.presentation.generated.resources.scan_visited
 
 /**

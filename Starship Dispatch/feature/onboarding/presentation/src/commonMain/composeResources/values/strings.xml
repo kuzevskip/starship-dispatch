@@ -1,7 +1,7 @@
 <resources>
     <!-- Onboarding text: GDD v1.5, 2.2 (six pages) (limits: title 45, text 160, 2.14 G3). Change it in the GDD first. -->
     <string name="onboarding_1_title">Outrun the void storm</string>
-    <string name="onboarding_1_text">You captain Wayfarer, fleeing the void storm. Jump sector by sector to Haven, in Sector 5. If the storm catches you or your whole crew is lost, the run ends.</string>
+    <string name="onboarding_1_text">You are Wayfarer's captain, fleeing the void storm. Jump sector by sector to Haven in Sector 5. If the storm catches you or your whole crew dies, the run ends.</string>
     <string name="onboarding_2_title">Jumps cost fuel</string>
     <string name="onboarding_2_text">Fuel comes from planets. Each sector offers planets rated 1 to 5 stars: the more dangerous the planet, the bigger the reward.</string>
     <string name="onboarding_3_title">Send a shuttle</string>
