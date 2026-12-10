@@ -6,4 +6,38 @@
     <string name="nav_bridge">Bridge</string>
     <string name="nav_scan">Scan</string>
     <string name="nav_crew">Crew</string>
+
+    <!-- First-visit tips, one set per screen (GDD v1.5 2.2) -->
+    <string name="tip_next">Next</string>
+    <string name="tip_done">Got it</string>
+    <string name="tip_skip">Skip tips</string>
+    <string name="nav_reports_waiting">%1$d reports waiting</string>
+    <string name="tip_bridge_storm_title">The storm</string>
+    <string name="tip_bridge_storm">It closes in only while a shuttle is out. If it reaches Wayfarer, the run ends.</string>
+    <string name="tip_bridge_fuel_title">Fuel</string>
+    <string name="tip_bridge_fuel">Fill this bar to pay for the jump to the next sector. Four jumps reach Haven.</string>
+    <string name="tip_bridge_ore_title">Ore and upgrades</string>
+    <string name="tip_bridge_ore">Ore buys ship upgrades: a third shuttle, more fuel, faster healing. Tap here to see them.</string>
+    <string name="tip_bridge_next_title">Your next move</string>
+    <string name="tip_bridge_next">This card always says what to do now. Start here when you're unsure.</string>
+    <string name="tip_bridge_actions_title">Rest and Jump</string>
+    <string name="tip_bridge_actions">Jump once you have the fuel and every shuttle is home. Rest heals the injured, but the storm moves closer.</string>
+    <string name="tip_bridge_nav_title">Scan and Crew</string>
+    <string name="tip_bridge_nav">Scan shows the sector's planets. Crew shows who you can send and what they remember.</string>
+    <string name="tip_scan_planet_title">Planets</string>
+    <string name="tip_scan_planet">Each gives fuel or ore. More stars: a bigger reward, and more danger. Tap one to send a shuttle.</string>
+    <string name="tip_scan_deep_title">Deep Scan</string>
+    <string name="tip_scan_deep">Finds two more planets, but the storm moves one hour closer.</string>
+    <string name="tip_dispatch_crew_title">Your crew</string>
+    <string name="tip_dispatch_crew">Pick 1 to 3, then tap Lead on one of them: the leader's vote decides at each hazard.</string>
+    <string name="tip_dispatch_orders_title">Your order</string>
+    <string name="tip_dispatch_orders">Tell them what comes first: the cargo, their safety, or their own judgement.</string>
+    <string name="tip_dispatch_launch_title">Launch</string>
+    <string name="tip_dispatch_launch">Send them off. You'll read what happened when they're back.</string>
+    <string name="tip_report_hazard_title">What happened</string>
+    <string name="tip_report_hazard">Every crew member voted. The leader's vote is what they did, and they'll remember it.</string>
+    <string name="tip_report_file_title">File the report</string>
+    <string name="tip_report_file">Collects the cargo and takes you back to the Bridge.</string>
+    <string name="tip_crew_card_title">Who they are</string>
+    <string name="tip_crew_card">Tap an icon to see what a class or trait means. Traits shape how each one votes; strong memories can change it.</string>
 </resources>

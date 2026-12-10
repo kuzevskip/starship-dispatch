@@ -5,6 +5,8 @@ import com.pumpkincoding.starshipdispatch.core.presentation.UiText
 data class SettingsState(
     /** A run exists, so it can be abandoned. */
     val hasRun: Boolean = false,
+    /** Sound effects are on. */
+    val soundOn: Boolean = true,
     /** The "This ends the run." confirmation is open. */
     val isConfirmingAbandon: Boolean = false,
     val isAbandoning: Boolean = false,
@@ -12,6 +14,7 @@ data class SettingsState(
 )
 
 sealed interface SettingsAction {
+    data object OnSoundToggle : SettingsAction
     data object OnAbandonClick : SettingsAction
     data object OnAbandonConfirm : SettingsAction
     data object OnAbandonDismiss : SettingsAction

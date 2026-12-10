@@ -9,5 +9,5 @@ import org.koin.dsl.module
 val sectorPresentationModule = module {
     viewModelOf(::ScanViewModel)
     // Lambda form: the planet ID comes from the route, passed as a parameter.
-    viewModel { (planetId: String) -> DispatchViewModel(planetId, get(), get()) }
+    viewModel { (planetId: String) -> DispatchViewModel(planetId, get(), get(), get()) }
 }

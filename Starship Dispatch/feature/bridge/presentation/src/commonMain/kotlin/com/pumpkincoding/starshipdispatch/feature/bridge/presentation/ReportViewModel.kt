@@ -5,7 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.pumpkincoding.starshipdispatch.core.domain.content.GameContentDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.content.HazardText
 import com.pumpkincoding.starshipdispatch.core.domain.contract.MissionReport
+import com.pumpkincoding.starshipdispatch.core.domain.contract.HazardResult
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameRepository
+import com.pumpkincoding.starshipdispatch.core.domain.sound.SoundEffect
+import com.pumpkincoding.starshipdispatch.core.domain.sound.SoundPlayer
 import com.pumpkincoding.starshipdispatch.core.domain.util.Result
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,6 +22,7 @@ class ReportViewModel(
     private val missionId: String,
     private val repository: GameRepository,
     private val content: GameContentDataSource,
+    private val sound: SoundPlayer = SoundPlayer.Silent,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ReportState())
@@ -32,6 +36,7 @@ class ReportViewModel(
             val hazardText = (content.hazardText() as? Result.Success)?.data
             val report = repository.run.value?.reports?.firstOrNull { it.missionId == missionId }?.report
             _state.update { if (report == null) it.copy(isLoading = false, filed = true) else report.toState(hazardText) }
+            if (report != null) sound.play(report.soundEffect())
         }
     }
 
@@ -48,6 +53,13 @@ class ReportViewModel(
             }
         }
     }
+}
+
+/** How the report sounds when it opens: a death, else a failed check, else the crew got through. */
+fun MissionReport.soundEffect(): SoundEffect = when {
+    injuries.any { it.died } -> SoundEffect.CREW_KILLED
+    hazards.any { it.result == HazardResult.FAILED } -> SoundEffect.HAZARD_FAILED
+    else -> SoundEffect.HAZARD_PASSED
 }
 
 /** The report's view (GDD 2.3, B.5), with the hazard lines from `hazard-text.json` (4.9) when they load. */

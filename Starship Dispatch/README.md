@@ -8,12 +8,14 @@ The project is built on my own KMP template (a separate project) and uses its sk
 
 This is the first draft of the app, not a playable game yet.
 - **What works on screen:** the splash screen, the first-launch onboarding, and the game itself, run on the phone (GDD v1.5 4.5):
-  - the **Bridge**: storm, fuel and ore, the tutorial missions, shuttles out with countdowns and Recall, Rest, Jump, and how the run ended;
+  - the **Bridge**: storm, fuel and ore as gauges, the tutorial missions, shuttles out with their trip, countdowns and Recall, Rest, Jump (with a star-streak animation), and a full-screen ending for a win or a loss;
   - **Scan**: the sector's planets and Deep Scan;
   - **Dispatch**: crew, leader, order, safety and Launch;
   - the **Mission Report**;
   - the **Crew** screen, showing the run's crew with portraits, and who is injured or out on a shuttle;
-  - **Settings** (from the Bridge): replay onboarding, abandon the run.
+  - **Ship upgrades** (GDD 2.12, F28 by the Builder): the ore on the Bridge opens the Shuttle Bay, Fuel Refinery and Medbay, bought with ore;
+  - **Settings** (from the Bridge): sound effects on or off, replay onboarding, abandon the run.
+  - **Sound effects** (GDD v1.5 2.3): launch, shuttle home, the report's outcome, the storm alarm, the jump, the win and the loss. They are synthesized by `tools/generate_sounds.py` (`python3 tools/generate_sounds.py` rewrites `core/presentation/src/commonMain/composeResources/files/sfx/`). They play on Android (SoundPool) and the web (an `<audio>` element per sound); iOS and the desktop target are silent for now.
 
   A bottom bar switches between Bridge, Scan and Crew. The splash shows the game's name.
 - **The rules built so far** are in `:core:domain`, tested but not yet on screen. Most of them were written by the Builder (my assignment 5 coding agent, a separate project) from GDD Appendix F, and each one was reviewed against the GDD:
@@ -52,8 +54,8 @@ This is the first draft of the app, not a playable game yet.
 | `:core:domain` | The game's rules and data models, in packages:<br>• `model`: crew, memories, hazards, planets<br>• `rules`: Safety Check, planet table, cargo and time, crew rules, ship clock<br>• `crew`: relationships, the Crew decider, the vote check<br>• `contract`: the Appendix B JSON<br>• `game`: the game session (`GameSession`, `RunState`)<br>• `content`: the memory-line loader<br>Pure Kotlin, with no UI and no I/O. It builds for Android, iOS and a desktop JVM target |
 | `content/` | Fixed text from the content tools (GDD v1.5 4.9): `memory-lines.json`, the 14 memory lines from the style-guide loop's first real run, and the audited copies of the content pipeline's `crew-lines.json`, `hazard-text.json` and `sector-events.json` |
 | `:core:data` | Data sources and the game repository. The content files are embedded at build time from `content/`. The current run is saved in DataStore as JSON, so shuttles stay out while the app is closed. `OfflineGameRepository` runs the game session on the phone (GDD v1.5 4.5): each action brings the run up to date, applies the action, saves it and publishes it. The onboarding flag is in DataStore too, with a file path per platform |
-| `:core:presentation` | Shared UI helpers (`UiText`) |
-| `:core:designsystem` | `StarshipTheme`: dark, worn-industrial Material 3 (steel greys, an amber accent for strong memories); `StarshipIcons`: the game's vector icons (classes, traits, rank, expand) |
+| `:core:presentation` | Shared UI helpers (`UiText`) and the sound effects player (`GameSoundPlayer`, one output per platform) |
+| `:core:designsystem` | `StarshipTheme`: dark, worn-industrial Material 3 (steel greys, an amber accent for strong memories); `StarshipIcons`: the game's vector icons (classes, traits, rank, expand); `Starfield` and `drawShip` for the jump and the ending |
 | `:feature:onboarding:presentation` | First-launch **onboarding** (GDD v1.5, 2.2): six pages that explain the goal and how to play, each over a line illustration drawn in code; Skip / Next / Take command, then the Bridge; shown once (Settings can replay it) |
 | `:feature:bridge:presentation` | The **Bridge** (home) and the **Mission Report** (GDD 2.3, 2.10, 2.13) |
 | `:feature:sector:presentation` | **Scan** and **Dispatch** (GDD 2.3, 2.8, A.1, A.9) |

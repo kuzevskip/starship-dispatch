@@ -2,8 +2,13 @@
     <!-- Settings (GDD v1.5 2.3) -->
     <string name="settings_title">Settings</string>
     <string name="settings_back">Back</string>
+    <string name="settings_sound">Sound effects</string>
+    <string name="settings_sound_desc">Launches, reports, the storm alarm and the jump.</string>
     <string name="settings_replay_onboarding">Replay onboarding</string>
     <string name="settings_replay_onboarding_desc">See the six introduction pages again.</string>
+    <string name="settings_tips">Show screen tips again</string>
+    <string name="settings_tips_desc">Each screen explains itself again the next time you open it.</string>
+    <string name="settings_tips_reset">Tips will show again on each screen.</string>
     <string name="settings_abandon_run">Abandon run</string>
     <string name="settings_abandon_run_desc">Give up this run. There's no Crew Log; the Bridge offers a new run.</string>
     <string name="settings_no_run">No run in progress.</string>

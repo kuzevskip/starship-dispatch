@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.feature.sector.presentation
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +34,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.pumpkincoding.starshipdispatch.core.designsystem.CoachTargets
 import com.pumpkincoding.starshipdispatch.core.designsystem.StarshipTheme
+import com.pumpkincoding.starshipdispatch.core.designsystem.coachMarkTarget
 import com.pumpkincoding.starshipdispatch.core.domain.model.HazardCategory
 import com.pumpkincoding.starshipdispatch.core.domain.model.Resource
 import com.pumpkincoding.starshipdispatch.core.presentation.UiText
@@ -99,7 +102,7 @@ fun ScanScreen(
             TopAppBar(
                 title = { Text(stringResource(Res.string.scan_title, state.sector)) },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
                     titleContentColor = MaterialTheme.colorScheme.onSurface,
                 ),
             )
@@ -110,11 +113,14 @@ fun ScanScreen(
                     enabled = state.deepScanEnabled && !state.isScanning,
                     blockedReason = state.deepScanBlockedReason,
                     onClick = { onAction(ScanAction.OnDeepScanClick) },
+                    modifier = Modifier.coachMarkTarget(CoachTargets.SCAN_DEEP),
                 )
             }
         },
         snackbarHost = { SnackbarHost(snackbar) },
-        containerColor = MaterialTheme.colorScheme.background,
+        // Transparent: the app's space backdrop shows through (GDD v1.5 2.3).
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
     ) { padding ->
         when {
             state.isLoading -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
@@ -140,7 +146,9 @@ fun ScanScreen(
                         onClick = {
                             if (state.locked) onAction(ScanAction.OnLockedPlanetClick) else onPlanetClick(planet.id)
                         },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().then(
+                            if (planet.id == state.planets.first().id) Modifier.coachMarkTarget(CoachTargets.SCAN_PLANET) else Modifier,
+                        ),
                     )
                 }
             }
@@ -225,10 +233,10 @@ private fun DeepScanBar(enabled: Boolean, blockedReason: UiText?, onClick: () ->
 
 internal object ScanPreviewData {
     val planets = listOf(
-        PlanetUi("s1-p1", Resource.FUEL, 90, 3, 40, HazardCategory.STRUCTURAL, 2, visited = false),
-        PlanetUi("s1-p2", Resource.ORE, 30, 1, 10, HazardCategory.FAUNA, 1, visited = true),
-        PlanetUi("s1-p3", Resource.FUEL, 40, 2, 20, HazardCategory.ENVIRONMENTAL, 1, visited = false),
-        PlanetUi("s1-p4", Resource.FUEL, 90, 3, 40, HazardCategory.OPPORTUNITY, 2, visited = false),
+        PlanetUi("s1-p1", Resource.FUEL, 90, 3, 40, listOf(HazardCategory.STRUCTURAL, HazardCategory.FAUNA), visited = false),
+        PlanetUi("s1-p2", Resource.ORE, 30, 1, 10, listOf(HazardCategory.FAUNA), visited = true),
+        PlanetUi("s1-p3", Resource.FUEL, 40, 2, 20, listOf(HazardCategory.ENVIRONMENTAL), visited = false),
+        PlanetUi("s1-p4", Resource.FUEL, 90, 3, 40, listOf(HazardCategory.OPPORTUNITY, HazardCategory.FAUNA), visited = false),
     )
     val ready = ScanState(isLoading = false, sector = 1, planets = planets, deepScanEnabled = true)
 }

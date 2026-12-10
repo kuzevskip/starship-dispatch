@@ -92,6 +92,8 @@ The instructor's two next steps are built:
 
 **Runs 22 and 23** each tried **F23 Content loader** first. It failed both times on one of its own tests (a type check, then an 81-character quote). After each failure, **F25 Sector events** and then **F26 Events E4–E6** were offered and approved at the prompt, and both were built. Both runs went past their $1.50 cap, at $1.67 and $1.61, because the Builder assumed 16,000 output tokens per call. It now assumes 40,000, calibrated on this week's real calls. Separately, adding F37 to Appendix F shifted five expected scores in the Builder's own tests; those are updated. F23 was then written by hand, after the real files' formats were recorded in GDD v1.5 4.9.
 
+**Run 24** (2026-12-10, $0.56 of a $2.50 cap) built **F28 Upgrades** in one attempt (`764f0d0`, `Upgrades`, 11 tests), after I skipped F07, F27 and F29. Its code matched GDD 2.12. Of its 5 questions, 3 were answered by the GDD (the Medbay counts at the shuttle's return, A.3; one level only, Appendix E; nothing can be done once the run is over). I decided the other 2 in GDD v1.5 2.12: upgrades can be bought at any time after the tutorial, shuttles out or not, and the Medbay shortens only injuries from shuttles that return after it's bought. The game side (buying from the Bridge, the effects in the session) was written by hand.
+
 ## Running it
 
 Needs Python 3.12+ and JDK 21 for the game's Gradle build.

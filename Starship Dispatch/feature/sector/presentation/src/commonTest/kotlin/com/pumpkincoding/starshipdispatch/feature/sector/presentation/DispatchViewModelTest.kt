@@ -116,6 +116,24 @@ class DispatchViewModelTest {
     }
 
     @Test
+    fun crewWhoseClassCountersAHazardHereAreTagged() {
+        val run = afterTutorial()
+        val vm = vm(run)
+        val hazards = run.planets.first().generated.hazards.map { it.category }.toSet()
+        vm.state.value.crew.forEach { c ->
+            val counter = c.crewClass.counters
+            assertThat(c.counters).isEqualTo(counter?.takeIf { it in hazards })
+        }
+    }
+
+    @Test
+    fun withTheMedbayAnInjuredCrewMemberIsShownInIt() {
+        val run = afterTutorial().let { it.copy(injuries = mapOf("Vasquez" to 50L), upgrades = com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrades(setOf(com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrade.MEDBAY))) }
+        val vm = vm(run)
+        assertThat(vm.state.value.crew.first { it.name == "Vasquez" }.unavailable).isEqualTo(CrewUnavailable.Injured(50, inMedbay = true))
+    }
+
+    @Test
     fun aCrewMemberInDistrustWithSomeonePickedRefusesInTheirOwnWords() {
         val run = afterTutorial().copy(relationships = Relationships(mapOf("Lin" to mapOf("Okafor" to -2))))
         val vm = vm(run)

@@ -1,5 +1,8 @@
 package com.pumpkincoding.starshipdispatch.feature.sector.presentation
 
+import com.pumpkincoding.starshipdispatch.feature.sector.presentation.components.HazardBriefing
+import com.pumpkincoding.starshipdispatch.core.designsystem.metalPanel
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,7 +41,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pumpkincoding.starshipdispatch.core.designsystem.StarshipIcons
+import com.pumpkincoding.starshipdispatch.core.designsystem.CoachTargets
 import com.pumpkincoding.starshipdispatch.core.designsystem.StarshipTheme
+import com.pumpkincoding.starshipdispatch.core.designsystem.coachMarkTarget
 import com.pumpkincoding.starshipdispatch.core.domain.model.CrewClass
 import com.pumpkincoding.starshipdispatch.core.domain.model.Order
 import com.pumpkincoding.starshipdispatch.core.domain.model.Trait
@@ -54,7 +59,6 @@ import starshipdispatch.feature.sector.presentation.generated.resources.dispatch
 import starshipdispatch.feature.sector.presentation.generated.resources.dispatch_confirm_text
 import starshipdispatch.feature.sector.presentation.generated.resources.dispatch_confirm_title
 import starshipdispatch.feature.sector.presentation.generated.resources.dispatch_crew
-import starshipdispatch.feature.sector.presentation.generated.resources.dispatch_crew_can_die
 import starshipdispatch.feature.sector.presentation.generated.resources.dispatch_launch
 import starshipdispatch.feature.sector.presentation.generated.resources.dispatch_no_check
 import starshipdispatch.feature.sector.presentation.generated.resources.dispatch_no_shuttle
@@ -113,7 +117,7 @@ fun DispatchScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
                     titleContentColor = MaterialTheme.colorScheme.onSurface,
                     navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
                 ),
@@ -123,7 +127,9 @@ fun DispatchScreen(
             if (!state.isLoading && !state.planetMissing) LaunchBar(state = state, onLaunch = { onAction(DispatchAction.OnLaunchClick) })
         },
         snackbarHost = { SnackbarHost(snackbar) },
-        containerColor = MaterialTheme.colorScheme.background,
+        // Transparent: the app's space backdrop shows through (GDD v1.5 2.3).
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
     ) { padding ->
         when {
             state.isLoading -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
@@ -137,15 +143,16 @@ fun DispatchScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                item(key = "planet") { PlanetCard(planet = state.planet, locked = false, enabled = false, onClick = {}, modifier = Modifier.fillMaxWidth()) }
-                if (state.crewCanDie) {
-                    item(key = "risk") {
-                        Text(
-                            stringResource(Res.string.dispatch_crew_can_die),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                    }
+                item(key = "planet") {
+                    PlanetCard(planet = state.planet, locked = false, enabled = false, onClick = {}, showInfo = false, modifier = Modifier.fillMaxWidth())
+                }
+                item(key = "briefing") {
+                    // What's down there (GDD v1.5 2.5): each hazard, who counters it, whether crew can die.
+                    HazardBriefing(
+                        hazards = state.planet.hazards,
+                        danger = state.planet.danger,
+                        modifier = Modifier.fillMaxWidth().metalPanel(MaterialTheme.colorScheme.surfaceContainer, bolts = false).padding(16.dp),
+                    )
                 }
                 item(key = "crew-title") { SectionTitle(stringResource(Res.string.dispatch_crew)) }
                 items(items = state.crew, key = { it.name }) { member ->
@@ -153,7 +160,9 @@ fun DispatchScreen(
                         member = member,
                         onClick = { onAction(DispatchAction.OnCrewClick(member.name)) },
                         onLeadClick = { onAction(DispatchAction.OnLeaderClick(member.name)) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().then(
+                            if (member.name == state.crew.first().name) Modifier.coachMarkTarget(CoachTargets.DISPATCH_CREW) else Modifier,
+                        ),
                     )
                 }
                 item(key = "order-title") { SectionTitle(stringResource(Res.string.dispatch_order)) }
@@ -162,7 +171,9 @@ fun DispatchScreen(
                         order = order,
                         selected = state.order == order,
                         onClick = { onAction(DispatchAction.OnOrderClick(order)) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().then(
+                            if (order == Order.entries.first()) Modifier.coachMarkTarget(CoachTargets.DISPATCH_ORDERS) else Modifier,
+                        ),
                     )
                 }
                 item(key = "safety") { SafetySummary(state = state, modifier = Modifier.fillMaxWidth()) }
@@ -199,10 +210,13 @@ private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 private fun OrderOption(order: Order, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Card(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.metalPanel(
+            if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+            bolts = false,
+        ),
         border = if (selected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         colors = CardDefaults.cardColors(
-            containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = Color.Transparent,
             contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
         ),
     ) {
@@ -244,7 +258,11 @@ private fun LaunchBar(state: DispatchState, onLaunch: () -> Unit, modifier: Modi
             if (state.shuttlesFree <= 0) {
                 Text(stringResource(Res.string.dispatch_no_shuttle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Button(onClick = onLaunch, enabled = state.canLaunch && !state.isLaunching, modifier = Modifier.fillMaxWidth()) {
+            Button(
+                onClick = onLaunch,
+                enabled = state.canLaunch && !state.isLaunching,
+                modifier = Modifier.fillMaxWidth().coachMarkTarget(CoachTargets.DISPATCH_LAUNCH),
+            ) {
                 Text(stringResource(Res.string.dispatch_launch))
             }
         }

@@ -1,5 +1,11 @@
 package com.pumpkincoding.starshipdispatch.feature.sector.presentation.components
 
+import starshipdispatch.feature.sector.presentation.generated.resources.counters_tag
+import starshipdispatch.feature.sector.presentation.generated.resources.dispatch_in_medbay
+import com.pumpkincoding.starshipdispatch.core.designsystem.ClassPattern
+import com.pumpkincoding.starshipdispatch.core.designsystem.classPattern
+import androidx.compose.ui.graphics.Color
+import com.pumpkincoding.starshipdispatch.core.designsystem.metalPanel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -59,11 +65,17 @@ internal fun CrewChoiceCard(
     Card(
         onClick = onClick,
         enabled = unavailable == null || member.selected,
-        modifier = modifier.alpha(if (unavailable != null && !member.selected) 0.5f else 1f),
+        modifier = modifier
+            .alpha(if (unavailable != null && !member.selected) 0.5f else 1f)
+            .metalPanel(if (member.selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer, bolts = false)
+            .let { m ->
+                val (pattern, tint) = member.crewClass.patternTint()
+                m.classPattern(pattern, tint)
+            },
         border = if (member.selected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = Color.Transparent,
+            disabledContainerColor = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
             disabledContentColor = MaterialTheme.colorScheme.onSurface,
         ),
@@ -80,6 +92,15 @@ internal fun CrewChoiceCard(
                     Icon(member.crewClass.icon, stringResource(member.crewClass.label), Modifier.size(18.dp), MaterialTheme.colorScheme.secondary)
                     Icon(member.trait.icon, stringResource(member.trait.label), Modifier.size(18.dp), MaterialTheme.colorScheme.secondary)
                     Icon(StarshipIcons.rank(member.rank), stringResource(Res.string.rank, member.rank), Modifier.size(18.dp), MaterialTheme.colorScheme.primary)
+                }
+                member.counters?.let { category ->
+                    // This planet has a hazard their class handles best (GDD 2.6, 2.7).
+                    Text(
+                        stringResource(Res.string.counters_tag, stringResource(category.label)),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = category.tint(),
+                    )
                 }
                 unavailable?.let { StatusLine(it) }
             }
@@ -111,7 +132,7 @@ private fun StatusLine(unavailable: CrewUnavailable) {
             val m = unavailable.minutesLeft % 60
             val time = if (h > 0) stringResource(Res.string.hours_minutes, h.toInt(), m.toInt()) else stringResource(Res.string.minutes_only, m.toInt())
             Text(
-                stringResource(Res.string.dispatch_injured, time),
+                stringResource(if (unavailable.inMedbay) Res.string.dispatch_in_medbay else Res.string.dispatch_injured, time),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
             )
@@ -153,4 +174,13 @@ private fun DistrustPreview() = StarshipTheme {
             unavailable = CrewUnavailable.Distrust("Okafor", "I can't share a shuttle with Okafor. What if it goes wrong?")),
         {}, {},
     )
+}
+
+/** Each class's pattern and colour behind its crew card (GDD v1.5 2.3). */
+@Composable
+private fun CrewClass.patternTint() = when (this) {
+    CrewClass.PILOT -> ClassPattern.PILOT to MaterialTheme.colorScheme.primary
+    CrewClass.SOLDIER -> ClassPattern.SOLDIER to MaterialTheme.colorScheme.error
+    CrewClass.ENGINEER -> ClassPattern.ENGINEER to MaterialTheme.colorScheme.tertiary
+    CrewClass.MEDIC -> ClassPattern.MEDIC to MaterialTheme.colorScheme.onSurface
 }

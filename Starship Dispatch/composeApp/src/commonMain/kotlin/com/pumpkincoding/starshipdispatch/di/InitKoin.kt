@@ -1,6 +1,7 @@
 package com.pumpkincoding.starshipdispatch.di
 
 import com.pumpkincoding.starshipdispatch.core.data.di.coreDataModule
+import com.pumpkincoding.starshipdispatch.core.presentation.sound.soundModule
 import com.pumpkincoding.starshipdispatch.feature.bridge.presentation.di.bridgePresentationModule
 import com.pumpkincoding.starshipdispatch.feature.settings.presentation.di.settingsPresentationModule
 import com.pumpkincoding.starshipdispatch.feature.crew.presentation.di.crewPresentationModule
@@ -15,6 +16,7 @@ fun initKoin(config: KoinAppDeclaration? = null) {
         config?.invoke(this)
         modules(
             coreDataModule,
+            soundModule,
             appModule,
             bridgePresentationModule,
             settingsPresentationModule,

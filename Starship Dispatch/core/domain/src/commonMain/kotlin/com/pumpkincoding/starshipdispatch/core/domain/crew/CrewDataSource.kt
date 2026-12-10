@@ -13,8 +13,11 @@ interface CrewDataSource {
 
 /** Why a crew member isn't free right now (GDD v1.5 2.3 Crew). */
 sealed interface CrewStatus {
-    /** Injured; recovers after [minutesLeft] more minutes of ship time (A.3). */
-    data class Injured(val minutesLeft: Long) : CrewStatus
+    /**
+     * Injured; recovers after [minutesLeft] more minutes of ship time (A.3). [inMedbay] when the ship has the Medbay
+     * (2.12): the screens then say so, so the player sees the upgrade at work.
+     */
+    data class Injured(val minutesLeft: Long, val inMedbay: Boolean = false) : CrewStatus
 
     /** Flying in the shuttle shown as Shuttle [number] on the Bridge. */
     data class OnShuttle(val number: Int) : CrewStatus

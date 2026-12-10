@@ -37,7 +37,7 @@ fun DispatchState.derive(run: RunState, planetId: String, choice: DispatchChoice
         val name = record.member.name
         val unavailable = when {
             name in run.crewOut -> CrewUnavailable.Flying
-            name in run.injuries -> CrewUnavailable.Injured(run.injuries.getValue(name))
+            name in run.injuries -> CrewUnavailable.Injured(run.injuries.getValue(name), inMedbay = run.upgrades.medbay)
             name !in choice.selected -> choice.selected
                 .firstOrNull { run.relationships.refuseToFlyTogether(name, it) }
                 ?.let { other -> CrewUnavailable.Distrust(other, lines?.refusal(record.member, other)) }
@@ -52,6 +52,7 @@ fun DispatchState.derive(run: RunState, planetId: String, choice: DispatchChoice
             selected = name in choice.selected,
             isLeader = name == leader,
             unavailable = unavailable,
+            counters = record.member.crewClass.counters?.takeIf { c -> offered.generated.hazards.any { it.category == c } },
         )
     }
 
@@ -81,7 +82,7 @@ fun DispatchState.derive(run: RunState, planetId: String, choice: DispatchChoice
         noCheck = safety == null
     }
 
-    val shuttlesFree = GameSession.SHUTTLE_SLOTS - run.shuttles.size
+    val shuttlesFree = run.upgrades.shuttleSlots - run.shuttles.size
     return copy(
         isLoading = false,
         planetMissing = false,
@@ -91,8 +92,7 @@ fun DispatchState.derive(run: RunState, planetId: String, choice: DispatchChoice
             reward = PlanetTable.reward(planet),
             danger = planet.danger,
             plannedMinutes = PlanetTable.plannedMinutes(planet),
-            firstHazard = firstHazard.category,
-            hazardCount = offered.generated.hazards.size,
+            hazards = offered.generated.hazards.map { it.category },
             visited = false,
         ),
         crew = crew,

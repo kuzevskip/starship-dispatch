@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.core.data.game
 
+import com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrade
 import com.pumpkincoding.starshipdispatch.core.domain.content.GameContentDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.content.MemoryLinesDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameActionError
@@ -74,6 +75,8 @@ class OfflineGameRepository(
     override suspend fun deepScan(confirmed: Boolean): EmptyResult<GameActionError> = act { s, run, now -> s.deepScan(run, now, confirmed) }
     override suspend fun rest(confirmed: Boolean): EmptyResult<GameActionError> = act { s, run, now -> s.rest(run, now, confirmed) }
     override suspend fun jump(): EmptyResult<GameActionError> = act { s, run, now -> s.jump(run, now) }
+
+    override suspend fun buyUpgrade(upgrade: Upgrade): EmptyResult<GameActionError> = act { s, run, now -> s.buyUpgrade(run, now, upgrade) }
 
     override suspend fun end(): RunEnd? = mutex.withLock {
         val run = state.value ?: return@withLock null

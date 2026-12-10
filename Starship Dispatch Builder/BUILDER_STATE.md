@@ -4,7 +4,7 @@
 - **Game:** ../Starship Dispatch
 - **Model:** claude-opus-5-5
 - **Last run:** real
-- **Prompts and replies of the last run:** runs/2026-11-25_011408
+- **Prompts and replies of the last run:** runs/2026-12-09_230927
 
 This file is the Builder's memory. It is read at the start of every run; you can edit it (for example, delete a Failed row to retry a feature at full priority).
 
@@ -16,9 +16,7 @@ Ranked from the latest scan. Only eligible features are listed.
 |---|---|---|---|
 | 1 | F07 Bonded state: +5% safety, Loyal protects a Bonded crewmate | 22 | tier Cut 4 +12 · partly built +10 |
 | 2 | F27 Sector 5 and the 4→5 jump | 19 | tier Cut 3 +9 · partly built +10 |
-| 3 | F29 Recruits Kade and Mira, with events E1–E2 | 13 | tier Cut 1 +3 · partly built +10 |
-| 4 | F23 Content loader: crew lines, hazard text and sector events from the content tools' JSON | 10 | tier Minimum +40 · failed 2× -30 |
-| 5 | F28 Upgrades: Shuttle Bay, Fuel Refinery, Medbay | 6 | tier Cut 2 +6 |
+| 3 | F29 Recruits Kade and Mira, with events E1–E2, and the Crew screen's empty bunks | 13 | tier Cut 1 +3 · partly built +10 |
 
 ## Blocked
 
@@ -55,6 +53,7 @@ Ranked from the latest scan. Only eligible features are listed.
 | F22 | d38a1df | 2026-11-25 00:49 | `core/domain/src/commonMain/kotlin/com/pumpkincoding/starshipdispatch/core/domain/rules/Tutorial.kt`, `core/domain/src/commonTest/kotlin/com/pumpkincoding/starshipdispatch/core/domain/rules/TutorialTest.kt` |
 | F25 | 1d96111 | 2026-11-25 01:12 | `core/domain/src/commonMain/kotlin/com/pumpkincoding/starshipdispatch/core/domain/model/Recruits.kt`, `core/domain/src/commonMain/kotlin/com/pumpkincoding/starshipdispatch/core/domain/rules/SectorEvents.kt`, `core/domain/src/commonTest/kotlin/com/pumpkincoding/starshipdispatch/core/domain/rules/SectorEventsTest.kt` |
 | F26 | 8c3b9af | 2026-11-25 01:24 | `core/domain/src/commonMain/kotlin/com/pumpkincoding/starshipdispatch/core/domain/rules/events/SectorEventsE4E6.kt`, `core/domain/src/commonTest/kotlin/com/pumpkincoding/starshipdispatch/core/domain/rules/events/EventsE4E6Test.kt` |
+| F28 | 764f0d0 | 2026-12-09 23:10 | `core/domain/src/commonMain/kotlin/com/pumpkincoding/starshipdispatch/core/domain/rules/Upgrades.kt`, `core/domain/src/commonTest/kotlin/com/pumpkincoding/starshipdispatch/core/domain/rules/UpgradesTest.kt` |
 
 ## Failed
 
@@ -190,6 +189,11 @@ Design questions the GDD doesn't answer yet. The developer decides; the Builder 
 | F26 | 2026-11-25 01:24 | **Open (user: answer before events go on screen).** A.10 E6: does 'two crew have a score of −1 or lower toward each other' mean both scores are −1 or lower, or either one? (The hearing only requires that either score be −1 or lower.) |
 | F26 | 2026-11-25 01:24 | **Open (user: answer before events go on screen).** A.10 E6: if several pairs have a grudge, which pair does the hearing apply to? (The caller passes the pair.) |
 | F26 | 2026-11-25 01:24 | **Open (user: answer before events go on screen).** A.10: what result line does each choice show after it is made (2.11)? No text is defined for E4–E6. |
+| F28 | 2026-12-09 23:10 | 2.12: Can an upgrade be bought while shuttles are out, and if the Shuttle Bay is bought with 2 shuttles out, can a third launch at once? |
+| F28 | 2026-12-09 23:10 | 2.12 / A.3: Does buying the Medbay shorten injuries already healing (e.g. halve the remaining time), or only injuries that occur after the purchase? |
+| F28 | 2026-12-09 23:10 | 2.12 / A.3 / B.5: Is the Medbay judged at the shuttle's launch (like the Fuel Refinery, A.8) or at its return, when `recoversInShipMinutes` is set? |
+| F28 | 2026-12-09 23:10 | 2.12: Is each module a one-time purchase (no repeat or higher levels)? The code assumes once only. |
+| F28 | 2026-12-09 23:10 | A.9: Are upgrades available once the storm has reached the ship? A.9's list of blocked actions doesn't mention upgrades. |
 
 ## Decisions
 
@@ -233,6 +237,14 @@ Design questions the GDD doesn't answer yet. The developer decides; the Builder 
 | 2026-11-25 01:09 | F25 | 30 | tier Full +20 · holds up 2 +10 | developer |
 | 2026-11-25 01:14 | F23 | 25 | tier Minimum +40 · failed 1× -15 | developer |
 | 2026-11-25 01:22 | F26 | 25 | tier Cut 5 +15 · partly built +10 | developer |
+| 2026-12-09 23:04 | F07 | 22 | tier Cut 4 +12 · partly built +10 | skipped by developer |
+| 2026-12-09 23:04 | F27 | 19 | tier Cut 3 +9 · partly built +10 | skipped by developer |
+| 2026-12-09 23:05 | F29 | 13 | tier Cut 1 +3 · partly built +10 | skipped by developer |
+| 2026-12-09 23:05 | F28 | 6 | tier Cut 2 +6 | developer |
+| 2026-12-09 23:09 | F07 | 22 | tier Cut 4 +12 · partly built +10 | skipped by developer |
+| 2026-12-09 23:09 | F27 | 19 | tier Cut 3 +9 · partly built +10 | skipped by developer |
+| 2026-12-09 23:09 | F29 | 13 | tier Cut 1 +3 · partly built +10 | skipped by developer |
+| 2026-12-09 23:09 | F28 | 6 | tier Cut 2 +6 | developer |
 
 ## Runs
 
@@ -261,3 +273,5 @@ Design questions the GDD doesn't answer yet. The developer decides; the Builder 
 | 2026-11-25 00:49 | real | F22 | — | $0.87 | F22 raised 8 design question(s); answer them in the GDD before more code builds on it (state file) |
 | 2026-11-25 01:12 | real | F25 | F23 | $1.67 | built 1 feature(s), the limit for this run (--max-features) |
 | 2026-11-25 01:24 | real | F26 | F23 | $1.61 | built 1 feature(s), the limit for this run (--max-features) |
+| 2026-12-09 23:05 | real | — | — | $0.00 | API error that retrying can't fix: The API key was rejected: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChsPFNpsR5dJAjnDtrgx5'} |
+| 2026-12-09 23:10 | real | F28 | — | $0.56 | nothing left to try this run (the rest was skipped, failed, or is waiting for those) |

@@ -3,6 +3,7 @@ package com.pumpkincoding.starshipdispatch.feature.settings.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameRepository
+import com.pumpkincoding.starshipdispatch.core.domain.sound.SoundSettingsDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.util.Result
 import com.pumpkincoding.starshipdispatch.core.presentation.UiText
 import kotlinx.coroutines.channels.Channel
@@ -15,11 +16,12 @@ import starshipdispatch.feature.settings.presentation.generated.resources.Res
 import starshipdispatch.feature.settings.presentation.generated.resources.settings_abandon_failed
 
 /**
- * Settings (GDD v1.5 2.3). Replay onboarding is plain navigation; abandoning the run asks "This ends the run."
+ * Settings (GDD v1.5 2.3). Sound effects on or off. Replay onboarding is plain navigation; abandoning the run asks "This ends the run."
  * first, then discards the run and sends the player to the Bridge.
  */
 class SettingsViewModel(
     private val repository: GameRepository,
+    private val soundSettings: SoundSettingsDataSource,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(SettingsState())
@@ -33,10 +35,17 @@ class SettingsViewModel(
             repository.refresh()   // loads a saved run the first time
             repository.run.collect { run -> _state.update { it.copy(hasRun = run != null) } }
         }
+        viewModelScope.launch {
+            soundSettings.observeEnabled().collect { on -> _state.update { it.copy(soundOn = on) } }
+        }
     }
 
     fun onAction(action: SettingsAction) {
         when (action) {
+            SettingsAction.OnSoundToggle -> {
+                val on = !_state.value.soundOn
+                viewModelScope.launch { soundSettings.setEnabled(on) }
+            }
             SettingsAction.OnAbandonClick -> _state.update {
                 if (it.hasRun && !it.isAbandoning) it.copy(isConfirmingAbandon = true, error = null) else it
             }

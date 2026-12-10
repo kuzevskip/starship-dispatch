@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.feature.bridge.presentation
 
+import com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrade
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameActionError
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameClock
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameError
@@ -46,6 +47,7 @@ class SessionRepository(private val session: GameSession, start: RunState?, priv
     override suspend fun deepScan(confirmed: Boolean) = apply(session.deepScan(run.value!!, clock.now, confirmed))
     override suspend fun rest(confirmed: Boolean) = restResults.removeFirstOrNull() ?: apply(session.rest(run.value!!, clock.now, confirmed))
     override suspend fun jump() = apply(session.jump(run.value!!, clock.now))
+    override suspend fun buyUpgrade(upgrade: Upgrade) = apply(session.buyUpgrade(run.value!!, clock.now, upgrade))
     override suspend fun end(): RunEnd? = run.value?.let { session.end(it) }
     override suspend fun abandon(): EmptyResult<GameActionError> = Result.Success(Unit).also { run.value = null }
 }

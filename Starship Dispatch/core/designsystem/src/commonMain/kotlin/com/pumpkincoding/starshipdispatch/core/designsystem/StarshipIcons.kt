@@ -22,6 +22,7 @@ import starshipdispatch.core.designsystem.generated.resources.ic_ore
 import starshipdispatch.core.designsystem.generated.resources.ic_rank_1
 import starshipdispatch.core.designsystem.generated.resources.ic_rank_2
 import starshipdispatch.core.designsystem.generated.resources.ic_rank_3
+import starshipdispatch.core.designsystem.generated.resources.ic_info
 import starshipdispatch.core.designsystem.generated.resources.ic_lock
 import starshipdispatch.core.designsystem.generated.resources.ic_settings
 import starshipdispatch.core.designsystem.generated.resources.ic_star
@@ -82,6 +83,9 @@ object StarshipIcons {
 
     /** Lock: a padlock (a Scan planet locked by the tutorial, GDD 2.3, A.9). */
     val Lock: Painter @Composable get() = painterResource(Res.drawable.ic_lock)
+
+    /** More information (the hazard briefing on Scan). */
+    val Info: Painter @Composable get() = painterResource(Res.drawable.ic_info)
 
     /** The title mark, in its own colours (draw it with `Image`, not a tinted `Icon`). GDD v1.5 2.2. */
     val TitleMark: Painter @Composable get() = painterResource(Res.drawable.ic_title_mark)

@@ -7,6 +7,8 @@ import com.pumpkincoding.starshipdispatch.core.domain.content.GameContentDataSou
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameActionError
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameError
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameRepository
+import com.pumpkincoding.starshipdispatch.core.domain.sound.SoundEffect
+import com.pumpkincoding.starshipdispatch.core.domain.sound.SoundPlayer
 import com.pumpkincoding.starshipdispatch.core.domain.rules.StormWarningError
 import com.pumpkincoding.starshipdispatch.core.domain.util.Result
 import com.pumpkincoding.starshipdispatch.core.presentation.UiText
@@ -30,6 +32,7 @@ class DispatchViewModel(
     private val planetId: String,
     private val repository: GameRepository,
     private val content: GameContentDataSource,
+    private val sound: SoundPlayer = SoundPlayer.Silent,
 ) : ViewModel() {
 
     private val choice = MutableStateFlow(DispatchChoice())
@@ -88,6 +91,7 @@ class DispatchViewModel(
             when (val result = repository.launch(planetId, c.selected, leader, order, confirmed)) {
                 is Result.Success -> {
                     _state.update { it.copy(isLaunching = false) }
+                    sound.play(SoundEffect.LAUNCH)
                     _events.send(DispatchEvent.Launched)
                 }
                 is Result.Error -> {

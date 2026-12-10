@@ -26,8 +26,7 @@ fun ScanState.withRun(run: RunState): ScanState {
                 reward = PlanetTable.reward(planet),
                 danger = planet.danger,
                 plannedMinutes = PlanetTable.plannedMinutes(planet),
-                firstHazard = offered.generated.firstHazard.category,
-                hazardCount = offered.generated.hazards.size,
+                hazards = offered.generated.hazards.map { it.category },
                 visited = offered.visited,
             )
         },

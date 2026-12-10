@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.feature.sector.presentation
 
+import com.pumpkincoding.starshipdispatch.core.domain.model.HazardCategory
 import androidx.compose.runtime.Stable
 import com.pumpkincoding.starshipdispatch.core.domain.model.CrewClass
 import com.pumpkincoding.starshipdispatch.core.domain.model.Order
@@ -11,8 +12,8 @@ sealed interface CrewUnavailable {
     /** Flying another mission. */
     data object Flying : CrewUnavailable
 
-    /** Injured, recovering for [minutesLeft] more ship minutes ("grayed out with a timer"). */
-    data class Injured(val minutesLeft: Long) : CrewUnavailable
+    /** Injured, recovering for [minutesLeft] more ship minutes ("grayed out with a timer"), in the Medbay if it's bought. */
+    data class Injured(val minutesLeft: Long, val inMedbay: Boolean = false) : CrewUnavailable
 
     /** In Distrust with someone already picked; [refusal] is their line ("I'm not flying with him."). */
     data class Distrust(val with: String, val refusal: String?) : CrewUnavailable
@@ -28,6 +29,8 @@ data class CrewChoiceUi(
     val selected: Boolean,
     val isLeader: Boolean,
     val unavailable: CrewUnavailable?,
+    /** The planet's hazard category this crew member's class counters (GDD 2.6, 2.7), if any: tagged on the card. */
+    val counters: HazardCategory? = null,
 )
 
 @Stable

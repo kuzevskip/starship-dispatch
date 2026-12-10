@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.core.domain.game
 
+import com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrades
 import com.pumpkincoding.starshipdispatch.core.domain.contract.MissionReport
 import com.pumpkincoding.starshipdispatch.core.domain.crew.CrewRecord
 import com.pumpkincoding.starshipdispatch.core.domain.crew.CrewStatus
@@ -82,6 +83,8 @@ data class RunState(
     val shipSecondsRemainder: Int = 0,
     val fuel: Int = 0,
     val ore: Int = 0,
+    /** The modules bought with ore (2.12); none at the start. A save from before upgrades reads as none. */
+    val upgrades: Upgrades = Upgrades(),
     val crew: List<CrewRecord>,
     val crewLost: List<String> = emptyList(),
     val relationships: Relationships = Relationships(),
@@ -126,7 +129,7 @@ data class RunState(
 
     /** Who is injured or out on a shuttle (GDD v1.5 2.3 Crew); a crew member flying is listed by their shuttle. */
     val crewStatus: Map<String, CrewStatus>
-        get() = injuries.mapValues { (_, minutes) -> CrewStatus.Injured(minutes) as CrewStatus } +
+        get() = injuries.mapValues { (_, minutes) -> CrewStatus.Injured(minutes, inMedbay = upgrades.medbay) as CrewStatus } +
             shuttlesInLaunchOrder.flatMapIndexed { i, out -> out.crew.map { it to CrewStatus.OnShuttle(i + 1) } }
 
     companion object {

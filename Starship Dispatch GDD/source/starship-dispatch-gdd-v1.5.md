@@ -131,6 +131,16 @@ Steps 2–5 repeat until the player has enough fuel to jump. **The void storm ad
 | 5 | Read the report. They remember. | Okafor lost his pilot, Tomas, at a cave-in. Memories like that change how someone votes. The report shows every vote and why, so notice who changes. | A report card with one quote marked |
 | 6 | The storm moves only while shuttles are out | Ship time, and the storm, run only while a shuttle is away. With every shuttle home, it holds. Come back whenever you like. | The ship with every shuttle docked; the storm and the clock stopped |
 
+**First visit to each screen: spotlight tips.** The first time the player opens the Bridge, Scan, Dispatch, a Mission Report or the Crew screen, the screen dims and one element at a time is lit, with a short card saying what it is for, **Next** (or **Got it** on the last), **Skip tips** and a step count. Each screen's tips show once; Settings can show them all again. A screen's tips wait until its first element is on screen (the Bridge's wait for a run), and a step whose element isn't there is left out.
+
+| Screen | Tips, in order |
+|---|---|
+| Bridge | The storm; fuel; the next-step card (or the tutorial card); Rest and Jump; the bottom bar (Scan and Crew) |
+| Scan | The planets (stars, reward, danger; tap one to send a shuttle); Deep Scan |
+| Dispatch | The crew (pick 1–3, tap Lead); the Captain's order; Launch |
+| Mission Report | What happened (every vote; the leader's is what they did); File the report |
+| Crew | Who they are (tap an icon for a class or trait; traits shape votes, strong memories can change them) |
+
 **First session (5 minutes): the tutorial.**
 The player meets the 4 crew and flies two short scripted missions while the storm waits:
 1. Okafor leads Reyes to a 1★ fuel planet with **"Bring it home"**. At a radiation spike (which Reyes, the Pilot, counters), Okafor pushes deeper; they bring back 30 fuel instead of 20, a little late. *Lesson: the crew make their own choices, and choices cost time.*
@@ -161,12 +171,14 @@ A bottom bar switches between the **Bridge** (home), **Scan** and **Crew**. **Di
 |---|---|---|
 | **Splash** | The title mark with **STARSHIP DISPATCH** under it, on the steel-grey background, while the app starts (at least 1.5 seconds) | Waits |
 | **Onboarding** (first launch only) | Six pages (2.2), each with a background illustration, page dots, **Skip**, **Next**, **Take command** | Reads, or skips; ends on the Bridge |
-| **Bridge** (home) | Storm bar ("arrives in 2h 40m of ship time"; *"Storm holding: no shuttles out"* when idle), fuel ("110 / 150 to jump"), ore, shuttle slots with countdowns and **Recall** buttons, **Rest** and **Jump** buttons (both need every shuttle home; Rest shows its storm cost). The alert *"Shuttle 2 is returning early"* appears when a crew turns back | Checks status, recalls shuttles, rests, jumps |
+| **Bridge** (home) | Storm bar ("arrives in 2h 40m of ship time"; *"Storm holding: no shuttles out"* when idle): a gauge where the storm (amber to rust) closes in on Wayfarer, red and pulsing within the hour. Fuel ("110 / 150 to jump") with a bar that fills to the jump's cost, ore, shuttle slots with countdowns and **Recall** buttons; each shuttle out shows its trip, flying out to the planet and back. **Rest** and **Jump** buttons (both need every shuttle home; Rest shows its storm cost). At the top, a **Next step** card always names the next move once the tutorial is done: read a waiting report; jump (with a **Jump** button) once there's fuel and every shuttle is home; pick a planet on Scan (with an **Open Scan** button), or send another while one is out; wait while every shuttle is away; Deep Scan when no planet is left. Waiting reports are marked **NEW**, the Bridge tab shows how many are waiting, and filing one says what it brought back (*"Report filed · +30 fuel"*). The alert *"Shuttle 2 is returning early"* appears when a crew turns back. A jump plays a short star-streak animation (*"Jumping to Sector 3"*, *"Jumping to Haven"*). A run that has ended fills the screen (2.13): a picture of the ending (Haven ahead; the storm closing over Wayfarer; Wayfarer adrift with nobody aboard), the outcome, the Crew Log and **New run** | Checks status, recalls shuttles, rests, jumps |
 | **Scan** | Planet cards: resource, danger ★, planned duration, first hazard icon; visited planets grayed out. **Deep Scan** button (shows "+1h storm"). During the tutorial (A.9), a card names the next step (*"Tutorial · step 1 of 2: Launch tutorial mission 1 from the Bridge."*) with a **Go to the Bridge** button, each planet shows a lock, and tapping one says *"Locked until both tutorial missions are done."* | Picks a planet, or scans for more |
 | **Dispatch** | Crew portraits with trait icons; injured crew grayed out with a timer; crew in Distrust can't be selected together, and one says why (*Lin: "I'm not flying with him."*). **Leader** picker (highest rank by default). Safety % for the first hazard, assuming the leader's usual action, plus a risk label on 4–5★ planets (*"2 hazards · crew can die"*). 3 order buttons. A warning if the mission could outlast the storm. **Launch** | Picks crew, leader and order; launches |
 | **Mission Report** | Each hazard with every crew member's vote and one-line quote; the leader's decision; tags: **Disobeyed**, **Acted against type — remembers [name]**, **Shielded**; cargo, time away, injuries, deaths, relationship changes; a line when a strong memory forms (*"Okafor will remember this."*) | Learns how the crew behaved |
 | **Crew** | Each crew member on a card: portrait (2.6); a status line and a coloured edge on the card while they're injured (with the time until recovery) or out on a shuttle; class and trait as icons (tap, long-press or hover for a pop-up with the name and what it means, from 2.6's tables); rank as 1–3 small ships (its pop-up gives the leader's safety bonus, A.1); relationships (Bonded, Strained, Distrust); and *"What Lin remembers"* (5 memory lines; strong memories highlighted with when they fade) in a section that opens and closes, closed by default, whose header shows how many memories there are and marks strong ones. Below the crew, a dimmed **Empty bunk** card for each recruit who hasn't joined (2.6): *"Empty bunk: survivors may be found along the way."* Tapping it explains: *"Crew can join at a sector event, usually when your crew is short-handed. Up to 6 aboard."* | Studies the crew before choosing |
-| **Settings** | **Replay onboarding** (the six pages again, back to Settings after); **Abandon run** (asks *"This ends the run."*; the run is discarded without a Crew Log, and the Bridge offers a new run). The AI switch (3.5) is added here with F33 | Replays the introduction, or gives up a run |
+| **Settings** | **Sound effects** on or off (on by default); **Show screen tips again** (2.2); **Replay onboarding** (the six pages again, back to Settings after); **Abandon run** (asks *"This ends the run."*; the run is discarded without a Crew Log, and the Bridge offers a new run). The AI switch (3.5) is added here with F33 | Replays the introduction, or gives up a run |
+
+**Sound** (effects only, no music; Settings turns it off): a soft click for Recall, Rest and New run; an engine rush at launch; two bell notes when a shuttle is home; on opening a report, a rising triad when the crew got through, two grating notes after a failed check, or a low fading chord after a death; a two-tone alarm when the storm comes within the hour; a charging sweep at the jump; and a slow fanfare at Haven or falling notes when the run is lost. Every sound is synthesized by `tools/generate_sounds.py` in the game folder, so no recordings are used.
 
 ### 2.4 Player Actions
 
@@ -198,7 +210,7 @@ Any action that would (or, for a launch, could) let the storm reach the ship ask
 - Rewards per minute never fall as danger rises, and rise from 3★ up, so the risky planets are worth considering.
 - **Danger by sector:** Sector 1: 1–3★ (no deaths possible) · Sector 2: 2–4★ · Sectors 3–4: 3–5★.
 - Each planet offers fuel or ore and **can be visited once**. A planet whose mission was aborted at its first hazard stays available.
-- The planet card shows the **first hazard's category**. The second hazard on 3–5★ planets is revealed in the report.
+- The planet card shows **every hazard's category, in order** (*"Fauna → Structural"*); which hazard of that category it is (a swarm nest, say) is revealed in the report. An ⓘ on the card opens a briefing: what each category is (2.7's examples), which class handles it best, and whether crew can die there (4–5★). Dispatch shows the same briefing above the crew, and tags each crew member whose class counters one of the planet's hazards (*"Counters Fauna"*). A shuttle out on the Bridge shows its hazards' icons.
 - Each sector always offers enough fuel to progress, and its hazards are chosen to test the crew's memories and relationships (A.6).
 
 ### 2.6 Crew
@@ -324,6 +336,11 @@ On arrival in Sectors 2, 3 and 4, the player gets one event from a pool of 6 (li
 | Medbay | Injuries heal in 1 hour instead of 2 | 80 ore |
 
 The player starts with no fuel or ore and can usually afford the first upgrade in Sector 1, so the decision is **which to buy first**.
+
+- **When:** any time after the tutorial while the run goes on, with shuttles out or not; buying takes no ship time. A Shuttle Bay bought with 2 shuttles out frees a third at once.
+- **Each module is bought once** (Level 2 upgrades are cut, Appendix E).
+- **The Fuel Refinery** counts for shuttles launched after it's bought (A.8). **The Medbay** counts for injuries from shuttles that return after it's bought (A.3); injuries already healing keep their time. Once it's bought, injured crew on the Crew and Dispatch screens read *"In the Medbay · 45m"* instead of *"Injured · 45m"*, so the player sees it at work.
+- **Where:** the ore on the Bridge reads *"Ore 60 · Upgrades"* and opens the three modules with their costs and **Buy** (or *Installed*, or how much more ore is needed). It's marked when the ore pays for a module not yet bought, and the Next step card adds *"You also have the ore for a ship upgrade."*
 
 ### 2.13 End of Run
 
@@ -780,6 +797,13 @@ Version 1.5 adds what the player sees before the tutorial, and settles questions
 | 34 | **2.14 T4:** two voice references for a failed Opportunity hazard: a right line that names no cause, and a wrong one that invents a mechanism | The three failed Opportunity lines all copied the W8 ruling's "went wrong" and read flat; the instructor's assignment 6 feedback asked for a voiced reference line | Author |
 | 35 | **2.3:** Scan during the tutorial: a card with the next step and a way to the Bridge, a lock on each planet, and a message when one is tapped | The planets were disabled with only a small banner, so Scan looked broken | Author |
 | 36 | **2.14 W8:** a failed Opportunity hazard line says the attempt failed in its own words, never "went wrong" | The three lines kept copying the ruling's own "went wrong", and the Evaluator passed them (rerun of 2026-11-29) | Author |
+| 37 | **2.3:** the Bridge's storm, fuel and shuttle gauges, the jump animation and the full-screen ending; sound effects (effects only, no music), with a switch in Settings | Final build polish for the capstone submission (playability and the gameplay video) | Author |
+| 38 | **2.2, 2.3:** first-visit spotlight tips on each screen (Settings shows them again); the Bridge's always-on Next step card; waiting reports marked NEW, a count on the Bridge tab, and a message after filing | Playtest: nothing said a report had been read, after the tutorial nothing said where to go, and first-time players needed each screen explained | Author |
+| 39 | **2.3:** the look: deep space with a faint nebula behind every screen; cards as worn metal console panels; Scan cards show a drawn planet (amber fuel, blue-grey ore, bigger with danger, surface from the first hazard, a ring at 4–5★); report hazards get a header in their category's colour with its icon and a faint pattern. The jump lasts 3.4 s, seen from behind the ship as it pulls away into the stars | Playtest: the screens looked sterile, and the jump was too quick | Author |
+| 40 | **2.12, 2.3:** upgrades built (F28): bought any time after the tutorial, shuttles out or not; the Medbay only for injuries from later returns; bought from the ore on the Bridge, with a hint when one is affordable | Playtest: a first-time player couldn't tell what ore was for; the Builder's F28 questions | Author |
+| 41 | **2.2, 2.3:** the splash and onboarding sit on the same space as the other screens; planet cards (Scan, Dispatch) and shuttles out (Bridge) show their planet's horizon in its resource's colour; crew cards show their class's pattern: flight lines (Pilot), armour plates (Soldier), a blueprint and cog (Engineer), a heartbeat and cross (Medic) | Playtest: onboarding kept the old flat background; cards should look like what they are | Author |
+| 42 | **2.12, 2.3:** with the Medbay, injured crew show *"In the Medbay"* on the Crew and Dispatch screens | Playtest: once bought, nothing showed the Medbay working | Author |
+| 43 | **2.5, 2.3:** every hazard's category shown up front, not only the first; a hazard briefing (ⓘ on Scan cards, a panel on Dispatch); "Counters …" tags on Dispatch's crew; hazard icons on shuttles out | Playtest: "2 hazards" said nothing useful to a first-time player | Author |
 
 ### Version 1.4
 

@@ -1,5 +1,12 @@
 package com.pumpkincoding.starshipdispatch.feature.bridge.presentation
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
+import com.pumpkincoding.starshipdispatch.core.designsystem.HazardPattern
+import com.pumpkincoding.starshipdispatch.core.designsystem.hazardPattern
+import com.pumpkincoding.starshipdispatch.core.designsystem.metalPanel
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +41,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pumpkincoding.starshipdispatch.core.designsystem.StarshipIcons
+import com.pumpkincoding.starshipdispatch.core.designsystem.CoachTargets
 import com.pumpkincoding.starshipdispatch.core.designsystem.StarshipTheme
+import com.pumpkincoding.starshipdispatch.core.designsystem.coachMarkTarget
 import com.pumpkincoding.starshipdispatch.core.domain.contract.HazardResult
 import com.pumpkincoding.starshipdispatch.core.domain.contract.ReportTagKind
 import com.pumpkincoding.starshipdispatch.core.domain.model.Action
@@ -111,7 +120,7 @@ fun ReportScreen(
                     IconButton(onClick = onBack) { Icon(StarshipIcons.Back, contentDescription = stringResource(Res.string.report_back)) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
                     titleContentColor = MaterialTheme.colorScheme.onSurface,
                     navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
                 ),
@@ -123,12 +132,14 @@ fun ReportScreen(
                     Button(
                         onClick = { onAction(ReportAction.OnFileClick) },
                         enabled = !state.isFiling,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).coachMarkTarget(CoachTargets.REPORT_FILE),
                     ) { Text(stringResource(Res.string.report_file)) }
                 }
             }
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        // Transparent: the app's space backdrop shows through (GDD v1.5 2.3).
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
     ) { padding ->
         when {
             state.isLoading -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -141,7 +152,9 @@ fun ReportScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item(key = "summary") { Summary(state) }
-                items(state.hazards, key = { "hazard-${it.number}" }) { HazardCard(it, Modifier.fillMaxWidth()) }
+                items(state.hazards, key = { "hazard-${it.number}" }) {
+                    HazardCard(it, Modifier.fillMaxWidth().then(if (it.number == 1) Modifier.coachMarkTarget(CoachTargets.REPORT_HAZARD) else Modifier))
+                }
                 if (state.injuries.isNotEmpty()) {
                     item(key = "injuries") {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -197,11 +210,38 @@ private fun Summary(state: ReportState) {
     }
 }
 
+/** The hazard's header: its category's colour, icon and a faint pattern (rock, claws, radiation, crates). */
+@Composable
+private fun HazardBanner(h: HazardReportUi, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val (tint, pattern, icon) = when (h.category) {
+        HazardCategory.STRUCTURAL -> Triple(colors.secondary, HazardPattern.ROCK, StarshipIcons.Structural)
+        HazardCategory.FAUNA -> Triple(colors.error, HazardPattern.CLAWS, StarshipIcons.Fauna)
+        HazardCategory.ENVIRONMENTAL -> Triple(colors.primary, HazardPattern.RADIATION, StarshipIcons.Environmental)
+        HazardCategory.OPPORTUNITY -> Triple(colors.tertiary, HazardPattern.CRATE, StarshipIcons.Opportunity)
+    }
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(Brush.horizontalGradient(listOf(tint.copy(alpha = 0.30f), tint.copy(alpha = 0.08f))))
+            .hazardPattern(pattern, tint)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
+        Text(stringResource(Res.string.report_hazard, h.number, h.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+    }
+}
+
 @Composable
 private fun HazardCard(h: HazardReportUi, modifier: Modifier = Modifier) {
-    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+    Card(
+        modifier = modifier.metalPanel(MaterialTheme.colorScheme.surfaceContainer, bolts = false),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface),
+    ) {
+        HazardBanner(h)
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(Res.string.report_hazard, h.number, h.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             h.setup?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             h.votes.forEach { vote ->

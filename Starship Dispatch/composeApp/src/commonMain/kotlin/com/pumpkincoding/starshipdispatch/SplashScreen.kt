@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch
 
+import com.pumpkincoding.starshipdispatch.core.designsystem.SpaceBackdrop
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -29,6 +30,7 @@ import starshipdispatch.composeapp.generated.resources.app_title
 @Composable
 fun SplashScreen(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        SpaceBackdrop()
         Image(
             painter = StarshipIcons.TitleMark,
             contentDescription = null,   // the name below says it

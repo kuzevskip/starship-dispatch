@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.feature.settings.presentation
 
+import com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrade
 import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.isEqualTo
@@ -15,6 +16,7 @@ import com.pumpkincoding.starshipdispatch.core.domain.crew.FallbackQuotes
 import com.pumpkincoding.starshipdispatch.core.domain.model.Order
 import com.pumpkincoding.starshipdispatch.core.domain.rules.RunEnd
 import com.pumpkincoding.starshipdispatch.core.domain.rules.TutorialMission
+import com.pumpkincoding.starshipdispatch.core.domain.sound.SoundSettingsDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.util.DataError
 import com.pumpkincoding.starshipdispatch.core.domain.util.EmptyResult
 import com.pumpkincoding.starshipdispatch.core.domain.util.Result
@@ -76,17 +78,29 @@ class SettingsViewModelTest {
         override suspend fun deepScan(confirmed: Boolean) = Result.Success(Unit)
         override suspend fun rest(confirmed: Boolean) = Result.Success(Unit)
         override suspend fun jump() = Result.Success(Unit)
+        override suspend fun buyUpgrade(upgrade: Upgrade): EmptyResult<GameActionError> = Result.Success(Unit)
         override suspend fun end(): RunEnd? = null
     }
+
+    private class FakeSoundSettings : SoundSettingsDataSource {
+        val enabled = MutableStateFlow(true)
+        override fun observeEnabled() = enabled
+        override suspend fun setEnabled(enabled: Boolean): EmptyResult<DataError.Local> {
+            this.enabled.value = enabled
+            return Result.Success(Unit)
+        }
+    }
+
+    private val sound = FakeSoundSettings()
 
     private val storageError: EmptyResult<GameActionError> = Result.Error(GameActionError.Storage(DataError.Local.UNKNOWN))
 
     @Test
     fun aSavedRunCountsOnceLoadedAndNoRunMeansNothingToAbandon() {
-        val withRun = SettingsViewModel(FakeRepository(aRun))
+        val withRun = SettingsViewModel(FakeRepository(aRun), sound)
         assertThat(withRun.state.value.hasRun).isTrue()
         val empty = FakeRepository(null)
-        val vm = SettingsViewModel(empty)
+        val vm = SettingsViewModel(empty, sound)
         assertThat(vm.state.value.hasRun).isFalse()
         vm.onAction(SettingsAction.OnAbandonClick)
         assertThat(vm.state.value.isConfirmingAbandon).isFalse()
@@ -97,7 +111,7 @@ class SettingsViewModelTest {
     @Test
     fun abandoningAsksFirstAndCancelKeepsTheRun() {
         val repo = FakeRepository(aRun)
-        val vm = SettingsViewModel(repo)
+        val vm = SettingsViewModel(repo, sound)
         vm.onAction(SettingsAction.OnAbandonClick)
         assertThat(vm.state.value.isConfirmingAbandon).isTrue()
         assertThat(repo.abandonCalls).isEqualTo(0)
@@ -111,7 +125,7 @@ class SettingsViewModelTest {
     @Test
     fun confirmingAbandonsOnceAndLeavesForTheBridge() = runTest {
         val repo = FakeRepository(aRun)
-        val vm = SettingsViewModel(repo)
+        val vm = SettingsViewModel(repo, sound)
         vm.events.test {
             vm.onAction(SettingsAction.OnAbandonClick)
             vm.onAction(SettingsAction.OnAbandonConfirm)
@@ -127,7 +141,7 @@ class SettingsViewModelTest {
     @Test
     fun whileAbandoningTheDialogDoesNotReopen() {
         val repo = FakeRepository(aRun).apply { gate = CompletableDeferred() }
-        val vm = SettingsViewModel(repo)
+        val vm = SettingsViewModel(repo, sound)
         vm.onAction(SettingsAction.OnAbandonClick)
         vm.onAction(SettingsAction.OnAbandonConfirm)
         assertThat(vm.state.value.isAbandoning).isTrue()
@@ -141,7 +155,7 @@ class SettingsViewModelTest {
     @Test
     fun aStorageFailureKeepsTheRunShowsAnErrorAndARetryWorks() = runTest {
         val repo = FakeRepository(aRun).apply { abandonResults += storageError }
-        val vm = SettingsViewModel(repo)
+        val vm = SettingsViewModel(repo, sound)
         vm.events.test {
             vm.onAction(SettingsAction.OnAbandonClick)
             vm.onAction(SettingsAction.OnAbandonConfirm)
@@ -154,5 +168,16 @@ class SettingsViewModelTest {
             assertThat(awaitItem()).isEqualTo(SettingsEvent.RunAbandoned)
         }
         assertThat(repo.abandonCalls).isEqualTo(2)
+    }
+
+    @Test
+    fun theSoundSwitchFollowsTheSavedSettingAndTogglesIt() {
+        val vm = SettingsViewModel(FakeRepository(aRun), sound)
+        assertThat(vm.state.value.soundOn).isTrue()
+        vm.onAction(SettingsAction.OnSoundToggle)
+        assertThat(sound.enabled.value).isFalse()
+        assertThat(vm.state.value.soundOn).isFalse()
+        vm.onAction(SettingsAction.OnSoundToggle)
+        assertThat(vm.state.value.soundOn).isTrue()
     }
 }

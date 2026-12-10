@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.feature.onboarding.presentation
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,7 +71,8 @@ fun OnboardingScreen(
         snapshotFlow { pagerState.settledPage }.collect { onAction(OnboardingAction.OnPageSettled(it)) }
     }
 
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    // Transparent: the app's space backdrop shows through, as on every other screen (GDD v1.5 2.3).
+    Surface(modifier = Modifier.fillMaxSize(), color = Color.Transparent, contentColor = MaterialTheme.colorScheme.onBackground) {
         Column(modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = { onAction(OnboardingAction.OnSkipClick) }, enabled = !state.isFinishing) {

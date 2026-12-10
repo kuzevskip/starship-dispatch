@@ -12,10 +12,13 @@ data class PlanetUi(
     val reward: Int,
     val danger: Int,
     val plannedMinutes: Int,
-    val firstHazard: HazardCategory,
-    val hazardCount: Int,
+    /** Every hazard's category, in the order the crew meet them (GDD v1.5 2.5: all shown up front). */
+    val hazards: List<HazardCategory>,
     val visited: Boolean,
-)
+) {
+    val firstHazard: HazardCategory get() = hazards.first()
+    val hazardCount: Int get() = hazards.size
+}
 
 /**
  * Where the player is in the tutorial, shown on Scan while the sector's planets are locked (GDD 2.2, 2.3, A.9).

@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.core.domain.game
 
+import com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrade
 import com.pumpkincoding.starshipdispatch.core.domain.content.ContentError
 import com.pumpkincoding.starshipdispatch.core.domain.model.Order
 import com.pumpkincoding.starshipdispatch.core.domain.rules.RunEnd
@@ -68,6 +69,9 @@ interface GameRepository {
     suspend fun deepScan(confirmed: Boolean = false): EmptyResult<GameActionError>
     suspend fun rest(confirmed: Boolean = false): EmptyResult<GameActionError>
     suspend fun jump(): EmptyResult<GameActionError>
+
+    /** Buys a ship upgrade with ore (2.12). */
+    suspend fun buyUpgrade(upgrade: Upgrade): EmptyResult<GameActionError>
 
     /** How the current run ended, or `null` while it goes on (or there is no run). */
     suspend fun end(): RunEnd?

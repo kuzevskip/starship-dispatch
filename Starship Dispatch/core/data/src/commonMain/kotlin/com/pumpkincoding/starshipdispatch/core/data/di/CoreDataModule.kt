@@ -7,6 +7,8 @@ import com.pumpkincoding.starshipdispatch.core.data.game.DataStoreRunDataSource
 import com.pumpkincoding.starshipdispatch.core.data.game.OfflineGameRepository
 import com.pumpkincoding.starshipdispatch.core.data.game.SystemGameClock
 import com.pumpkincoding.starshipdispatch.core.data.onboarding.DataStoreOnboardingStatusDataSource
+import com.pumpkincoding.starshipdispatch.core.data.onboarding.DataStoreTipsDataSource
+import com.pumpkincoding.starshipdispatch.core.data.sound.DataStoreSoundSettingsDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.content.GameContentDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.content.MemoryLinesDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.crew.CrewDataSource
@@ -15,6 +17,8 @@ import com.pumpkincoding.starshipdispatch.core.domain.game.GameRepository
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameSettings
 import com.pumpkincoding.starshipdispatch.core.domain.game.RunLocalDataSource
 import com.pumpkincoding.starshipdispatch.core.domain.onboarding.OnboardingStatusDataSource
+import com.pumpkincoding.starshipdispatch.core.domain.onboarding.TipsDataSource
+import com.pumpkincoding.starshipdispatch.core.domain.sound.SoundSettingsDataSource
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
@@ -31,6 +35,8 @@ val coreDataModule = module {
     // Lambda form: the constructor's default argument is the bundled file.
     single<MemoryLinesDataSource> { BundledMemoryLinesDataSource() }
     singleOf(::DataStoreOnboardingStatusDataSource) { bind<OnboardingStatusDataSource>() }
+    singleOf(::DataStoreSoundSettingsDataSource) { bind<SoundSettingsDataSource>() }
+    singleOf(::DataStoreTipsDataSource) { bind<TipsDataSource>() }
 
     // The game session on this device (GDD v1.5 4.5, F37).
     single<GameContentDataSource> { BundledGameContentDataSource() }

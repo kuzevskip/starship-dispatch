@@ -1,5 +1,7 @@
 package com.pumpkincoding.starshipdispatch.core.domain.game
 
+import com.pumpkincoding.starshipdispatch.core.domain.rules.UpgradeError
+import com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrade
 import com.pumpkincoding.starshipdispatch.core.domain.content.MemoryLines
 import com.pumpkincoding.starshipdispatch.core.domain.crew.CrewRecord
 import com.pumpkincoding.starshipdispatch.core.domain.crew.CrewRoster
@@ -62,6 +64,7 @@ sealed interface GameError : Error {
     data class TimeSkip(val reason: TimeSkipError) : GameError
     data class Jump(val reason: ShipClockError) : GameError
     data class NoSuchMission(val missionId: String) : GameError
+    data class Upgrade(val reason: UpgradeError) : GameError
 }
 
 /**
@@ -165,6 +168,8 @@ class GameSession(
             ship = s.shipStatus(),
             relationships = s.relationships,
             memories = crew.associateWith { s.crewRecord(it)!!.memories },
+            // The Fuel Refinery counts if it was bought before the launch (A.8).
+            fuelRefinery = s.upgrades.fuelRefinery,
         )
         val (random, drawn) = s.nextRandom()
         val decider = RulesCrewDecider(quotes)
@@ -300,6 +305,19 @@ class GameSession(
         }
     }
 
+    /**
+     * Buys [upgrade] with ore (2.12). Any time after the tutorial while the run goes on, shuttles out or not (GDD v1.5
+     * 2.12): buying takes no ship time. A Shuttle Bay bought with 2 shuttles out frees a third at once.
+     */
+    fun buyUpgrade(state: RunState, nowEpochMillis: Long, upgrade: Upgrade): Result<RunState, GameError> {
+        val s = tick(state, nowEpochMillis)
+        if (isOver(s)) return Result.Error(GameError.RunOver)
+        return when (val result = s.upgrades.buy(upgrade, s.ore, s.tutorial.isComplete)) {
+            is Result.Error -> Result.Error(GameError.Upgrade(result.error))
+            is Result.Success -> Result.Success(s.copy(upgrades = result.data.upgrades, ore = result.data.oreLeft))
+        }
+    }
+
     // --- How the run stands (2.13) ---------------------------------------------------------------------------
 
     /** Whether the run is over: the storm has reached the ship, the crew are lost, or the ship reached Sector 5. */
@@ -322,7 +340,7 @@ class GameSession(
         crew.firstOrNull { it !in s.crew.map { r -> r.member.name } || it in s.crewOut || it in s.injuries }
             ?.let { return GameError.CrewUnavailable(it) }
         if (!s.relationships.canFlyTogether(crew)) return GameError.CrewInDistrust
-        if (s.shuttles.size >= SHUTTLE_SLOTS) return GameError.NoShuttleFree
+        if (s.shuttles.size >= s.upgrades.shuttleSlots) return GameError.NoShuttleFree
         return null
     }
 
@@ -342,6 +360,8 @@ class GameSession(
             relationships = s.relationships,
             memoryLines = memoryLines,
             memories = out.crew.associateWith { s.crewRecord(it)!!.memories },
+            // The Medbay counts if it's on the ship when the shuttle returns (A.3): injuries already healing keep their time.
+            medbay = s.upgrades.medbay,
         )
         val died = returned.died.toSet()
         val crew = s.crew

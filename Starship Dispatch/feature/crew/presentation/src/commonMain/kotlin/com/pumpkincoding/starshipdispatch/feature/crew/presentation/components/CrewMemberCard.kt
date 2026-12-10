@@ -1,5 +1,10 @@
 package com.pumpkincoding.starshipdispatch.feature.crew.presentation.components
 
+import starshipdispatch.feature.crew.presentation.generated.resources.crew_status_in_medbay
+import com.pumpkincoding.starshipdispatch.core.domain.model.CrewClass
+import com.pumpkincoding.starshipdispatch.core.designsystem.ClassPattern
+import com.pumpkincoding.starshipdispatch.core.designsystem.classPattern
+import com.pumpkincoding.starshipdispatch.core.designsystem.metalPanel
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
@@ -38,7 +43,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
@@ -96,16 +100,17 @@ internal fun CrewMemberCard(
         null -> Color.Transparent
     }
     Card(
-        modifier = modifier,
+        modifier = modifier.metalPanel(colors.surfaceContainer).let { m ->
+            val (pattern, tint) = member.crewClass.patternTint()
+            m.classPattern(pattern, tint)
+        },
         border = BorderStroke(1.dp, colors.outlineVariant),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = colors.onSurface),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(IntrinsicSize.Min)
-                // A faint light from above, so the card stands off the background.
-                .background(Brush.verticalGradient(listOf(colors.surfaceContainerHigh, colors.surfaceContainer))),
+                .height(IntrinsicSize.Min),
         ) {
             Box(Modifier.width(4.dp).fillMaxHeight().background(edge))
             CardContent(member, memoriesExpanded, onMemoriesClick, Modifier.weight(1f))
@@ -288,7 +293,7 @@ private fun StatusLine(status: CrewStatus, modifier: Modifier = Modifier) {
             val h = (status.minutesLeft / 60).toInt()
             val m = (status.minutesLeft % 60).toInt()
             val time = if (h > 0) stringResource(Res.string.hours_minutes, h, m) else stringResource(Res.string.minutes_only, m)
-            stringResource(Res.string.crew_status_injured, time) to MaterialTheme.colorScheme.error
+            stringResource(if (status.inMedbay) Res.string.crew_status_in_medbay else Res.string.crew_status_injured, time) to MaterialTheme.colorScheme.error
         }
         is CrewStatus.OnShuttle -> stringResource(Res.string.crew_status_on_shuttle, status.number) to MaterialTheme.colorScheme.primary
     }
@@ -350,6 +355,14 @@ private fun CrewMemberCardInjuredPreview() {
     }
 }
 
+@Preview(name = "In the Medbay")
+@Composable
+private fun CrewMemberCardMedbayPreview() {
+    StarshipTheme {
+        CrewMemberCard(member = CrewPreviewData.lin.copy(status = CrewStatus.Injured(45, inMedbay = true)), memoriesExpanded = false, onMemoriesClick = {})
+    }
+}
+
 @Preview(name = "Out on a shuttle")
 @Composable
 private fun CrewMemberCardOnShuttlePreview() {
@@ -398,4 +411,13 @@ private fun CrewMemberCardLargeFontPreview() {
     CompositionLocalProvider(LocalDensity provides Density(density = density.density, fontScale = 2f)) {
         StarshipTheme { CrewMemberCard(member = CrewPreviewData.okafor, memoriesExpanded = true, onMemoriesClick = {}) }
     }
+}
+
+/** Each class's pattern and colour behind its crew card (GDD v1.5 2.3). */
+@Composable
+private fun CrewClass.patternTint() = when (this) {
+    CrewClass.PILOT -> ClassPattern.PILOT to MaterialTheme.colorScheme.primary
+    CrewClass.SOLDIER -> ClassPattern.SOLDIER to MaterialTheme.colorScheme.error
+    CrewClass.ENGINEER -> ClassPattern.ENGINEER to MaterialTheme.colorScheme.tertiary
+    CrewClass.MEDIC -> ClassPattern.MEDIC to MaterialTheme.colorScheme.onSurface
 }

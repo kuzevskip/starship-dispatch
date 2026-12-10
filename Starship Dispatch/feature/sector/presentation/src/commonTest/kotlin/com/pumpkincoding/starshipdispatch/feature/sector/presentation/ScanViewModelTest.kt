@@ -108,6 +108,8 @@ class ScanViewModelTest {
         assertThat(card.id).isEqualTo(first.id)
         assertThat(card.danger).isEqualTo(first.generated.planet.danger)
         assertThat(card.firstHazard).isEqualTo(first.generated.firstHazard.category)
+        // Every hazard is shown, in order (GDD v1.5 2.5), not only the first.
+        assertThat(card.hazards).isEqualTo(first.generated.hazards.map { it.category })
     }
 
     @Test

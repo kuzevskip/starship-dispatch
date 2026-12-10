@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.feature.sector.presentation
 
+import com.pumpkincoding.starshipdispatch.core.domain.rules.Upgrade
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameActionError
 import com.pumpkincoding.starshipdispatch.core.domain.game.GameRepository
 import com.pumpkincoding.starshipdispatch.core.domain.game.RunState
@@ -33,6 +34,7 @@ class FakeGameRepository(run: RunState? = null) : GameRepository {
     }
     override suspend fun rest(confirmed: Boolean): EmptyResult<GameActionError> = Result.Success(Unit)
     override suspend fun jump(): EmptyResult<GameActionError> = Result.Success(Unit)
+    override suspend fun buyUpgrade(upgrade: Upgrade): EmptyResult<GameActionError> = Result.Success(Unit)
     override suspend fun end(): RunEnd? = null
     override suspend fun abandon(): EmptyResult<GameActionError> = Result.Success(Unit).also { run.value = null }
 }

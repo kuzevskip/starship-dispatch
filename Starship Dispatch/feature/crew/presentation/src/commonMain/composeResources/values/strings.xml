@@ -5,6 +5,7 @@
     <string name="crew_no_memories">No memories yet.</string>
     <string name="crew_strong_through">Strong through Sector %1$d</string>
     <!-- Status on a crew card (GDD v1.5 2.3) -->
+    <string name="crew_status_in_medbay">In the Medbay · recovers in %1$s</string>
     <string name="crew_status_injured">Injured · recovers in %1$s</string>
     <string name="crew_status_on_shuttle">Out on Shuttle %1$d</string>
     <string name="hours_minutes">%1$dh %2$dm</string>

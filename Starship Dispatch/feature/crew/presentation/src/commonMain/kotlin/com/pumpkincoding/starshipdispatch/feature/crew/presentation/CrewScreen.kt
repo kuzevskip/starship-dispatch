@@ -1,5 +1,6 @@
 package com.pumpkincoding.starshipdispatch.feature.crew.presentation
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +24,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.pumpkincoding.starshipdispatch.core.designsystem.CoachTargets
 import com.pumpkincoding.starshipdispatch.core.designsystem.StarshipTheme
+import com.pumpkincoding.starshipdispatch.core.designsystem.coachMarkTarget
 import com.pumpkincoding.starshipdispatch.core.domain.model.CrewClass
 import com.pumpkincoding.starshipdispatch.core.domain.model.Trait
 import com.pumpkincoding.starshipdispatch.core.presentation.UiText
@@ -53,12 +56,14 @@ fun CrewScreen(
             TopAppBar(
                 title = { Text(stringResource(Res.string.crew_title)) },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
                     titleContentColor = MaterialTheme.colorScheme.onSurface,
                 ),
             )
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        // Transparent: the app's space backdrop shows through (GDD v1.5 2.3).
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
     ) { padding ->
         if (state.isLoading) {
             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
@@ -86,7 +91,9 @@ fun CrewScreen(
                     member = member,
                     memoriesExpanded = member.name in state.expandedMemories,
                     onMemoriesClick = { onAction(CrewAction.OnMemoriesClick(member.name)) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().then(
+                        if (member.name == state.crew.first().name) Modifier.coachMarkTarget(CoachTargets.CREW_CARD) else Modifier,
+                    ),
                 )
             }
         }

@@ -40,6 +40,7 @@
     <string name="dispatch_lead">Lead</string>
     <string name="dispatch_leader">Leader</string>
     <string name="dispatch_flying">On a mission</string>
+    <string name="dispatch_in_medbay">In the Medbay · %1$s</string>
     <string name="dispatch_injured">Injured · %1$s</string>
     <string name="dispatch_distrust">Won't fly with %1$s</string>
     <string name="dispatch_order">Captain's order</string>
@@ -77,4 +78,20 @@
     <string name="rank">Rank %1$d</string>
     <string name="hours_minutes">%1$dh %2$dm</string>
     <string name="minutes_only">%1$dm</string>
+    <!-- Hazard briefing (GDD v1.5 2.5, 2.6, 2.7) -->
+    <string name="briefing_title">What's down there</string>
+    <string name="hazard_numbered">Hazard %1$d · %2$s</string>
+    <string name="hazards_then">%1$s → %2$s</string>
+    <string name="hazard_desc_structural">Cave-ins, collapsing shafts, failing drills.</string>
+    <string name="hazard_desc_fauna">Burrowing predators, swarm nests, territorial beasts.</string>
+    <string name="hazard_desc_environmental">Radiation spikes, acid storms, fuel vent eruptions.</string>
+    <string name="hazard_desc_opportunity">A rich deep vein, a derelict cargo pod or a storm-tracking beacon.</string>
+    <string name="hazard_counter_structural">An Engineer handles it best.</string>
+    <string name="hazard_counter_fauna">A Soldier handles it best.</string>
+    <string name="hazard_counter_environmental">A Pilot handles it best.</string>
+    <string name="hazard_counter_opportunity">No class helps. Proceeding is safe; pushing deeper risks a check for double the share.</string>
+    <string name="briefing_deadly">4–5★: an injured crew member can die here.</string>
+    <string name="briefing_safe">Crew can be injured here, but on 1–3★ planets nobody dies.</string>
+    <string name="counters_tag">Counters %1$s</string>
+    <string name="hazard_info">What's down there</string>
 </resources>
