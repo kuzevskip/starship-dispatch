@@ -6,6 +6,8 @@ You captain Wayfarer, a worn utility ship fleeing the void storm. You send small
 
 **Play it:** https://pavleku.itch.io/starship-dispatch (in the browser, or an Android test build).
 
+**Gameplay video:** [a whole run in 2½ minutes](https://drive.google.com/file/d/1J-tOviwdZmaP9rGG2XAD3r3TqCKYz3Za/view?usp=sharing)
+
 **How to play:** [`HOW-TO-PLAY.md`](HOW-TO-PLAY.md) (the goal, the screens, a turn step by step, the storm, the crew, ore and upgrades).
 
 ## What's here

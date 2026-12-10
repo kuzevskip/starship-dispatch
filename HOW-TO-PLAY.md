@@ -1,10 +1,12 @@
 # Starship Dispatch: How to Play
 
-You captain **Wayfarer**, a worn utility ship running from the void storm. Send small crews down to planets for fuel, then jump sector by sector to **Haven, in Sector 5**. You don't control the missions. Your crew vote on what to do when things go wrong, and they remember what happened.
+You are the captain of **Wayfarer**, a worn utility ship running from the void storm. Send small crews down to planets for fuel, then jump sector by sector to **Haven, in Sector 5**. You don't control the missions. Your crew vote on what to do when things go wrong, and they remember what happened.
 
 **Play it:** https://pavleku.itch.io/starship-dispatch
 - **In the browser:** press Play, best in portrait or a narrow window. Your run saves in the browser, so you can reload and carry on.
 - **On Android:** download the APK from the same page and install it. You'll need to allow installs from unknown sources.
+
+**Watch it:** [a 2½-minute gameplay video](https://drive.google.com/file/d/1J-tOviwdZmaP9rGG2XAD3r3TqCKYz3Za/view?usp=sharing), a whole run from the first launch to reaching Haven.
 
 A run takes about 15–20 minutes. This build runs **ship time 60× faster** than the real game, so a 40-minute mission is back in 40 seconds.
 
@@ -22,7 +24,7 @@ The bottom bar switches between three screens:
 | Screen | What it's for |
 |---|---|
 | **Bridge** (home) | Shows the storm bar, your fuel against the next jump's cost, and your shuttles in flight. Reports wait here when shuttles come home. The **Rest** and **Jump** buttons are at the bottom |
-| **Scan** | The sector's planets: fuel or ore, danger from 1 to 5 ★, mission length, and the first hazard's type. Tap one to send a shuttle |
+| **Scan** | The sector's planets: fuel or ore, danger from 1 to 5 ★, mission length, and its hazards in order. Tap one to send a shuttle |
 | **Crew** | Your four crew: class, trait, rank, relationships and what each one remembers |
 
 The first time you open each screen, it dims and walks you through its parts, one at a time. Tap **Next**, or **Skip tips**.
