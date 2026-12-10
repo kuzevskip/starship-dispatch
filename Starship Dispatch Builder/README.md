@@ -94,6 +94,8 @@ The instructor's two next steps are built:
 
 **Run 24** (2026-12-10, $0.56 of a $2.50 cap) built **F28 Upgrades** in one attempt (`764f0d0`, `Upgrades`, 11 tests), after I skipped F07, F27 and F29. Its code matched GDD 2.12. Of its 5 questions, 3 were answered by the GDD (the Medbay counts at the shuttle's return, A.3; one level only, Appendix E; nothing can be done once the run is over). I decided the other 2 in GDD v1.5 2.12: upgrades can be bought at any time after the tutorial, shuttles out or not, and the Medbay shortens only injuries from shuttles that return after it's bought. The game side (buying from the Bridge, the effects in the session) was written by hand.
 
+**Run 25** (2026-12-10, $0.66) built **F07 Bonded state** in one attempt (`0c42cb6`, `Relationships.loyalProtects`, `BondedTest`). Its rules were already in the game, written by hand during F14: the +5% safety for a Bonded pair and a Loyal crew member protecting a Bonded crewmate. So the run added the named function and its tests, and the two places that had their own copy of the logic now call it. Its one question (a Loyal crew member whose death memory applies, with a Bonded crewmate aboard: who do they protect?) I decided in GDD v1.5 A.5: the memory wins, so they protect the lowest-ranked crewmate. That's what the code already did.
+
 ## Running it
 
 Needs Python 3.12+ and JDK 21 for the game's Gradle build.

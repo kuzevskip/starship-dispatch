@@ -15,7 +15,6 @@ import com.pumpkincoding.starshipdispatch.core.domain.model.Hazard
 import com.pumpkincoding.starshipdispatch.core.domain.model.Order
 import com.pumpkincoding.starshipdispatch.core.domain.model.Planet
 import com.pumpkincoding.starshipdispatch.core.domain.model.Shuttle
-import com.pumpkincoding.starshipdispatch.core.domain.model.Trait
 import kotlin.random.Random
 import kotlinx.serialization.Serializable
 
@@ -238,13 +237,8 @@ object MissionResolver {
     ): CrewDecisionRequest {
         val others = launch.shuttle.crew.filter { it.name != member.name }
         // A.5: a Loyal crew member protects a Bonded crewmate aboard; with two, the lower-ranked one, a tie going
-        // to the one picked first for the shuttle (the crew order).
-        val bonded = if (member.trait == Trait.LOYAL) {
-            val bondedNames = launch.relationships.bondedCrewmates(member.name, others.map { it.name })
-            others.filter { it.name in bondedNames }.minByOrNull { it.rank }?.name
-        } else {
-            null
-        }
+        // to the one picked first for the shuttle (the crew order). F07, Relationships.loyalProtects.
+        val bonded = launch.relationships.loyalProtects(member, others)
         return CrewDecisionRequest(
             crewMember = member,
             isLeader = member.name == launch.shuttle.leader.name,

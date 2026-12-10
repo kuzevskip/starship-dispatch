@@ -804,6 +804,7 @@ Version 1.5 adds what the player sees before the tutorial, and settles questions
 | 41 | **2.2, 2.3:** the splash and onboarding sit on the same space as the other screens; planet cards (Scan, Dispatch) and shuttles out (Bridge) show their planet's horizon in its resource's colour; crew cards show their class's pattern: flight lines (Pilot), armour plates (Soldier), a blueprint and cog (Engineer), a heartbeat and cross (Medic) | Playtest: onboarding kept the old flat background; cards should look like what they are | Author |
 | 42 | **2.12, 2.3:** with the Medbay, injured crew show *"In the Medbay"* on the Crew and Dispatch screens | Playtest: once bought, nothing showed the Medbay working | Author |
 | 43 | **2.5, 2.3:** every hazard's category shown up front, not only the first; a hazard briefing (ⓘ on Scan cards, a panel on Dispatch); "Counters …" tags on Dispatch's crew; hazard icons on shuttles out | Playtest: "2 hazards" said nothing useful to a first-time player | Author |
+| 44 | **A.5:** when the death memory applies to a Loyal crew member with a Bonded crewmate aboard, they protect the lowest-ranked crewmate (the memory wins) | The Builder's F07 question (run 25) | Author |
 
 ### Version 1.4
 
@@ -966,7 +967,7 @@ States: **Bonded** (both scores +2 or higher) · **Strained** (either score −1
 | `MY_DISOBEDIENCE_HURT_CREWMATE` | The order's action | Push deeper under "Bring it home"; Abort under "Nobody gets hurt" |
 
 - **Both apply** (possible only under "Bring it home", where they disagree): the death memory wins, and the fallback vote is Abort.
-- **Protection:** one crewmate per vote. The lowest-ranked crewmate aboard, with a tie going to the one picked first for the shuttle. A Loyal crew member with two Bonded crewmates aboard protects the lower-ranked one, by the same rule. When the disobedience memory changes a Loyal crew member's action, they still protect their Bonded crewmate.
+- **Protection:** one crewmate per vote. The lowest-ranked crewmate aboard, with a tie going to the one picked first for the shuttle. A Loyal crew member with two Bonded crewmates aboard protects the lower-ranked one, by the same rule. When the disobedience memory changes a Loyal crew member's action, they still protect their Bonded crewmate. When the death memory (`CREWMATE_DIED_AFTER_MY_DECISION`) applies, it wins: a Loyal crew member protects the lowest-ranked crewmate aboard, even with a Bonded crewmate aboard.
 - **"A crewmate is injured on the ship"** (Cautious) means any other crew member injured on Wayfarer: B.1's `injuredOnShip`.
 
 ### A.6 Planets and Hazard Selection

@@ -2,6 +2,8 @@ package com.pumpkincoding.starshipdispatch.core.domain.crew
 
 import com.pumpkincoding.starshipdispatch.core.domain.contract.LaunchRequest
 import com.pumpkincoding.starshipdispatch.core.domain.contract.RelationshipChange
+import com.pumpkincoding.starshipdispatch.core.domain.model.CrewMember
+import com.pumpkincoding.starshipdispatch.core.domain.model.Trait
 import kotlinx.serialization.Serializable
 
 /**
@@ -84,6 +86,9 @@ data class MissionRelationshipEvents(
  * returns; negative scores ease one step toward 0 every 3 hours of ship time, and every score eases one step
  * toward 0 with each jump.
  *
+ * Bonded (both scores +2 or higher) makes a shuttle safer (+5% safety, A.1, through [bondedPairAboard]) and makes
+ * a Loyal crew member protect their Bonded crewmate (A.5, through [loyalProtects]).
+ *
  * @param scores the score of `scores[from][to]`: how `from` feels about `to`. Zero scores are left out.
  */
 @Serializable
@@ -125,12 +130,25 @@ data class Relationships(
     /** Whether [crew] can share a shuttle: no pair among them is in Distrust (A.4). */
     fun canFlyTogether(crew: List<String>): Boolean = pairs(crew).none { (a, b) -> refuseToFlyTogether(a, b) }
 
-    /** Whether two crew members in [crew] are Bonded, the `bondedPairAboard` of the safety check (A.1). */
+    /** Whether two crew members in [crew] are Bonded, the `bondedPairAboard` of the safety check (A.1: +5%). */
     fun bondedPairAboard(crew: List<String>): Boolean = pairs(crew).any { (a, b) -> isBonded(a, b) }
 
     /** The crewmates in [aboard] that [member] is Bonded with, in [aboard] order (A.4, A.5 Loyal protection). */
     fun bondedCrewmates(member: String, aboard: List<String>): List<String> =
         aboard.filter { it != member && isBonded(member, it) }
+
+    /**
+     * The Bonded crewmate a Loyal [member] protects (A.5), or `null` when [member] isn't Loyal or has no Bonded
+     * crewmate aboard. With two Bonded crewmates aboard, the lower-ranked one; on a tie, the one picked first for
+     * the shuttle (the first in [aboard], which lists the crewmates in the shuttle's crew order).
+     *
+     * @param aboard the other crew members on the shuttle, in the order they were picked.
+     */
+    fun loyalProtects(member: CrewMember, aboard: List<CrewMember>): String? {
+        if (member.trait != Trait.LOYAL) return null
+        val bonded = bondedCrewmates(member.name, aboard.map { it.name }).toSet()
+        return aboard.filter { it.name in bonded }.minByOrNull { it.rank }?.name
+    }
 
     /**
      * Applies [changes]. Changes to the same pair are added up first, then the score is kept within -3 to +3.

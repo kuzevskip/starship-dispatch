@@ -17,7 +17,6 @@ import com.pumpkincoding.starshipdispatch.core.domain.model.Planet
 import com.pumpkincoding.starshipdispatch.core.domain.model.Resource
 import com.pumpkincoding.starshipdispatch.core.domain.model.Shuttle
 import com.pumpkincoding.starshipdispatch.core.domain.model.StartingCrew
-import com.pumpkincoding.starshipdispatch.core.domain.model.Trait
 import com.pumpkincoding.starshipdispatch.core.domain.util.Error
 import kotlinx.serialization.Serializable
 
@@ -312,12 +311,7 @@ object Tutorial {
 
     private fun request(launch: MissionLaunch, member: CrewMember, hazard: Hazard): CrewDecisionRequest {
         val others = launch.shuttle.crew.filter { it.name != member.name }
-        val bonded = if (member.trait == Trait.LOYAL) {
-            val bondedNames = launch.relationships.bondedCrewmates(member.name, others.map { it.name })
-            others.filter { it.name in bondedNames }.minByOrNull { it.rank }?.name
-        } else {
-            null
-        }
+        val bonded = launch.relationships.loyalProtects(member, others)
         return CrewDecisionRequest(
             crewMember = member,
             isLeader = member.name == launch.shuttle.leader.name,
